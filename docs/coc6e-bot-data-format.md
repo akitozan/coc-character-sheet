@@ -18,6 +18,7 @@ Every value is already calculated, so a bot never needs to know the 6e rules to 
 | `format_version` | int | `1` |
 | `exported_at` | ISO 8601 string | `"2026-12-02T11:04:01.661Z"` |
 | `localization` | `"english"` \| `"japanese"` | which skill names the sheet was showing (see Skills) |
+| `luck_upgradable` | bool | `true` when the scenario option "Luck can take skill points" is on; `derived.luck` then includes those points and a skill with `id: "luck"` holds them |
 | `id` | string | stable per character, same across re-exports |
 | `name`, `player`, `occupation`, `sex`, `degrees`, `birthplace`, `mental_disorders` | string \| null | |
 | `era` | `"1920s"` \| `"1890s"` \| `"modern"` | |
