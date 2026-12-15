@@ -416,6 +416,17 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .okc{color:var(--good)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
 .sug{font-size:11px;margin-left:2px}
 @media (max-width:680px){.occ-top{grid-template-columns:1fr}.occ-line{display:block}.occ-lbl{display:block;min-width:0}.occ-line .chipbtn{margin:2px 2px 2px 0}}
+
+.lv{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0;border-radius:10px;padding:1px 8px;margin-left:4px;vertical-align:2px}
+.lv:empty{display:none}
+.lv-lo{background:#fde3e1;color:#a1271c}.lv-mid{background:var(--line2);color:var(--muted)}.lv-hi{background:#dcf1e3;color:#1f6b3d}
+.sz-s{background:#e1ecfb;color:#1f4f8a}.sz-m{background:var(--line2);color:var(--muted)}.sz-l{background:#efe3fa;color:#5d2e8a}
+#eraOtherWrap{display:none}#eraOtherWrap.show{display:flex}
+.pickcat{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.pickcat:hover,.pickcat.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.pickcat b{font-size:15px}.pickcat small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+#occPickBtn{display:none}
+@media (max-width:680px){#occCat{display:none}#occPickBtn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;font-size:15px;text-align:left}}
 </style>
 </head>
 <body>
@@ -504,7 +515,8 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
           <div class="f s2"><label>ชื่อนักสืบ</label><input data-bind="meta.name" placeholder="เช่น Harvey Walters"></div>
           <div class="f"><label>ผู้เล่น</label><input data-bind="meta.player"></div>
           <div class="f"><label>ยุค</label>
-            <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option></select></div>
+            <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option><option value="other">อื่นๆ (ระบุเอง)</option></select></div>
+          <div class="f" id="eraOtherWrap"><label>ยุค (ระบุเอง)</label><input data-bind="meta.era_other" placeholder="เช่น ยุคเอโดะ, ค.ศ. 2077"></div>
           <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
           <div class="f s2"><label>การศึกษา / ปริญญา</label><input data-bind="meta.degrees"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
@@ -571,7 +583,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       </div>
       <div class="occbox" id="occBox">
         <div class="occ-top">
-          <div class="f"><label>หมวดอาชีพ</label><select id="occCat"></select></div>
+          <div class="f"><label>หมวดอาชีพ</label><select id="occCat"></select><button class="btn" id="occPickBtn" type="button"><span id="occPickLbl">— แตะเพื่อเลือกหมวดอาชีพ —</span><span>▾</span></button></div>
           <div class="f"><label>ชื่ออาชีพ (พิมพ์เอง)</label><input data-bind="meta.occupation" list="occList" placeholder="เช่น นักสืบเอกชนประจำย่านเมืองเก่า"></div>
         </div>
         <div class="occ-hr">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>
@@ -645,7 +657,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 const CHARS=[
   {k:'STR',th:'พละกำลัง',f:'3D6',n:3,s:6,a:0,min:3,max:18},
   {k:'CON',th:'ความอึด',f:'3D6',n:3,s:6,a:0,min:3,max:18},
-  {k:'POW',th:'พลังจิต',f:'3D6',n:3,s:6,a:0,min:3,max:18},
+  {k:'POW',th:'พลังใจ',f:'3D6',n:3,s:6,a:0,min:3,max:18},
   {k:'DEX',th:'ความคล่องแคล่ว',f:'3D6',n:3,s:6,a:0,min:3,max:18},
   {k:'APP',th:'รูปลักษณ์',f:'3D6',n:3,s:6,a:0,min:3,max:18},
   {k:'SIZ',th:'ขนาดร่างกาย',f:'2D6+6',n:2,s:6,a:6,min:8,max:18},
@@ -789,7 +801,7 @@ const skillOrder=list=>list.slice().sort((a,b)=>{const ga=a.s.custom?1:0,gb=b.s.
   return SKDEF[a.s.key].en.localeCompare(SKDEF[b.s.key].en,'en',{sensitivity:'base'})});
 const showSkill=(s,era)=>{if(s.custom)return true;const d=SKDEF[s.key],has=s.occ||s.pi||s.other;
   if(d.o.luckopt)return false;
-  if(d.o.modern&&era!=='modern'&&!has)return false;if(d.o.jp&&LOC!=='ja'&&!has)return false;return true};
+  if(d.o.modern&&era!=='modern'&&era!=='other'&&!has)return false;if(d.o.jp&&LOC!=='ja'&&!has)return false;return true};
 
 // 7e-style skill names in occupations.json -> 6e skill keys (only used to show ⭐ suggestions)
 const SUG6={'Library Use':['library'],'History':['history'],'Archaeology':['archaeology'],'Anthropology':['anthropology'],'Language (Other)':['otherlang'],
@@ -850,6 +862,7 @@ function renderOccStatic(){
   const sel=$('#occCat');if(!sel)return;
   sel.innerHTML='<option value="">— เลือกหมวดอาชีพ —</option>'+occCats().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${(c.examples||[]).length?` — เช่น ${esc(c.examples.slice(0,3).join(', '))}`:''}</option>`).join('');
   sel.value=occCat()?S.occCat:'';
+  const pl=$('#occPickLbl');if(pl)pl.textContent=occCat()?occCat().name:'— แตะเพื่อเลือกหมวดอาชีพ —';
   const dl=$('#occList');if(dl)dl.innerHTML=occCats().flatMap(c=>c.examples||[]).map(x=>`<option value="${esc(x)}">`).join('');
 }
 function renderOccDyn(){
@@ -877,6 +890,17 @@ function renderOccDyn(){
   h+=`<div class="occ-line"><span class="occ-lbl">สกิลอาชีพ</span><b class="${n>lim?'badc':n===lim?'okc':''}">${n}/${lim}</b> ตัว (ไม่นับ Credit Rating) · เลือกได้ทุกสกิลยกเว้น Cthulhu Mythos${c&&(c.suggested_skills||[]).length?' · <span class="sug">⭐</span> = แนะนำสำหรับหมวดนี้ (ไม่บังคับ)':''}</div>`;
   box.innerHTML=h;
 }
+
+/* ---- how high or low a characteristic is (7e scale; 6e values are ×5 first) ----
+   Bands follow the rulebook's anchor points: 50 = average person, 90 = exceptional, 15 = very poor;
+   SIZ 65 = average adult; EDU 60 = high-school, 70 = college, 80 = master's, 90 = doctorate. */
+function statLevel(k,v){
+  if(v==null)return null;v=v*5;
+  if(k==='SIZ'){if(v<=35)return['ตัวเล็กมาก','sz-s'];if(v<56)return['ตัวเล็ก','sz-s'];if(v<75)return['ตัวขนาดกลาง','sz-m'];if(v<90)return['ตัวใหญ่','sz-l'];return['ตัวใหญ่มาก','sz-l']}
+  if(k==='EDU'){if(v<60)return['ต่ำกว่า ม.ปลาย','lv-lo'];if(v<70)return['ระดับ ม.ปลาย','lv-mid'];if(v<80)return['ระดับ ป.ตรี','lv-mid'];if(v<90)return['ระดับ ป.โท','lv-hi'];return['ระดับ ป.เอก','lv-hi']}
+  if(v<=15)return['ต่ำมาก','lv-lo'];if(v<35)return['ต่ำ','lv-lo'];if(v<65)return['มาตรฐาน','lv-mid'];if(v<90)return['สูง','lv-hi'];return['สูงมาก','lv-hi'];
+}
+function updLevels(){CHARS.forEach(x=>{const el=$(`[data-lv="${x.k}"]`);if(!el)return;const l=statLevel(x.k,S.chars[x.k]);el.textContent=l?l[0]:'';el.className='lv '+(l?l[1]:'')})}
 /* ================= MODEL ================= */
 function defaultWeapons(){return [
   {name:'Fist/Punch',skill:'fist',dmg:'1D3+db',range:'ประชิด',atk:'1',ammo:'',malf:'',hp:''},
@@ -888,7 +912,7 @@ function normalize(c){
   c=c&&typeof c==='object'?c:{};
   const o={
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
-    meta:Object.assign({name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
+    meta:Object.assign({era_other:'',name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
     chars:{},cur:Object.assign({hp:null,mp:null,san:null},c.cur||{}),
     occPreset:'',occCat:typeof c.occCat==='string'?c.occCat:'',occFormulaIdx:Math.max(0,int0(c.occFormulaIdx)),occStats:Array.isArray(c.occStats)?c.occStats.map(x=>CHARS.some(k=>k.k===x)?x:null):[],skills:[],luckOn:!!c.luckOn,
     skillPools:(()=>{const sp=Object.assign({occ:null,pi:null,other:null,cap:null},c.skillPools||{});Object.keys(sp).forEach(k=>sp[k]=intN(sp[k]));return sp})(),
@@ -906,7 +930,7 @@ function normalize(c){
   const str=v=>v==null||typeof v==='object'?'':String(v);
   ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
   if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
-  if(!['1920','1890','modern'].includes(o.meta.era))o.meta.era='1920';
+  if(!['1920','1890','modern','other'].includes(o.meta.era))o.meta.era='1920';
   // v2: old book-occupation presets / formula choice -> category "other" with the same points
   if(c.occCat===undefined&&(c.occPreset)){
     const oc=occCats().find(x=>x.id==='other');
@@ -1016,7 +1040,7 @@ function renderChars(){
     else ctl=`<span class="slot" data-slot="${x.k}"></span>`;
     const sub=m==='points'?`ช่วง ${x.min}–${x.max}`:x.f;
     return `<div class="ch" data-ck="${x.k}">
-     <div class="k">${x.k}</div>
+     <div class="k">${x.k}<span class="lv" data-lv="${x.k}"></span></div>
      <div class="val"><input class="num" data-char="${x.k}" inputmode="numeric" value="${S.chars[x.k]??''}" aria-label="${x.k}"></div>
      <div class="th">${x.th}${LOC==='ja'?` · <span class="ja">${CHAR_JA[x.k]}</span>`:''}</div>
      <div class="foot"><span>${sub} · <span class="x5" data-x5="${x.k}">—</span></span>${ctl}</div>
@@ -1127,7 +1151,7 @@ function skillRowHTML(s,i){
   </div>`;
 }
 function renderSkills(){
-  const modern=S.meta.era==='modern';
+  const modern=S.meta.era==='modern'||S.meta.era==='other';
   const items=[];
   GROUPS.forEach(([g,label])=>{
     items.push(`<div class="skgroup">${label}</div>`);
@@ -1245,7 +1269,8 @@ function refresh(){
     }
     n.textContent=txt;n.classList.toggle('bad',bad);
   });
-  renderOccDyn();
+  renderOccDyn();updLevels();
+  {const w=$('#eraOtherWrap');if(w)w.classList.toggle('show',S.meta.era==='other')}
   renderWarnings(D,occU,piU);
 }
 function renderLuckBox(){
@@ -1446,8 +1471,20 @@ document.addEventListener('click',e=>{
 
 // occupation category
 renderOccStatic();
-$('#occCat').onchange=e=>{S.occCat=e.target.value;S.occFormulaIdx=0;S.occStats=[];renderSkills();renderWeapons();touch();refresh();
-  const c=occCat();if(c)toast(`หมวด ${c.name} · เลือกสกิลอาชีพเองได้ ${occLimit()} ตัว`,3000)};
+
+// category picker (big cards) – the phone uses this instead of the dropdown
+function setOccCat(v){S.occCat=v;S.occFormulaIdx=0;S.occStats=[];renderOccStatic();renderSkills();renderWeapons();touch();refresh();
+  const c=occCat();if(c)toast(`หมวด ${c.name} · เลือกสกิลอาชีพเองได้ ${occLimit()} ตัว`,3000)}
+function openOccPicker(){
+  modal(`<h3>เลือกหมวดอาชีพ</h3><div class="occ-hr" style="margin:0 0 10px">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>`+
+    occCats().map(c=>`<button class="pickcat${c.id===S.occCat?' on':''}" data-pickcat="${esc(c.id)}"><b>${esc(c.name)}</b><small>เช่น ${esc((c.examples||[]).join(', '))}</small><small>สูตร ${esc(c.formulas.map(f=>f.map(t=>`${t.stats.join('/')}×${t.mult}`).join(' + ')).join(' หรือ '))} · Credit Rating ${(c.credit_rating||[]).join('–')}</small></button>`).join('')+
+    `<button class="pickcat" data-pickcat=""><b>— ยังไม่เลือกหมวด —</b><small>ใช้สูตรมาตรฐาน ${OCC_STD}</small></button>`,true);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pickcat]');if(b){$('#modal').classList.remove('open');setOccCat(b.dataset.pickcat);return}
+  if(e.target.closest('#occPickBtn'))openOccPicker();
+});
+$('#occCat').onchange=e=>setOccCat(e.target.value);
 if(/^https?:/.test(location.protocol))fetch('data/occupations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   if(d&&Array.isArray(d.categories)&&d.categories.length){OCCDATA=d;if(S){renderOccStatic();renderSkills();refresh()}}}).catch(()=>{});
 $('#skFilter').oninput=applyFilter;$('#skOnlyUsed').onchange=applyFilter;
@@ -1532,7 +1569,7 @@ $('#customColor').oninput=e=>applyTheme({accent:e.target.value});
 /* ================= PRINT ================= */
 function renderPrint(){
   const D=derive(),c=S.chars,m=S.meta,v=x=>x==null||x===''?'':esc(x);
-  const era={1920:'1920s',1890:'1890s',modern:'ยุคปัจจุบัน'}[m.era]||'';
+  const era=m.era==='other'?(m.era_other||'อื่นๆ'):({1920:'1920s',1890:'1890s',modern:'ยุคปัจจุบัน'}[m.era]||'');
   const info=[['ชื่อ',m.name],['ผู้เล่น',m.player],['อาชีพ',m.occupation],['การศึกษา',m.degrees],['บ้านเกิด',m.birthplace],['ยุค',era],['เพศ',m.sex],['อายุ',m.age],['อาการทางจิต',m.disorders]]
     .map(([a,b])=>`<div><i>${a}</i>${v(b)}</div>`).join('');
   const ch=CHARS.map(x=>`<div><small class="k">${x.k}</small><small class="t">${x.th}</small><b>${c[x.k]??''}</b><small>${c[x.k]!=null?'×5 = '+c[x.k]*5:''}</small></div>`).join('');
@@ -1654,7 +1691,7 @@ function botData(){
     format:'coc-investigator',system:'coc6e',format_version:1,exported_at:new Date().toISOString(),localization:LOC==='ja'?'japanese':'english',luck_upgradable:!!S.luckOn,occupation_detail:(()=>{const c=occCat(),r=occCalc();return{name:S.meta.occupation||null,category:c?c.id:null,category_name:c?c.name:null,formula_stats:r.parts.map(p=>p.stat),points:r.points}})(),luck_points:(()=>{const l=S.skills.find(s=>s.key==='luck');return S.luckOn&&l?{occupation:l.occ,personal:l.pi,improvement:l.other}:null})(),
     id:S.id,
     name:nz(m.name),player:nz(m.player),occupation:nz(m.occupation),
-    era:{1920:'1920s',1890:'1890s',modern:'modern'}[m.era]||null,
+    era:{1920:'1920s',1890:'1890s',modern:'modern',other:'other'}[m.era]||null,era_other:m.era==='other'?nz(m.era_other):null,
     age:m.age,sex:nz(m.sex),degrees:nz(m.degrees),birthplace:nz(m.birthplace),mental_disorders:nz(m.disorders),
     characteristics:Object.fromEntries(CHARS.map(x=>[x.k,c[x.k]])),
     characteristic_rolls:x5,
