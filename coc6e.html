@@ -308,7 +308,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .luckbox{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .lk-sw{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
 .lk-sw input{width:17px;height:17px;accent-color:var(--accent)}
-.lk-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;font-size:13px}
+.lk-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 300px;min-width:min(300px,100%);font-size:13px}
 .lk-off{color:var(--muted);font-size:12.5px}
 .lk-num{display:flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:6px;padding:3px 12px;min-width:74px}
 .lk-num small{font-size:11px;color:var(--muted)}
@@ -390,6 +390,11 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   header.top select{flex:1 1 120px;order:0;min-width:0}
   header.top .brand small{display:none}
   #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .luckbox{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .lk-sw{white-space:normal;align-items:flex-start}
+  .lk-sw input{margin-top:2px}
+  .lk-info{flex:none;min-width:0;gap:8px}
+  .lk-in input.n{width:52px}
 }
 </style>
 </head>
