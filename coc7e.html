@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call of Cthulhu 7e — ชีทตัวละคร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --accent:#2f3439;
+  --bg:#eceef1; --paper:#ffffff; --ink:#1d2125; --muted:#69717b;
+  --line:#d4d8de; --line2:#e8ebef;
+  --soft:color-mix(in srgb,var(--accent) 8%,var(--paper));
+  --soft2:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --good:#2e7d4f; --bad:#b3261e; --warn:#9a5b00;
+  --r:8px;
+  --font:'IBM Plex Sans Thai','Sarabun','Leelawadee UI','Tahoma','Loma',sans-serif;
+}
+body.ivory{--bg:#e8e4da;--paper:#fdfbf6;--line:#d8d0c0;--line2:#ece6d9}
+body{--soft:color-mix(in srgb,var(--accent) 8%,var(--paper));--soft2:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 8px;outline:none;transition:border-color .12s,box-shadow .12s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+textarea{width:100%;min-height:88px;resize:vertical}
+input:disabled{background:var(--line2);color:var(--muted);cursor:not-allowed}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);background:var(--soft)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.15);background:var(--accent)}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad);background:#fdf0ef}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;height:56px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:8px;padding:0 16px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+header.top .brand{font-weight:700;font-size:16px;letter-spacing:.2px;margin-right:8px;white-space:nowrap}
+header.top .brand small{font-weight:400;opacity:.7;margin-left:6px}
+header.top .btn{padding:6px 10px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+header.top .btn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+header.top .btn.light{background:#fff;color:var(--accent);border-color:#fff;font-weight:600}
+header.top .btn.light:hover{background:#f1f1f1}
+header.top select{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;min-width:150px;max-width:240px}
+header.top select option{color:#111;background:#fff}
+header.top .sep{width:1px;height:26px;background:rgba(255,255,255,.22);margin:0 4px}
+header.top .spacer{flex:1}
+#saveState{font-size:12px;opacity:.8;white-space:nowrap}
+
+/* layout */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;max-width:1460px;margin:0 auto;padding:20px}
+aside.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 96px);overflow:auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.side .panel{padding:14px}
+.side h4{margin:0 0 10px;font-size:12.5px;color:var(--muted);font-weight:600}
+.pts{margin-bottom:12px}
+.pts:last-child{margin-bottom:0}
+.pts .row{display:flex;justify-content:space-between;align-items:baseline}
+.pts .lbl{font-weight:600}
+.pts .left{font-size:22px;font-weight:700}
+.pts .sub{font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--line2);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.over .left{color:var(--bad)} .over .bar i{background:var(--bad)}
+.done .left{color:var(--good)}
+nav.toc a{display:block;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav.toc a:hover{background:var(--soft)}
+#warnList{list-style:none;margin:0;padding:0;font-size:13px}
+#warnList li{padding:6px 8px;border-radius:6px;margin-bottom:6px;background:#fff6e6;color:var(--warn);border:1px solid #f1dcb3}
+#warnList li.err{background:#fdeeed;color:var(--bad);border-color:#f2c9c5}
+#warnList li.ok{background:#eef7f1;color:var(--good);border-color:#cfe6d7}
+
+main{display:flex;flex-direction:column;gap:20px;min-width:0}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;scroll-margin-top:76px}
+section.card>h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+section.card>h2 .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px}
+section.card>.hint{color:var(--muted);margin:0 0 14px;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar .grow{flex:1}
+
+/* info */
+.info{display:grid;grid-template-columns:1fr 170px;gap:18px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:12px;color:var(--muted)}
+.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}
+.portrait{border:1px dashed var(--line);border-radius:var(--r);display:grid;place-items:center;height:210px;cursor:pointer;overflow:hidden;background:var(--soft);color:var(--muted);text-align:center;font-size:13px;position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .rm{position:absolute;top:6px;right:6px;display:none}
+.portrait.has .rm{display:block}
+
+/* characteristics */
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ch{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:var(--paper)}
+.ch .k{font-weight:700;font-size:15px;letter-spacing:.5px}
+.ch .th{font-size:12px;color:var(--muted)}
+.ch .val{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:4px}
+.ch .val input{width:56px;text-align:center;font-size:22px;font-weight:700;padding:4px}
+.ch .foot{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.ch.bad{border-color:#e6b4ae;background:#fff8f7}
+.ch .x5{font-weight:600;color:var(--ink)}
+.die{border:1px solid var(--line);background:var(--soft);border-radius:6px;cursor:pointer;padding:2px 8px;font-size:12px}
+.die:hover{border-color:var(--accent)}
+.derived{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:14px}
+.dv{background:var(--soft);border-radius:var(--r);padding:8px 6px;text-align:center}
+.dv b{display:block;font-size:20px;line-height:1.2}
+.dv span{font-size:11px;color:var(--muted)}
+.dv em{font-style:normal;display:block;font-size:10px;color:var(--muted);opacity:.85}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.modes button{border:none;background:var(--paper);padding:8px 16px;cursor:pointer;border-right:1px solid var(--line);font-weight:500}
+.modes button:last-child{border-right:none}
+.modes button:hover{background:var(--soft)}
+.modes button.on{background:var(--accent);color:#fff}
+.modepanel{background:var(--soft);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.mp-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mp-hint{font-size:12.5px;color:var(--muted)}
+.pool-left{font-size:24px;font-weight:700;min-width:36px}
+.pool-left.over{color:var(--bad)}.pool-left.done{color:var(--good)}
+.tray{display:flex;gap:26px;flex-wrap:wrap}
+.tray .grp{display:flex;flex-direction:column;gap:5px}
+.tray .grp>small{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:6px}
+.chip{user-select:none;min-width:48px;height:46px;border:2px solid var(--accent);background:var(--paper);border-radius:8px;font-size:20px;font-weight:700;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0 6px;color:var(--ink)}
+.chip small{font-size:10px;font-weight:600;margin-top:3px}
+.chip:hover{background:var(--soft2)}
+.chip.sel{background:var(--accent);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.chip.used{border-style:dashed;border-color:var(--line);color:var(--muted);cursor:pointer;background:transparent}
+.ch.target{outline:2px dashed var(--accent);outline-offset:2px;cursor:pointer;background:var(--soft)}
+.ch.dropover{background:var(--soft2)}
+.ch .pm{display:flex;gap:4px}
+.ch .pm button{width:28px;height:24px;padding:0;border:1px solid var(--line);background:var(--paper);border-radius:5px;cursor:pointer;font-weight:700}
+.ch .pm button:hover{border-color:var(--accent)}
+.ch .pm button:disabled{opacity:.35;cursor:default}
+.ch .slot{font-size:11px}
+.agebox{margin-top:12px;font-size:13px;color:var(--muted);background:var(--soft);border-radius:var(--r);padding:8px 12px}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trk{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.trk .hd{display:flex;justify-content:space-between;align-items:baseline}
+.trk .hd b{font-size:15px}
+.trk .hd span{color:var(--muted);font-size:12px}
+.trk .ctl{display:flex;align-items:center;gap:6px;margin:8px 0}
+.trk .ctl input{width:70px;text-align:center;font-size:22px;font-weight:700}
+.trk .ctl .of{color:var(--muted);font-size:15px}
+.trk .bar{height:8px}
+.trk .note{font-size:12px;margin-top:6px;min-height:18px;color:var(--muted)}
+.trk .note.bad{color:var(--bad);font-weight:600}
+.sanloss{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px}
+.sanloss input{width:60px}
+.rules{margin-top:12px;font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:var(--r);padding:10px 14px}
+.rules b{color:var(--ink)}
+
+/* skills */
+.steps{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.steps div{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:12.5px}
+.steps b{color:var(--accent)}
+.skhead,.skrow{display:grid;grid-template-columns:30px minmax(0,1fr) 38px 50px 50px 50px 46px 24px;gap:6px;align-items:center}
+.skheads{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;position:sticky;top:56px;background:var(--paper);z-index:5;padding:6px 0;border-bottom:2px solid var(--accent)}
+.skhead{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center}
+.skhead .nm{text-align:left}
+.skgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:0 28px}
+.skrow{padding:3px 0;border-bottom:1px solid var(--line2)}
+.skrow:hover{background:var(--soft)}
+.skrow.isocc{background:color-mix(in srgb,var(--accent) 5%,var(--paper))}
+.skrow .nm{min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.skrow .nm small{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.skrow .nm input.spec{width:100%;min-width:60px;padding:2px 6px;font-size:12.5px}
+.skrow .nm input.cname{width:100%;padding:2px 6px}
+.skrow .base{text-align:center;color:var(--muted);font-size:13px}
+.skrow input.base{width:38px;text-align:center;padding:2px;color:var(--ink)}
+.skrow input.n{width:50px;text-align:center;padding:3px 2px}
+.skrow input.n:disabled{background:transparent;border-color:transparent;color:#b9bdc3;cursor:default}
+.skrow input.n.has{font-weight:700;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.skrow .tot{text-align:center;font-weight:700;font-size:15px}
+.skrow .tot.over{color:var(--bad)}
+.pools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pool{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.pool label{grid-column:1/3;font-weight:600;font-size:13px}
+.pool input{width:84px;font-size:17px;font-weight:700;text-align:center;padding:3px 6px}
+.pool .pl{text-align:right;font-size:13px}
+.pool .pl b{font-size:18px}
+.pool .pl.over b{color:var(--bad)}.pool .pl.done b{color:var(--good)}
+.pool small{grid-column:1/3;font-size:11.5px;color:var(--muted)}
+.pool.custom{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.skrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.occ{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);padding:0}
+.occ:hover{border-color:var(--accent)}
+.occ{font-size:15px;line-height:1}
+.occ.on{background:var(--accent);color:#ffd54a;border-color:var(--accent)}
+.skgroup{grid-column:auto;font-size:12px;font-weight:700;color:var(--accent);padding:10px 0 4px;border-bottom:1px solid var(--line)}
+.skrow.hidden{display:none}
+.delx{border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0 2px}
+.delx:hover{color:var(--bad)}
+.legend{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:6px;border-bottom:2px solid var(--accent)}
+table.t td{padding:4px 6px;border-bottom:1px solid var(--line2)}
+table.t input,table.t select{width:100%;padding:4px 6px}
+table.t .pc{font-weight:700;text-align:center;width:54px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+
+/* popover / toast / modal */
+.pop{position:absolute;top:50px;right:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px;width:290px;display:none;z-index:40}
+.pop.open{display:block}
+.pop h5{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.sw button{height:32px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper) inset}
+.pop .row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pop input[type=color]{width:44px;height:30px;padding:0;border-radius:6px;cursor:pointer}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:60;max-width:80vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:50}
+.modal.open{display:grid}
+.modal .box{background:var(--paper);border-radius:10px;padding:20px 22px;width:min(520px,92vw);max-height:80vh;overflow:auto}
+.modal.wide .box{width:min(880px,94vw);max-height:90vh}
+.botdata{width:100%;height:46vh;font-family:Consolas,'Courier New',monospace;font-size:12.5px;line-height:1.4;white-space:pre;background:var(--soft)}
+.botbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.modal h3{margin:0 0 10px}
+.modal ul{padding-left:18px}
+.modal .gain{color:var(--good);font-weight:700}
+
+/* print sheet (hidden on screen) */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:9mm}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#111;font-size:9.5pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print .pg{page-break-after:always;break-after:page}
+#print .pg:last-child{page-break-after:auto;break-after:auto}
+#print .ttl{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid var(--accent);padding-bottom:4px;margin-bottom:8px}
+#print .ttl h1{font-size:17pt;margin:0;color:var(--accent);letter-spacing:.3px}
+#print .ttl span{font-size:8.5pt;color:#555}
+#print .blk{border:1px solid #999;border-radius:4px;padding:6px 8px;margin-bottom:7px;break-inside:avoid}
+#print .blk h3{margin:-6px -8px 5px;padding:2px 8px;background:var(--accent);color:#fff;font-size:9pt;border-radius:3px 3px 0 0}
+#print .pinfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 12px}
+#print .pinfo div{border-bottom:1px solid #ccc;padding:1px 0;min-height:16px}
+#print .pinfo i{font-style:normal;color:#666;font-size:8pt;margin-right:4px}
+#print .top2{display:grid;grid-template-columns:1fr 32mm;gap:8px}
+#print .pimg{border:1px solid #999;border-radius:4px;height:40mm;overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:8pt}
+#print .pimg img{width:100%;height:100%;object-fit:cover}
+#print .pch{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center}
+#print .pch div{border:1px solid #bbb;border-radius:3px;padding:2px}
+#print .pch b{display:block;font-size:13pt}
+#print .pch small{font-size:7.5pt;color:#555;display:block}
+#print .pch small.k{font-size:9.5pt;font-weight:700;color:#111}
+#print .pch small.t{font-size:6.8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#print .pdv{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:5px;text-align:center}
+#print .pdv div{background:color-mix(in srgb,var(--accent) 10%,#fff);border-radius:3px;padding:2px}
+#print .pdv b{display:block;font-size:11pt}
+#print .pdv small{font-size:7pt;color:#444}
+#print .track{display:grid;gap:1px;font-size:6.8pt;text-align:center;margin-top:2px}
+#print .track span{border:1px solid #ccc;padding:1px 0;border-radius:2px}
+#print .track span.cur{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+#print .track span.x{color:#ccc;text-decoration:line-through}
+#print .pstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#print .pstat>div{display:flex;align-items:center;gap:8px;border:1px solid #ccc;border-radius:4px;padding:4px 8px}
+#print .pstat .l{width:17mm}
+#print .pstat .l b{display:block;font-size:13pt;color:var(--accent);line-height:1.1}
+#print .pstat .l small{font-size:7.5pt;color:#666}
+#print .pstat .v{flex:1;border:1.5px solid #777;border-radius:4px;height:10mm;display:grid;place-items:center;font-size:16pt;font-weight:700}
+#print .pstat .m{font-size:12pt;color:#333;white-space:nowrap}
+#print .pstat .m small{display:block;font-size:7pt;color:#777}
+#print .psk{column-count:3;column-gap:12px;font-size:8.8pt}
+#print .psk .g{font-weight:700;color:var(--accent);border-bottom:1px solid #999;margin:3px 0 1px;break-after:avoid}
+#print .psk .r{display:flex;align-items:baseline;gap:4px;break-inside:avoid;padding:1.4px 0}
+#print .psk .r .bx{width:8px;height:8px;border:1px solid #777;display:inline-block;flex:none;font-size:7pt;line-height:7px;text-align:center}
+#print .psk .r .nm{flex:1;border-bottom:1px dotted #bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#print .psk .r .nm .th{color:#888;font-size:7.6pt}
+#print .psk .r .nm .o{color:var(--accent);font-weight:700}
+#print .psk .r b{width:22px;text-align:right}
+#print .psk .r.dim{color:#888}
+#print table{width:100%;border-collapse:collapse;font-size:8.6pt}
+#print th{background:#eee;text-align:left;padding:2px 4px;border:1px solid #bbb;font-size:8pt}
+#print td{padding:2px 4px;border:1px solid #ccc;height:16px}
+#print .txt{white-space:pre-wrap;min-height:14mm;font-size:8.8pt}
+#print .cols2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#print .foot{font-size:7.5pt;color:#777;text-align:right;margin-top:4px}
+#pngwrap #print .pg+.pg{margin-top:26px;padding-top:22px;border-top:2px dashed #c8c8c8}
+
+@media (max-width:1100px){.layout{grid-template-columns:1fr}aside.side{position:static;max-height:none}.derived{grid-template-columns:repeat(5,1fr)}.skgrid,.skheads{grid-template-columns:1fr}.skgrid{grid-auto-flow:row;grid-template-rows:none!important}.skheads .skhead:nth-child(2){display:none}.info{grid-template-columns:1fr}.chars{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:1fr}}
+
+.f input,.f select,.f textarea{width:100%;min-width:0}
+.grid3{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trk .ctl input{min-width:0}
+.loctabs{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.loctabs button{border:none;background:var(--paper);padding:10px 12px 10px 34px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;color:var(--ink);position:relative}
+.loctabs button+button{border-top:1px solid var(--line)}
+.loctabs button:before{content:'';position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-7px;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+.loctabs button b{font-size:14.5px}
+.loctabs button small{font-size:11.5px;color:var(--muted)}
+.loctabs button:hover{background:var(--soft)}
+.loctabs button.on{background:var(--accent);color:#fff}
+.loctabs button.on:before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--accent)}
+.loctabs button.on small{color:rgba(255,255,255,.8)}
+.lochint{margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.ja{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',var(--font)}
+.brand .bshort{display:none}
+@media (max-width:1250px){.brand .bfull{display:none}.brand .bshort{display:inline}#saveState{display:none}header.top .btn{padding:6px 7px}header.top{gap:6px}header.top select{min-width:110px;max-width:180px}}
+@media (max-width:980px){header.top{position:static;flex-wrap:wrap;height:auto;padding:8px 12px}.skheads{top:0}aside.side{top:10px}section.card{scroll-margin-top:10px}}
+
+/* ===== phone (≤680px) ===== */
+@media (max-width:680px){
+  body{font-size:14px}
+  header.top{gap:6px;padding:8px 10px}
+  header.top select{flex:1 1 100%;max-width:none;order:-1}
+  header.top .brand{flex:1 1 auto}
+  header.top .sep,header.top .spacer{display:none}
+  header.top .btn{padding:5px 8px;font-size:13px}
+  .layout{padding:10px;gap:12px}
+  section.card{padding:14px 12px}
+  .info{grid-template-columns:1fr}
+  .portrait{height:160px;max-width:200px}
+  .fields{grid-template-columns:1fr 1fr}
+  .f.s2,.f.s4{grid-column:span 2}
+  .chars{grid-template-columns:1fr 1fr;gap:8px}
+  .ch{padding:8px}
+  .ch .val input{width:48px;font-size:19px}
+  .derived{grid-template-columns:repeat(3,1fr)}
+  .status{grid-template-columns:1fr}
+  .pools{grid-template-columns:1fr 1fr;gap:8px}
+  .modes{display:flex;flex-wrap:wrap}
+  .modes button{flex:1 1 auto;padding:8px 10px}
+  .steps div{font-size:12px}
+  .toolbar #skFilter{width:100%!important}
+  .skheads{top:0}
+  .skhead,.skrow{grid-template-columns:26px minmax(0,1fr) 40px 40px 40px 34px 20px;gap:4px}
+  .skhead>span:nth-child(3),.skrow>.base{display:none}
+  .skrow input.n{width:40px}
+  .skrow .nm small{display:none}
+  #s-weapons{overflow-x:auto}
+  #wTable{min-width:720px}
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .tray{gap:12px}
+  .chips{flex-wrap:wrap}
+  .modal .box{padding:16px 14px}
+  .botdata{height:40vh}
+  input,select,textarea{font-size:16px}
+  .skrow input.n,.skrow input.spec{font-size:15px}
+}
+
+/* ===== 7e overrides ===== */
+.layout{max-width:1560px}
+.chars{grid-template-columns:repeat(3,1fr)}
+.ch .hf{font-size:12px;color:var(--muted)}
+.ch .hf b{color:var(--ink);font-weight:600}
+.ch.luck{border-style:dashed}
+.derived{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.agebox{display:flex;flex-direction:column;gap:6px}
+.agebox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.agebox ul{margin:0;padding-left:18px}
+.status{grid-template-columns:repeat(4,1fr)}
+.conds{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r)}
+.conds label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.conds input{width:16px;height:16px;accent-color:var(--bad)}
+.conds b{margin-right:4px}
+.skhead,.skrow{grid-template-columns:28px minmax(0,1fr) 34px 46px 46px 46px 38px 50px 22px;gap:5px}
+.skrow .hf{text-align:center;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.skrow input.n{width:46px}
+.occ.lock{cursor:default;opacity:.85}
+.addsk{min-width:220px}
+.pool select{grid-column:1/3;font-size:12px;padding:3px 4px}
+.money{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:14px}
+#print .pch7{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center}
+#print .pch7 div{border:1px solid #bbb;border-radius:3px;padding:2px}
+#print .pch7 small{display:block;font-size:7.3pt;color:#555}
+#print .pch7 small.k{font-size:9.5pt;font-weight:700;color:#111}
+#print .pch7 small.t{font-size:6.6pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#print .pch7 b{display:block;font-size:13pt;line-height:1.15}
+#print .pch7 .hf{font-size:7.5pt;color:#333}
+#print .pstat{grid-template-columns:repeat(4,1fr)}
+#print .pcond{display:flex;gap:14px;font-size:8.3pt;margin-top:6px;flex-wrap:wrap}
+#print .pcond span:before{content:'☐ ';}
+#print .pcond span.on:before{content:'☑ ';}
+@media (max-width:1100px){.chars{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:1fr 1fr}.money{grid-template-columns:1fr}}
+@media (max-width:1350px){.status{grid-template-columns:1fr 1fr}}
+#print .psk .r .hf{font-size:7pt;color:#666;width:30px;text-align:right}
+
+@media (max-width:680px){
+  .chars{grid-template-columns:1fr 1fr}
+  .status{grid-template-columns:1fr}
+  .money{grid-template-columns:1fr}
+  .skhead,.skrow{grid-template-columns:26px minmax(0,1fr) 40px 40px 40px 34px 20px}
+  .skhead>span:nth-child(8),.skrow>.hf{display:none}
+  .skrow input.n{width:40px}
+  .conds{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="bfull">Call of Cthulhu</span><span class="bshort">CoC</span> <small>7th Ed.</small></div>
+  <select id="charSel" title="เลือกตัวละครที่บันทึกไว้"></select>
+  <button class="btn" id="bNew" title="สร้างตัวละครใหม่">+ ใหม่</button>
+  <button class="btn" id="bDup" title="ทำสำเนาตัวละครนี้">ทำสำเนา</button>
+  <button class="btn" id="bDel" title="ลบตัวละครนี้">ลบ</button>
+  <div class="sep"></div>
+  <button class="btn" id="bImport" title="เปิดไฟล์ .json ที่ส่งออกไว้">นำเข้าไฟล์</button>
+  <button class="btn" id="bExport" title="บันทึกตัวละครเป็นไฟล์ .json เก็บไว้">ส่งออกไฟล์</button>
+  <div class="spacer"></div>
+  <span id="saveState"></span>
+  <button class="btn" id="bTheme">โทนสี</button>
+  <button class="btn" id="bPng" title="บันทึกชีทเป็นรูปภาพ .png (2 หน้าต่อกันเป็นภาพเดียว)">ส่งออก PNG</button>
+  <button class="btn light" id="bPrint" title="พิมพ์ หรือบันทึกเป็น PDF">ส่งออก PDF</button>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+  <div class="pop" id="themePop">
+    <h5>สีหลัก</h5>
+    <div class="sw" id="swatches"></div>
+    <div class="row"><input type="color" id="customColor"><span>กำหนดสีเอง</span></div>
+    <h5>สีกระดาษ</h5>
+    <div class="row">
+      <button class="btn sm" data-paper="white">ขาว</button>
+      <button class="btn sm" data-paper="ivory">งาช้าง</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="panel">
+      <h4>แต้มทักษะ</h4>
+      <div class="pts" id="ptsOcc">
+        <div class="row"><span class="lbl">อาชีพ</span><span class="left" id="occLeft">—</span></div>
+        <div class="sub">ใช้ไป <span id="occUsed">0</span> / <span id="occTotal">0</span> <span id="occSrc"></span></div>
+        <div class="bar"><i id="occBar"></i></div>
+      </div>
+      <div class="pts" id="ptsPi">
+        <div class="row"><span class="lbl">ความสนใจส่วนตัว</span><span class="left" id="piLeft">—</span></div>
+        <div class="sub">ใช้ไป <span id="piUsed">0</span> / <span id="piTotal">0</span> <span id="piSrc"></span></div>
+        <div class="bar"><i id="piBar"></i></div>
+      </div>
+      <div class="pts" id="ptsOther">
+        <div class="row"><span class="lbl">+เพิ่ม (พิเศษ)</span><span class="left" id="otherLeft">—</span></div>
+        <div class="sub">ใช้ไป <span id="otherUsed">0</span> / <span id="otherTotal">ไม่จำกัด</span></div>
+        <div class="bar"><i id="otherBar"></i></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>ตรวจสอบ</h4>
+      <ul id="warnList"></ul>
+    </div>
+    <div class="panel">
+      <h4>ไปที่</h4>
+      <nav class="toc">
+        <a href="#s-info">1. ข้อมูลตัวละคร</a>
+        <a href="#s-chars">2. ค่าสถานะ</a>
+        <a href="#s-status">3. HP / MP / SAN / Luck</a>
+        <a href="#s-skills">4. ทักษะ</a>
+        <a href="#s-weapons">5. อาวุธและการต่อสู้</a>
+        <a href="#s-notes">6. ประวัติและทรัพย์สิน</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <section class="card" id="s-info">
+      <h2><span class="num">1</span>ข้อมูลตัวละคร</h2>
+      <p class="hint">ข้อมูลทุกช่องบันทึกอัตโนมัติในเบราว์เซอร์นี้ · กด "ส่งออกไฟล์" เพื่อเก็บสำรองหรือย้ายไปเครื่องอื่น</p>
+      <div class="info">
+        <div class="fields">
+          <div class="f s2"><label>ชื่อนักสืบ</label><input data-bind="meta.name" placeholder="เช่น Harvey Walters"></div>
+          <div class="f"><label>ผู้เล่น</label><input data-bind="meta.player"></div>
+          <div class="f"><label>ยุค</label>
+            <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option></select></div>
+          <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์ หรือเลือกในส่วนทักษะ"></div>
+          <div class="f"><label>อายุ (15–89)</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
+          <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
+          <div class="f s2"><label>ที่อยู่ปัจจุบัน</label><input data-bind="meta.residence"></div>
+          <div class="f s2"><label>บ้านเกิด</label><input data-bind="meta.birthplace"></div>
+        </div>
+        <div>
+          <div class="portrait" id="portrait" title="คลิกเพื่อใส่รูป">
+            <span id="portraitTxt">คลิกเพื่อใส่รูปตัวละคร</span>
+            <button class="btn sm rm" id="portraitRm">ลบรูป</button>
+          </div>
+          <input type="file" id="portraitFile" accept="image/*" hidden>
+        </div>
+      </div>
+      <datalist id="occList"></datalist>
+    </section>
+
+    <section class="card" id="s-chars">
+      <h2><span class="num">2</span>ค่าสถานะ (Characteristics)</h2>
+      <p class="hint">เลือกวิธีสร้างค่าสถานะตามที่ KP กำหนด · ทุกค่าแสดงครึ่ง (Hard) และ 1/5 (Extreme) ให้อัตโนมัติ · Luck ทอยแยก 3D6×5</p>
+      <div class="modes" id="charModes">
+        <button data-mode="roll">🎲 ทอยลงช่องเลย</button>
+        <button data-mode="assign">🎲 ทอยแล้วเลือกช่องเอง</button>
+        <button data-mode="points">แต้มรวมจาก KP</button>
+      </div>
+      <div class="modepanel" id="modePanel"></div>
+      <div class="chars" id="chars"></div>
+      <div class="derived" id="derived"></div>
+      <div class="agebox" id="ageBox"></div>
+    </section>
+
+    <section class="card" id="s-status">
+      <h2><span class="num">3</span>HP / MP / SAN / Luck ระหว่างเล่น</h2>
+      <p class="hint">ปุ่ม −/+ ปรับทีละ 1 หรือพิมพ์ค่าลงไปตรงๆ · "รีเซ็ต" คืนค่าเต็ม · ช่องรับดาเมจ/เสีย SAN จะบอกผลตามกฎให้</p>
+      <div class="status" id="status"></div>
+      <div class="conds" id="conds"></div>
+      <div class="rules">
+        <b>กฎ 7e:</b> ดาเมจครั้งเดียว ≥ ครึ่งหนึ่งของ HP สูงสุด = <b>Major Wound</b> · ดาเมจเกิน HP สูงสุด = ตายทันที · HP 0 = หมดสติ (ถ้ามี Major Wound = ใกล้ตาย) ·
+        เสีย SAN ≥ 5 ในครั้งเดียว → ทอย INT ถ้าผ่าน = <b>วิกลจริตชั่วคราว</b> · เสีย SAN ≥ 1/5 ของค่าตอนต้นวันภายในวันเดียว = <b>วิกลจริตไม่มีกำหนด</b> · SAN สูงสุด = 99 − Cthulhu Mythos
+      </div>
+    </section>
+
+    <section class="card" id="s-skills">
+      <h2><span class="num">4</span>ทักษะ (Skills)</h2>
+      <div class="steps">
+        <div><b>①</b> เลือกอาชีพ (หรือกด <b>★</b> หน้าทักษะเอง)</div>
+        <div><b>②</b> ลงแต้มช่อง <b>อาชีพ</b> ได้เฉพาะทักษะที่มี ★ (Credit Rating เป็นทักษะอาชีพเสมอ)</div>
+        <div><b>③</b> ลงแต้มช่อง <b>ส่วนตัว</b> ได้ทุกทักษะ</div>
+        <div><b>④</b> ช่อง <b>+เพิ่ม</b> ไว้ใส่แต้มจากการพัฒนาภายหลัง</div>
+      </div>
+      <div class="modepanel">
+        <div class="mp-row"><b>แต้มที่ KP ให้</b><span class="mp-hint">ช่องว่าง = ใช้ค่ามาตรฐานของ 7e · ใส่ตัวเลขเมื่อ KP กำหนดเอง · ระบบจะไม่ให้ลงแต้มเกิน</span><span style="flex:1"></span><button class="btn sm" id="poolsReset">คืนค่ามาตรฐานทั้งหมด</button></div>
+        <div class="pools">
+          <div class="pool" data-poolbox="occ"><label>แต้มอาชีพ</label><select id="occFormula" title="สูตรแต้มอาชีพ (ขึ้นกับอาชีพ)"></select><input class="num" data-pool="occ" inputmode="numeric"><span class="pl" data-pleft="occ"></span><small data-pstd="occ"></small></div>
+          <div class="pool" data-poolbox="pi"><label>แต้มความสนใจส่วนตัว</label><input class="num" data-pool="pi" inputmode="numeric"><span class="pl" data-pleft="pi"></span><small data-pstd="pi"></small></div>
+          <div class="pool" data-poolbox="other"><label>แต้ม +เพิ่ม (พิเศษ/พัฒนา)</label><input class="num" data-pool="other" inputmode="numeric"><span class="pl" data-pleft="other"></span><small data-pstd="other"></small></div>
+          <div class="pool" data-poolbox="cap"><label>เพดานต่อทักษะ (ตอนสร้าง)</label><input class="num" data-pool="cap" inputmode="numeric"><span class="pl">%</span><small data-pstd="cap"></small></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label>อาชีพ:</label>
+        <select id="occPreset"></select>
+        <span id="occFree" style="color:var(--muted);font-size:12.5px"></span>
+        <span class="grow"></span>
+        <input id="skFilter" placeholder="ค้นหาทักษะ (ไทย/อังกฤษ)…" style="width:190px">
+        <label style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="skOnlyUsed">เฉพาะที่ลงแต้ม/อาชีพ</label>
+      </div>
+      <div class="skheads">
+        <div class="skhead"><span title="ทักษะอาชีพ">★</span><span class="nm">ทักษะ</span><span>ฐาน</span><span>อาชีพ</span><span>ส่วนตัว</span><span>+เพิ่ม</span><span>รวม</span><span title="ครึ่ง (Hard) · 1/5 (Extreme)">½ · ⅕</span><span title="ติ๊กเมื่อใช้ทักษะสำเร็จ เพื่อทอยพัฒนา">✓</span></div>
+        <div class="skhead"><span title="ทักษะอาชีพ">★</span><span class="nm">ทักษะ</span><span>ฐาน</span><span>อาชีพ</span><span>ส่วนตัว</span><span>+เพิ่ม</span><span>รวม</span><span>½ · ⅕</span><span>✓</span></div>
+      </div>
+      <div class="skgrid" id="skgrid"></div>
+      <div class="toolbar" style="margin-top:14px">
+        <select id="addSkill" class="addsk"></select>
+        <button class="btn" id="improve" title="จบเซสชัน: ทอย d100 ให้ทุกทักษะที่ติ๊ก ✓ ถ้าได้มากกว่าค่าทักษะ (หรือ 96+) +1D10">ทอยพัฒนาทักษะที่ติ๊ก ✓</button>
+        <span class="grow"></span>
+        <span class="legend">ทักษะหลายสาขา (Art/Craft, Language, Science, Pilot, Survival) พิมพ์ชื่อสาขาในช่องข้างชื่อ · สาขาที่ 2 / Fighting / Firearms อื่นๆ เพิ่มจากเมนูด้านซ้าย</span>
+      </div>
+    </section>
+
+    <section class="card" id="s-weapons">
+      <h2><span class="num">5</span>อาวุธและการต่อสู้</h2>
+      <p class="hint">Damage Bonus <b id="dbInline">—</b> · Build <b id="buildInline">—</b> · Dodge <b id="dodgeInline">—</b> · เลือกทักษะที่ใช้ แล้ว % ปกติ/ยาก/ยากมาก จะดึงมาเอง</p>
+      <table class="t" id="wTable">
+        <thead><tr><th style="width:20%">อาวุธ</th><th style="width:18%">ทักษะที่ใช้</th><th style="width:96px;text-align:center">ปกติ/½/⅕</th><th>ความเสียหาย</th><th>ระยะ</th><th style="width:60px">โจมตี/รอบ</th><th style="width:70px">กระสุน</th><th style="width:60px">ขัดข้อง</th><th style="width:30px"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="toolbar" style="margin-top:10px"><button class="btn" id="addW">+ เพิ่มอาวุธ</button></div>
+    </section>
+
+    <section class="card" id="s-notes">
+      <h2><span class="num">6</span>ประวัติ ทรัพย์สิน และบันทึก</h2>
+      <p class="hint">ค่าเงินคำนวณจาก Credit Rating ได้ (ตารางยุค 1920s) · ทุกช่องพิมพ์ได้ยาวตามต้องการ</p>
+      <div class="money">
+        <div class="f"><label>ระดับการใช้จ่าย (Spending Level)</label><input data-bind="money.spending"></div>
+        <div class="f"><label>เงินสด (Cash)</label><input data-bind="money.cash"></div>
+        <div class="f"><label>ทรัพย์สิน (Assets)</label><input data-bind="money.assets"></div>
+        <button class="btn" id="calcMoney" title="คำนวณจาก Credit Rating ตามตารางยุค 1920s">คำนวณจาก Credit Rating</button>
+      </div>
+      <div class="grid2">
+        <div class="f"><label>รูปลักษณ์ (Personal Description)</label><textarea data-bind="notes.desc"></textarea></div>
+        <div class="f"><label>อุดมการณ์/ความเชื่อ (Ideology/Beliefs)</label><textarea data-bind="notes.ideology"></textarea></div>
+        <div class="f"><label>บุคคลสำคัญ (Significant People)</label><textarea data-bind="notes.people"></textarea></div>
+        <div class="f"><label>สถานที่สำคัญ (Meaningful Locations)</label><textarea data-bind="notes.locations"></textarea></div>
+        <div class="f"><label>ของล้ำค่า (Treasured Possessions)</label><textarea data-bind="notes.treasured"></textarea></div>
+        <div class="f"><label>นิสัย (Traits)</label><textarea data-bind="notes.traits"></textarea></div>
+        <div class="f"><label>บาดแผลและแผลเป็น (Injuries & Scars)</label><textarea data-bind="notes.injuries"></textarea></div>
+        <div class="f"><label>อาการกลัว/คลั่ง (Phobias & Manias)</label><textarea data-bind="notes.phobias"></textarea></div>
+        <div class="f"><label>คัมภีร์ คาถา และของลี้ลับ (Tomes, Spells & Artifacts)</label><textarea data-bind="notes.arcane"></textarea></div>
+        <div class="f"><label>สิ่งประหลาดที่เคยพบ (Encounters with Strange Entities)</label><textarea data-bind="notes.encounters"></textarea></div>
+        <div class="f"><label>อุปกรณ์และข้าวของ (Gear & Possessions)</label><textarea data-bind="notes.gear"></textarea></div>
+        <div class="f"><label>เพื่อนนักสืบ / บันทึกอื่นๆ</label><textarea data-bind="notes.other"></textarea></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box"><div id="modalBody"></div><div style="text-align:right;margin-top:14px"><button class="btn primary" id="modalOk">ตกลง</button></div></div></div>
+<div id="print"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= DATA (CoC 7th Edition) ================= */
+const CHARS=[
+  {k:'STR',th:'พละกำลัง',n:3,a:0,min:15,max:90,g:'a'},
+  {k:'DEX',th:'ความคล่องแคล่ว',n:3,a:0,min:15,max:90,g:'a'},
+  {k:'INT',th:'สติปัญญา',n:2,a:6,min:40,max:90,g:'b'},
+  {k:'CON',th:'ความอึด',n:3,a:0,min:15,max:90,g:'a'},
+  {k:'APP',th:'รูปลักษณ์',n:3,a:0,min:15,max:90,g:'a'},
+  {k:'POW',th:'พลังจิต',n:3,a:0,min:15,max:90,g:'a'},
+  {k:'SIZ',th:'ขนาดร่างกาย',n:2,a:6,min:40,max:90,g:'b'},
+  {k:'EDU',th:'การศึกษา',n:2,a:6,min:40,max:90,g:'b'},
+];
+CHARS.forEach(x=>{x.f=x.a?`(${x.n}D6+${x.a})×5`:`${x.n}D6×5`});
+const RGROUPS=[
+  {g:'a',f:'3D6×5',n:3,a:0,count:5,stats:['STR','CON','DEX','APP','POW']},
+  {g:'b',f:'(2D6+6)×5',n:2,a:6,count:3,stats:['SIZ','INT','EDU']},
+];
+const QUICK=[80,70,60,60,50,50,50,40];
+const STD_POOL=460;
+
+// key, thai, english, base, opts   base: number | 'DEXH' (DEX/2) | 'EDU'
+const SKILLS=[
+ ['accounting','บัญชี','Accounting',5],
+ ['anthropology','มานุษยวิทยา','Anthropology',1],
+ ['appraise','ประเมินราคา','Appraise',5],
+ ['archaeology','โบราณคดี','Archaeology',1],
+ ['artcraft','ศิลปะ/งานฝีมือ','Art/Craft',5,{spec:1}],
+ ['charm','ใช้เสน่ห์','Charm',15],
+ ['climb','ปีนป่าย','Climb',20],
+ ['computer','ใช้คอมพิวเตอร์','Computer Use',5,{modern:1}],
+ ['credit','ฐานะการเงิน','Credit Rating',0,{credit:1}],
+ ['mythos','ตำนานคธูลู','Cthulhu Mythos',0,{mythos:1}],
+ ['disguise','ปลอมตัว','Disguise',5],
+ ['dodge','หลบหลีก','Dodge','DEXH'],
+ ['drive','ขับรถยนต์','Drive Auto',20],
+ ['elecrepair','ซ่อมไฟฟ้า','Elec. Repair',10],
+ ['electronics','อิเล็กทรอนิกส์','Electronics',1,{modern:1}],
+ ['fasttalk','พูดหว่านล้อม','Fast Talk',5],
+ ['firstaid','ปฐมพยาบาล','First Aid',30],
+ ['history','ประวัติศาสตร์','History',5],
+ ['intimidate','ข่มขู่','Intimidate',15],
+ ['jump','กระโดด','Jump',20],
+ ['langother','ภาษาอื่น','Language (Other)',1,{spec:1}],
+ ['langown','ภาษาแม่','Language (Own)','EDU',{spec:1}],
+ ['law','กฎหมาย','Law',5],
+ ['library','เสิร์ช/หาข้อมูล','Library Use',20],
+ ['listen','ฟัง','Listen',20],
+ ['locksmith','สะเดาะกุญแจ','Locksmith',1],
+ ['mechrepair','ซ่อมเครื่องกล','Mech. Repair',10],
+ ['medicine','การแพทย์','Medicine',1],
+ ['naturalworld','ธรรมชาติวิทยา','Natural World',10],
+ ['navigate','นำทาง','Navigate',10],
+ ['occult','ศาสตร์ลี้ลับ','Occult',5],
+ ['heavymach','ใช้เครื่องจักรหนัก','Op. Hvy. Machine',1],
+ ['persuade','โน้มน้าว','Persuade',10],
+ ['pilot','ขับยาน','Pilot',1,{spec:1}],
+ ['psychology','จิตวิทยา','Psychology',10],
+ ['psychoanalysis','จิตวิเคราะห์','Psychoanalysis',1],
+ ['ride','ขี่ม้า','Ride',5],
+ ['science','วิทยาศาสตร์','Science',1,{spec:1}],
+ ['sleight','มือไว','Sleight of Hand',10],
+ ['spot','สังเกต','Spot Hidden',25],
+ ['stealth','ลอบเร้น','Stealth',20],
+ ['survival','เอาตัวรอด','Survival',10,{spec:1}],
+ ['swim','ว่ายน้ำ','Swim',20],
+ ['throw','ขว้างปา','Throw',20],
+ ['track','แกะรอย','Track',10],
+ ['brawl','ต่อสู้มือเปล่า','Fighting (Brawl)',25,{grp:'combat'}],
+ ['handgun','ปืนพก','Firearms (Handgun)',20,{grp:'firearm'}],
+ ['rifle','ไรเฟิล/ลูกซอง','Firearms (Rifle/Shotgun)',25,{grp:'firearm'}],
+];
+const SKDEF=Object.fromEntries(SKILLS.map(([k,th,en,base,o])=>[k,{k,th,en,base,o:o||{}}]));
+const GROUPS=[['general','General · ทักษะทั่วไป'],['combat','Fighting · การต่อสู้ประชิด'],['firearm','Firearms · อาวุธปืน']];
+const ADDABLE=[
+ ['Fighting',[['Fighting (Axe)','ขวาน',15,'combat'],['Fighting (Chainsaw)','เลื่อยยนต์',10,'combat'],['Fighting (Flail)','กระบองหนาม',10,'combat'],['Fighting (Garrote)','ลวดรัดคอ',15,'combat'],['Fighting (Spear)','หอก',20,'combat'],['Fighting (Sword)','ดาบ',20,'combat'],['Fighting (Whip)','แส้',5,'combat']]],
+ ['Firearms',[['Firearms (Bow)','ธนู',15,'firearm'],['Firearms (Flamethrower)','ปืนพ่นไฟ',10,'firearm'],['Firearms (Heavy Weapons)','อาวุธหนัก',10,'firearm'],['Firearms (Machine Gun)','ปืนกล',10,'firearm'],['Firearms (Submachine Gun)','ปืนกลมือ',15,'firearm']]],
+ ['เพิ่มอีกสาขา',[['Art/Craft ()','ศิลปะ/งานฝีมือ',5],['Language (Other) ()','ภาษาอื่น',1],['Science ()','วิทยาศาสตร์',1],['Pilot ()','ขับยาน',1],['Survival ()','เอาตัวรอด',10]]],
+ ['ทักษะหายาก (Uncommon)',[['Animal Handling','ฝึกสัตว์',5],['Artillery','ปืนใหญ่',1],['Demolitions','วัตถุระเบิด',1],['Diving','ดำน้ำ',1],['Hypnosis','สะกดจิต',1],['Read Lips','อ่านปาก',1],['Lore ()','ความรู้เฉพาะทาง',1]]],
+];
+const OCCF={
+  edu4:{label:'EDU×4',need:['EDU'],fn:c=>c.EDU*4},
+  edu2dexstr:{label:'EDU×2 + (DEX หรือ STR)×2',need:['EDU','DEX','STR'],fn:c=>c.EDU*2+Math.max(c.DEX,c.STR)*2},
+  edu2dex:{label:'EDU×2 + DEX×2',need:['EDU','DEX'],fn:c=>c.EDU*2+c.DEX*2},
+  edu2str:{label:'EDU×2 + STR×2',need:['EDU','STR'],fn:c=>c.EDU*2+c.STR*2},
+  edu2app:{label:'EDU×2 + APP×2',need:['EDU','APP'],fn:c=>c.EDU*2+c.APP*2},
+  edu2pow:{label:'EDU×2 + POW×2',need:['EDU','POW'],fn:c=>c.EDU*2+c.POW*2},
+};
+// Occupation examples from the 7e Investigator Handbook (keeper may vary). 'key:Spec' fills specialty, '+Name|base|thai' adds a row.
+const OCC={
+ antiquarian:{th:'นักสะสมของเก่า (Antiquarian)',f:'edu4',cr:[30,70],skills:['appraise','artcraft','history','library','langother','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
+ archaeologist:{th:'นักโบราณคดี (Archaeologist)',f:'edu4',cr:[10,40],skills:['appraise','archaeology','history','langother','library','spot','mechrepair','navigate'],free:''},
+ author:{th:'นักเขียน (Author)',f:'edu4',cr:[9,30],skills:['artcraft:Literature','history','library','occult','langother','langown','psychology'],free:'อื่นๆ 1 (Occult หรือ Natural World)'},
+ dilettante:{th:'ผู้ดีมีอันจะกิน (Dilettante)',f:'edu2app',cr:[50,99],skills:['artcraft','handgun','langother','ride'],free:'ทักษะสื่อสาร 1 + อื่นๆ 3'},
+ doctor:{th:'แพทย์ (Doctor of Medicine)',f:'edu4',cr:[30,80],skills:['firstaid','langother:Latin','medicine','psychology','science:Biology','+Science (Pharmacy)|1|วิทยาศาสตร์ (เภสัช)'],free:'สาขาวิชาการ 2'},
+ journalist:{th:'นักข่าว (Journalist)',f:'edu4',cr:[9,30],skills:['artcraft:Photography','history','library','langown','psychology'],free:'ทักษะสื่อสาร 1 + อื่นๆ 2'},
+ lawyer:{th:'ทนายความ (Lawyer)',f:'edu4',cr:[30,80],skills:['accounting','law','library','psychology'],free:'ทักษะสื่อสาร 2 + อื่นๆ 2'},
+ librarian:{th:'บรรณารักษ์ (Librarian)',f:'edu4',cr:[9,35],skills:['accounting','library','langother','langown'],free:'อื่นๆ 4'},
+ police:{th:'นักสืบตำรวจ (Police Detective)',f:'edu2dexstr',cr:[20,50],skills:['disguise','handgun','law','listen','psychology','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
+ pi:{th:'นักสืบเอกชน (Private Investigator)',f:'edu2dexstr',cr:[9,30],skills:['artcraft:Photography','disguise','law','library','psychology','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
+ professor:{th:'ศาสตราจารย์ (Professor)',f:'edu4',cr:[20,70],skills:['library','langother','langown','psychology'],free:'อื่นๆ 4 (สายวิชาการ)'},
+ parapsych:{th:'นักจิตศาสตร์ (Parapsychologist)',f:'edu4',cr:[9,30],skills:['anthropology','artcraft:Photography','history','library','occult','langother','psychology'],free:'อื่นๆ 1'},
+ soldier:{th:'ทหาร (Soldier)',f:'edu2dexstr',cr:[9,30],skills:['climb','dodge','brawl','rifle','stealth','survival'],free:'2 อย่างจาก First Aid / Mech. Repair / Language (Other)'},
+};
+const THEMES=[['#2f3439','กราไฟต์'],['#1f3a5f','กรมท่า'],['#7a1f2b','เลือดหมู'],['#2d5a3d','เขียวป่า'],['#6b4f2a','ซีเปีย'],['#4b3b6b','ม่วงหม่น']];
+const CONDS=[['major','Major Wound','บาดเจ็บสาหัส'],['uncon','Unconscious','หมดสติ'],['dying','Dying','ใกล้ตาย'],['tempIns','Temporary Insanity','วิกลจริตชั่วคราว'],['indefIns','Indefinite Insanity','วิกลจริตไม่มีกำหนด']];
+
+/* ================= UTIL ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const roll=(n,s)=>{let t=0;for(let i=0;i<n;i++)t+=1+Math.floor(Math.random()*s);return t};
+const rollChar=x=>(roll(x.n,6)+x.a)*5;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int0=v=>{const n=parseInt(v,10);return isNaN(n)?0:n};
+const intN=v=>{if(v===''||v==null)return null;const n=parseInt(v,10);return isNaN(n)?null:n};
+const half=v=>Math.floor(v/2), fifth=v=>Math.floor(v/5);
+const LS_ALL='coc7e.characters.v1',LS_CUR='coc7e.current',LS_THEME='coc7e.theme';
+let lsOk=true;
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){lsOk=false;return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){lsOk=false;return false}}
+};
+function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||2200)}
+function modal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('open')}
+$('#modalOk').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+
+/* ================= MODEL ================= */
+function defaultWeapons(){return [{name:'Unarmed (มือเปล่า)',skill:'brawl',dmg:'1D3+DB',range:'ประชิด',atk:'1',ammo:'',malf:''}]}
+function normalize(c){
+  c=c&&typeof c==='object'?c:{};
+  const o={
+    id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
+    meta:Object.assign({name:'',player:'',occupation:'',residence:'',birthplace:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
+    chars:{},luck:intN(c.luck),
+    cur:Object.assign({hp:null,mp:null,san:null,luck:null},c.cur||{}),
+    cond:Object.assign({major:false,uncon:false,dying:false,tempIns:false,indefIns:false},c.cond||{}),
+    occPreset:c.occPreset||'',occFormula:Object.prototype.hasOwnProperty.call(OCCF,c.occFormula)?c.occFormula:'edu4',ageEduGain:Math.max(0,int0(c.ageEduGain)),skills:[],
+    skillPools:(()=>{const sp=Object.assign({occ:null,pi:null,other:null,cap:null},c.skillPools||{});Object.keys(sp).forEach(k=>sp[k]=intN(sp[k]));return sp})(),
+    charMode:['roll','assign','points'].includes(c.charMode)?c.charMode:'roll',
+    charPool:intN(c.charPool),freeAssign:!!c.freeAssign,
+    rollPool:Array.isArray(c.rollPool)?c.rollPool.filter(x=>x&&typeof x==='object').map(x=>({v:int0(x.v),g:String(x.g),used:x.used||null})):[],
+    ageLog:c.ageLog||'',
+    weapons:Array.isArray(c.weapons)?c.weapons.filter(w=>w&&typeof w==='object').map(w=>Object.assign({name:'',skill:'',dmg:'',range:'',atk:'1',ammo:'',malf:''},w)):defaultWeapons(),
+    notes:Object.assign({desc:'',ideology:'',people:'',locations:'',treasured:'',traits:'',injuries:'',phobias:'',arcane:'',encounters:'',gear:'',other:''},c.notes||{}),
+    money:Object.assign({spending:'',cash:'',assets:''},c.money||{}),
+  };
+  CHARS.forEach(x=>{o.chars[x.k]=intN((c.chars||{})[x.k])});
+  ['hp','mp','san','luck'].forEach(k=>{o.cur[k]=intN(o.cur[k])});
+  Object.keys(o.cond).forEach(k=>o.cond[k]=!!o.cond[k]);
+  o.meta.age=intN(o.meta.age);
+  // hardening for imported files: plain strings only, safe portrait, known keys only
+  const str=v=>v==null||typeof v==='object'?'':String(v);
+  ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
+  if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
+  if(!['1920','1890','modern'].includes(o.meta.era))o.meta.era='1920';
+  if(!Object.prototype.hasOwnProperty.call(OCC,o.occPreset))o.occPreset='';
+  o.rollPool=o.rollPool.filter(x=>x&&typeof x==='object').map(x=>({v:x.v,g:x.g,used:CHARS.some(c=>c.k===x.used)?x.used:null}));
+  o.weapons=o.weapons.map(w=>{Object.keys(w).forEach(k=>{w[k]=w[k]==null?'':String(w[k])});return w});
+  const old={};(c.skills||[]).forEach(s=>{if(s&&!s.custom)old[s.key]=s});
+  o.skills=SKILLS.map(([key])=>{const p=old[key]||{};return{key,spec:p.spec||'',occ:int0(p.occ),pi:int0(p.pi),other:int0(p.other),isOcc:key==='credit'?true:!!p.isOcc,chk:!!p.chk}});
+  (c.skills||[]).filter(s=>s&&s.custom).forEach(s=>o.skills.push({key:(typeof s.key==='string'&&/^c_[a-z0-9]+$/i.test(s.key)&&!o.skills.some(x=>x.key===s.key))?s.key:('c_'+uid()),custom:true,name:s.name||'',th:s.th||'',grp:['combat','firearm'].includes(s.grp)?s.grp:'general',base:int0(s.base),occ:int0(s.occ),pi:int0(s.pi),other:int0(s.other),isOcc:!!s.isOcc,chk:!!s.chk}));
+  o.skills.forEach(s=>{if(!s.custom)s.spec=str(s.spec);if(s.custom){s.name=str(s.name);if('th' in s)s.th=str(s.th)}});
+  return o;
+}
+let ALL=store.get(LS_ALL,{});
+if(!ALL||typeof ALL!=='object'||Array.isArray(ALL))ALL={};
+Object.keys(ALL).forEach(k=>{ALL[k]=normalize(ALL[k]);ALL[k].id=k});
+let S=null;
+
+const grpOf=s=>s.custom?s.grp:(SKDEF[s.key].o.grp||'general');
+function baseOf(s){
+  if(s.custom)return s.base;
+  const b=SKDEF[s.key].base,c=S.chars;
+  if(b==='DEXH')return half(c.DEX||0);
+  if(b==='EDU')return c.EDU||0;
+  return b;
+}
+const totalOf=s=>baseOf(s)+s.occ+s.pi+s.other;
+const skillName=(s,withTh)=>{
+  if(s.custom)return (s.name||'(ทักษะใหม่)')+(withTh===false||!s.th?'':` · ${s.th}`);
+  const d=SKDEF[s.key];return d.en+(s.spec?` (${s.spec})`:'')+(withTh===false?'':` · ${d.th}`);
+};
+function dbBuild(t){
+  if(t<=64)return['−2','−2'];if(t<=84)return['−1','−1'];if(t<=124)return['0','0'];
+  if(t<=164)return['+1D4','+1'];if(t<=204)return['+1D6','+2'];
+  const k=Math.floor((t-205)/80);return['+'+(2+k)+'D6','+'+(3+k)];
+}
+function ageInfo(age){
+  if(age==null)return null;
+  if(age<15||age>89)return{bad:true};
+  if(age<20)return{edu:0,young:true,dedFrom:'STR และ/หรือ SIZ',ded:5,eduMinus:5,app:0,mov:0};
+  if(age<40)return{edu:1,ded:0,app:0,mov:0};
+  if(age<50)return{edu:2,ded:5,app:5,mov:1};
+  if(age<60)return{edu:3,ded:10,app:10,mov:2};
+  if(age<70)return{edu:4,ded:20,app:15,mov:3};
+  if(age<80)return{edu:4,ded:40,app:20,mov:4};
+  return{edu:4,ded:80,app:25,mov:5};
+}
+function derive(){
+  const c=S.chars,has=k=>c[k]!=null;
+  const mythos=S.skills.find(s=>s.key==='mythos');
+  const myth=mythos?totalOf(mythos):0;
+  const F=OCCF[S.occFormula];
+  const occStd=F.need.every(has)?F.fn(c):null;
+  const piStd=has('INT')?c.INT*2:null;
+  let mov=null;
+  if(has('STR')&&has('DEX')&&has('SIZ')){
+    mov=(c.STR<c.SIZ&&c.DEX<c.SIZ)?7:(c.STR>c.SIZ&&c.DEX>c.SIZ)?9:8;
+    const ai=ageInfo(S.meta.age);if(ai&&!ai.bad)mov-=ai.mov;
+  }
+  const db=has('STR')&&has('SIZ')?dbBuild(c.STR+c.SIZ):null;
+  const dodge=S.skills.find(s=>s.key==='dodge');
+  return{
+    hp:has('CON')&&has('SIZ')?Math.floor((c.CON+c.SIZ)/10):null,
+    mp:has('POW')?Math.floor(c.POW/5):null,
+    san0:has('POW')?Math.min(99,c.POW):null,
+    maxSan:99-myth,
+    luck:S.luck,
+    db:db?db[0]:null,build:db?db[1]:null,mov,
+    dodge:dodge&&has('DEX')?totalOf(dodge):null,
+    occStd,piStd,
+    occPts:S.skillPools.occ??occStd,
+    piPts:S.skillPools.pi??piStd,
+    otherPts:S.skillPools.other,
+    cap:S.skillPools.cap??99,
+  };
+}
+function curVal(k,D){
+  const max=k==='hp'?D.hp:k==='mp'?D.mp:k==='san'?D.maxSan:99;
+  let v=S.cur[k];
+  if(v==null){v=k==='san'?(D.san0==null?null:Math.min(D.san0,D.maxSan)):k==='luck'?S.luck:max}
+  return{v,max};
+}
+
+/* ================= SAVE ================= */
+let saveT=null;
+function touch(){S.updated=Date.now();clearTimeout(saveT);$('#saveState').textContent='กำลังบันทึก…';saveT=setTimeout(saveNow,350)}
+function saveNow(){
+  clearTimeout(saveT);
+  ALL[S.id]=S;
+  const ok=store.set(LS_ALL,ALL)&&store.set(LS_CUR,S.id);
+  const t=new Date(S.updated);
+  $('#saveState').textContent=ok?`บันทึกแล้ว ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:'⚠ บันทึกในเบราว์เซอร์ไม่ได้ — ใช้ "ส่งออกไฟล์"';
+  refreshCharSel();
+}
+function refreshCharSel(){
+  const list=Object.values(ALL).sort((a,b)=>b.updated-a.updated);
+  $('#charSel').innerHTML=list.map(c=>`<option value="${esc(c.id)}"${c.id===S.id?' selected':''}>${esc(c.meta.name||'(ยังไม่ตั้งชื่อ)')}${c.meta.occupation?' — '+esc(c.meta.occupation):''}</option>`).join('');
+}
+const isBlank=c=>!c.meta.name&&!c.meta.portrait&&c.luck==null&&CHARS.every(x=>c.chars[x.k]==null)&&c.skills.every(s=>!(s.occ||s.pi||s.other||s.custom));
+function load(id){
+  if(S){if(S.id!==id&&isBlank(S)&&ALL[id]){delete ALL[S.id];store.set(LS_ALL,ALL)}else saveNow()}
+  S=ALL[id]||normalize({});
+  ALL[S.id]=S;
+  renderAll();saveNow();
+}
+window.addEventListener('beforeunload',()=>{if(S)saveNow()});
+
+/* ================= RENDER ================= */
+let selChip=null,dragChip=null;
+function renderAll(){
+  $$('[data-bind]').forEach(el=>{const [a,b]=el.dataset.bind.split('.');const v=S[a][b];el.value=v==null?'':v});
+  $$('[data-pool]').forEach(x=>{const v=S.skillPools[x.dataset.pool];x.value=v==null?'':v});
+  $('#occFormula').value=S.occFormula;
+  selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();
+  $('#occPreset').value=S.occPreset||'';
+  refresh();
+}
+function charCard(x,m){
+  let ctl;
+  if(m==='roll')ctl=`<button class="die" data-roll="${x.k}" title="ทอย ${x.f}">🎲 ทอย</button>`;
+  else if(m==='points')ctl=`<span class="pm"><button data-pm="${x.k}" data-d="-5" title="−5 (กด Shift = −1)">−</button><button data-pm="${x.k}" data-d="5" title="+5 (กด Shift = +1)">+</button></span>`;
+  else ctl=`<span class="slot" data-slot="${x.k}"></span>`;
+  const sub=m==='points'?`ช่วง ${x.min}–${x.max}`:x.f;
+  return `<div class="ch" data-ck="${x.k}">
+     <div class="k">${x.k}</div>
+     <div class="val"><input class="num" data-char="${x.k}" inputmode="numeric" value="${S.chars[x.k]??''}" aria-label="${x.k}"></div>
+     <div class="th">${x.th} · <span class="hf" data-hf="${x.k}"></span></div>
+     <div class="foot"><span>${sub}</span>${ctl}</div>
+   </div>`;
+}
+function renderChars(){
+  const m=S.charMode;
+  $$('#charModes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  $('#chars').innerHTML=CHARS.map(x=>charCard(x,m)).join('')+`
+   <div class="ch luck" data-ck="LUCK">
+     <div class="k">Luck</div>
+     <div class="val"><input class="num" id="luckIn" inputmode="numeric" value="${S.luck??''}" aria-label="Luck"></div>
+     <div class="th">โชค · ทอยแยกต่างหาก</div>
+     <div class="foot"><span>3D6×5</span><button class="die" id="rollLuck" title="ทอย 3D6×5">🎲 ทอย</button></div>
+   </div>`;
+  renderModePanel();
+}
+function renderModePanel(){
+  const m=S.charMode,P=$('#modePanel');
+  if(m==='roll')P.innerHTML=`<div class="mp-row"><button class="btn primary" id="rollAll">🎲 ทอยทั้งหมด (รวม Luck)</button><button class="btn" id="clearChars">ล้างค่า</button><span class="mp-hint">ทอยแล้วค่าจะลงช่องนั้นทันที · กด 🎲 ในแต่ละช่องเพื่อทอยทีละค่า หรือพิมพ์ตัวเลขเอง (↑↓ ปรับทีละ 1)</span></div>`;
+  else if(m==='assign')P.innerHTML=`<div class="mp-row"><button class="btn primary" id="rollSet">🎲 ทอยชุดค่า</button><button class="btn" id="quickSet" title="ชุดค่ามาตรฐาน 7e สำหรับสร้างตัวละครเร็ว">ใช้ชุดค่ามาตรฐาน (80, 70, 60, 60, 50, 50, 50, 40)</button><button class="btn" id="unassignAll">เอาค่าออกจากทุกช่อง</button><label class="mp-hint" style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="freeAssign" ${S.freeAssign?'checked':''}>วางช่องไหนก็ได้ (ไม่แยกตามสูตรลูกเต๋า)</label></div><div class="tray" id="tray"></div><div class="mp-hint" id="trayHint"></div>`;
+  else P.innerHTML=`<div class="mp-row"><b>KP ให้แต้มรวม</b><input id="charPool" class="num" inputmode="numeric" style="width:84px;font-size:18px;font-weight:700;text-align:center" value="${S.charPool??''}" placeholder="${STD_POOL}"><span class="mp-hint">ใช้ไป <b id="poolUsed">0</b> · เหลือ</span><span class="pool-left" id="poolLeft">—</span><span style="flex:1"></span><button class="btn" id="clearChars">ล้างค่า</button></div><div class="mp-hint">ช่องว่าง = มาตรฐาน 7e ${STD_POOL} แต้ม (ไม่รวม Luck) · กด −/+ ทีละ 5 (กด Shift ค้าง = ทีละ 1) หรือพิมพ์ตัวเลข · ใช้เกินแต้มรวมไม่ได้ · STR, CON, DEX, APP, POW ช่วง 15–90 · SIZ, INT, EDU ช่วง 40–90</div>`;
+}
+const poolTotal=()=>S.charPool??STD_POOL;
+const chipOk=(c,k)=>S.freeAssign||c.g==='q'||c.g===CHARS.find(x=>x.k===k).g;
+const canAssign=(i,k)=>!!S.rollPool[i]&&k!=='LUCK'&&chipOk(S.rollPool[i],k);
+function renderTray(){
+  const T=$('#tray');
+  CHARS.forEach(x=>{const c=$(`.ch[data-ck="${x.k}"]`);if(c)c.classList.toggle('target',S.charMode==='assign'&&selChip!=null&&canAssign(selChip,x.k))});
+  if(S.charMode!=='assign'||!T)return;
+  CHARS.forEach(x=>{const sl=$(`[data-slot="${x.k}"]`);if(sl){const c=S.rollPool.find(c=>c.used===x.k);sl.textContent=c?'จากชุดค่า':S.chars[x.k]!=null?'พิมพ์เอง':'ว่าง'}});
+  if(!S.rollPool.length){T.innerHTML='';$('#trayHint').textContent='กด "ทอยชุดค่า" (3D6×5 ห้าค่า + (2D6+6)×5 สามค่า) หรือ "ใช้ชุดค่ามาตรฐาน" แล้วเลือกเองว่าจะใส่ค่าไหนในช่องไหน · Luck ทอยแยกที่ช่อง Luck';return}
+  const groups=S.rollPool.some(c=>c.g==='q')?[{g:'q',f:'ชุดค่ามาตรฐาน',stats:['ช่องไหนก็ได้']}]:RGROUPS;
+  T.innerHTML=groups.map(g=>`<div class="grp"><small>${g.f} → ${S.freeAssign||g.g==='q'?'ช่องไหนก็ได้':g.stats.join(' / ')}</small><div class="chips">${S.rollPool.map((c,i)=>c.g!==g.g?'':`<div role="button" class="chip${c.used?' used':''}${selChip===i?' sel':''}" data-chip="${i}" draggable="true" title="${c.used?'คลิกเพื่อย้าย/เอาออกจาก '+c.used:'คลิกแล้วเลือกช่อง หรือลากไปวาง'}">${c.v}${c.used?`<small>${c.used}</small>`:''}</div>`).join('')}</div></div>`).join('');
+  const free=S.rollPool.filter(c=>!c.used).length;
+  $('#trayHint').innerHTML=selChip!=null&&S.rollPool[selChip]?`เลือกค่า <b>${S.rollPool[selChip].v}</b> แล้ว → คลิกช่องค่าสถานะที่มีกรอบประ (Esc = ยกเลิก)`:free?`เหลือ ${free} ค่าที่ยังไม่ได้วาง · คลิกตัวเลข แล้วคลิกช่อง (หรือลากไปวาง)`:'✓ วางครบทุกค่าแล้ว · คลิกค่าที่วางแล้วเพื่อย้ายช่อง';
+}
+function syncCharInputs(){
+  CHARS.forEach(x=>{const el=$(`[data-char="${x.k}"]`);if(el&&document.activeElement!==el)el.value=S.chars[x.k]??''});
+  const l=$('#luckIn');if(l&&document.activeElement!==l)l.value=S.luck??'';
+}
+function assignChip(i,k){
+  const c=S.rollPool[i];if(!c||k==='LUCK')return;
+  if(!canAssign(i,k)){const g=RGROUPS.find(g=>g.g===c.g);toast(`ค่าจาก ${g.f} ใส่ได้เฉพาะ ${g.stats.join(', ')} (หรือติ๊ก "วางช่องไหนก็ได้")`,3200);return}
+  S.rollPool.forEach(o=>{if(o.used===k)o.used=null});
+  if(c.used&&c.used!==k)S.chars[c.used]=null;
+  c.used=k;S.chars[k]=c.v;
+  let nxt=S.rollPool.findIndex(o=>!o.used&&(S.freeAssign||o.g===c.g));
+  if(nxt<0)nxt=S.rollPool.findIndex(o=>!o.used);
+  selChip=nxt>=0?nxt:null;
+  syncCharInputs();touch();refresh();
+}
+function newPool(list){
+  if((S.rollPool.some(c=>c.used)||CHARS.some(x=>S.chars[x.k]!=null))&&!confirm('สร้างชุดค่าใหม่? ค่าในทุกช่อง (ยกเว้น Luck) จะถูกล้าง'))return false;
+  S.rollPool=list;CHARS.forEach(x=>S.chars[x.k]=null);selChip=0;syncCharInputs();touch();refresh();return true;
+}
+function rollSet(){
+  const L=[];RGROUPS.forEach(g=>{const a=[];for(let i=0;i<g.count;i++)a.push({v:(roll(g.n,6)+g.a)*5,g:g.g,used:null});a.sort((x,y)=>y.v-x.v);L.push(...a)});
+  newPool(L);
+}
+function quickSet(){newPool(QUICK.map(v=>({v,g:'q',used:null})))}
+const poolUsed=()=>CHARS.reduce((t,x)=>t+(S.chars[x.k]||0),0)-(S.ageEduGain||0);
+function stepPoints(k,d){
+  const x=CHARS.find(c=>c.k===k),left=poolTotal()-poolUsed();let v=S.chars[k];
+  if(d>0){
+    if(v==null){if(left<x.min){toast(`แต้มเหลือไม่พอ (ต้องใช้อย่างน้อย ${x.min})`);return}v=x.min}
+    else{const add=Math.min(d,x.max+(k==='EDU'?(S.ageEduGain||0):0)-v,left);if(add<=0){toast(v>=x.max?`${k} สูงสุดได้ ${x.max}`:'แต้มรวมหมดแล้ว');return}v+=add}
+  }else{if(v==null)return;v=Math.max(x.min,v+d)}
+  S.chars[k]=v;syncCharInputs();touch();refresh();
+}
+function clampPoints(k){
+  const x=CHARS.find(c=>c.k===k),v=S.chars[k];if(v==null)return;
+  let nv=Math.min(x.max+(k==='EDU'?(S.ageEduGain||0):0),Math.max(x.min,v));
+  nv=Math.min(nv,poolTotal()-(poolUsed()-v));if(nv<x.min){nv=null;toast(`แต้มรวมเหลือไม่พอสำหรับ ${k}`)}
+  if(nv!==v){S.chars[k]=nv;if(nv!=null)toast(`${k} ปรับเป็น ${nv} (ช่วง ${x.min}–${x.max} และไม่เกินแต้มที่เหลือ)`,3000);syncCharInputs();touch();refresh()}
+}
+function clampSkill(i,f){
+  const s=S.skills[i],D=derive(),v=s[f];if(!v)return;
+  let max=Infinity,why='';
+  const pool=f==='occ'?D.occPts:f==='pi'?D.piPts:D.otherPts;
+  if(pool!=null){const m=pool-S.skills.reduce((t,o,j)=>t+(j===i?0:o[f]),0);if(m<max){max=m;why='แต้มเหลือไม่พอ'}}
+  if(f!=='other'){const m=D.cap-(baseOf(s)+(f==='occ'?s.pi:s.occ));if(m<max){max=m;why=`เพดาน ${D.cap}%`}}
+  if(s.key==='mythos'&&f!=='other'){max=0;why='ลงแต้มสร้างตัวละครใน Cthulhu Mythos ไม่ได้'}
+  max=Math.max(0,max);
+  if(v>max){s[f]=max;const el=$(`.skrow[data-i="${i}"] [data-f="${f}"]`);if(el)el.value=max||'';toast(`${skillName(s,false)}: ปรับเป็น ${max} (${why})`,3000);touch();refresh()}
+}
+function renderStatus(){
+  const T=[['hp','HP','พลังชีวิต'],['mp','MP','พลังเวท'],['san','SAN','สติ'],['luck','Luck','โชค']];
+  $('#status').innerHTML=T.map(([k,a,th])=>`
+    <div class="trk" data-trk="${k}">
+      <div class="hd"><b>${a} · ${th}</b><span>${k==='luck'?'เริ่มต้น':'สูงสุด'} <span data-max="${k}">—</span></span></div>
+      <div class="ctl">
+        <button class="btn" data-adj="${k}" data-d="-1">−</button>
+        <input class="num" data-cur="${k}" inputmode="numeric">
+        <button class="btn" data-adj="${k}" data-d="1">+</button>
+        <span style="flex:1"></span>
+        <button class="btn sm ghost" data-reset="${k}">รีเซ็ต</button>
+      </div>
+      <div class="bar"><i data-bar="${k}"></i></div>
+      <div class="note" data-note="${k}"></div>
+      ${k==='hp'?`<div class="sanloss">รับดาเมจ <input id="dmgN" inputmode="numeric" placeholder="0"> <button class="btn sm" id="dmgBtn">หัก</button></div>`:''}
+      ${k==='san'?`<div class="sanloss">เสีย SAN <input id="sanLossN" inputmode="numeric" placeholder="0"> <button class="btn sm" id="sanLossBtn">หัก</button></div>`:''}
+      ${k==='luck'?`<div class="sanloss">ใช้ Luck <input id="luckSpendN" inputmode="numeric" placeholder="0"> <button class="btn sm" id="luckSpendBtn">ใช้</button></div>`:''}
+    </div>`).join('');
+  $('#conds').innerHTML='<b>สภาพ:</b>'+CONDS.map(([k,en,th])=>`<label><input type="checkbox" data-cond="${k}" ${S.cond[k]?'checked':''}>${en} <span style="color:var(--muted)">${th}</span></label>`).join('');
+}
+function skillRowHTML(s,i){
+  const d=s.custom?null:SKDEF[s.key];
+  let nm;
+  if(s.custom)nm=`<input class="cname" data-cname="${i}" value="${esc(s.name)}" placeholder="ชื่อทักษะ เช่น Science (Chemistry)" title="${esc(s.th||'')}">`;
+  else if(d.o.spec)nm=`<span title="${esc(d.th)}">${esc(d.en)}</span><input class="spec" data-spec="${i}" value="${esc(s.spec)}" placeholder="${esc(d.th)}: ระบุสาขา…" title="${esc(d.th)}">`;
+  else nm=`<span>${esc(d.en)}</span><small>${esc(d.th)}</small>`;
+  const baseCell=s.custom?`<input class="base" data-cbase="${i}" value="${s.base}" inputmode="numeric" title="ค่าฐาน">`:`<span class="base" data-base="${i}"></span>`;
+  const lock=s.key==='credit';
+  return `<div class="skrow" data-i="${i}">
+    <button class="occ${lock?' lock':''}" data-occ="${i}" title="${lock?'Credit Rating ใช้แต้มอาชีพได้เสมอ (กฎ 7e)':'ทักษะอาชีพ (กดเพื่อเปิด/ปิด)'}">${s.isOcc?'★':'☆'}</button>
+    <div class="nm">${nm}${s.custom?`<button class="delx" data-delsk="${i}" title="ลบทักษะนี้">×</button>`:''}</div>
+    ${baseCell}
+    <input class="n num" data-f="occ" data-i="${i}" inputmode="numeric" value="${s.occ||''}">
+    <input class="n num" data-f="pi" data-i="${i}" inputmode="numeric" value="${s.pi||''}">
+    <input class="n num" data-f="other" data-i="${i}" inputmode="numeric" value="${s.other||''}" title="แต้มจากการพัฒนา/อื่นๆ">
+    <span class="tot" data-tot="${i}"></span>
+    <span class="hf" data-shf="${i}"></span>
+    <input type="checkbox" data-chk="${i}" ${s.chk?'checked':''} title="ติ๊กเมื่อใช้ทักษะสำเร็จ">
+  </div>`;
+}
+function renderSkills(){
+  const modern=S.meta.era==='modern';
+  const items=[];
+  GROUPS.forEach(([g,label])=>{
+    items.push(`<div class="skgroup">${label}</div>`);
+    S.skills.forEach((s,i)=>{
+      if(grpOf(s)!==g)return;
+      const d=s.custom?null:SKDEF[s.key];
+      if(d&&d.o.modern&&!modern&&!(s.occ||s.pi||s.other))return;
+      items.push(skillRowHTML(s,i));
+    });
+  });
+  const g=$('#skgrid');
+  g.style.gridTemplateRows=`repeat(${Math.ceil(items.length/2)},auto)`;
+  g.innerHTML=items.join('');
+  applyFilter();
+}
+function renderWeapons(){
+  const opt=s=>`<option value="${esc(s.key)}">${esc(skillName(s,false))}</option>`;
+  const fight=S.skills.filter(s=>grpOf(s)!=='general'||s.key==='throw').map(opt).join('');
+  const rest=S.skills.filter(s=>grpOf(s)==='general'&&s.key!=='throw').map(opt).join('');
+  const allOpts=`<option value="">—</option>${fight}<optgroup label="ทักษะอื่น">${rest}</optgroup>`;
+  $('#wTable tbody').innerHTML=S.weapons.map((w,i)=>`<tr data-w="${i}">
+    <td><input data-wf="name" value="${esc(w.name)}"></td>
+    <td><select data-wf="skill">${allOpts}</select></td>
+    <td class="pc" data-wpc="${i}" style="width:96px"></td>
+    <td><input data-wf="dmg" value="${esc(w.dmg)}"></td>
+    <td><input data-wf="range" value="${esc(w.range)}"></td>
+    <td><input data-wf="atk" value="${esc(w.atk)}"></td>
+    <td><input data-wf="ammo" value="${esc(w.ammo)}"></td>
+    <td><input data-wf="malf" value="${esc(w.malf)}"></td>
+    <td><button class="delx" data-delw="${i}" title="ลบ">×</button></td></tr>`).join('');
+  $$('#wTable tbody tr').forEach(tr=>{tr.querySelector('select').value=S.weapons[+tr.dataset.w].skill||''});
+}
+function renderPortrait(){
+  const p=$('#portrait'),src=S.meta.portrait;
+  $$('img',p).forEach(x=>x.remove());
+  if(src){const im=new Image();im.src=src;p.prepend(im);p.classList.add('has');$('#portraitTxt').style.display='none'}
+  else{p.classList.remove('has');$('#portraitTxt').style.display=''}
+}
+
+/* ================= REFRESH ================= */
+function refresh(){
+  S.rollPool.forEach(c=>{if(c.used&&S.chars[c.used]!==c.v)c.used=null});
+  const D=derive(),c=S.chars;
+  S.skills.forEach(s=>{if(s.key==='credit')s.isOcc=true});
+  CHARS.forEach(x=>{
+    const v=c[x.k],card=$(`.ch[data-ck="${x.k}"]`);
+    $(`[data-hf="${x.k}"]`).innerHTML=v==null?'½ — · ⅕ —':`½ <b>${half(v)}</b> · ⅕ <b>${fifth(v)}</b>`;
+    const out=v!=null&&(v<x.min||v>99);
+    card.classList.toggle('bad',out);card.title=out?`ค่าปกติอยู่ระหว่าง ${x.min}–${x.max}`:'';
+  });
+  const dv=(v,l,e)=>`<div class="dv"><b>${v==null?'—':v}</b><span>${l}</span><em>${e}</em></div>`;
+  $('#derived').innerHTML=
+    dv(D.hp,'HP','(CON+SIZ)/10')+dv(D.mp,'MP','POW/5')+dv(D.san0,'SAN เริ่มต้น','=POW')+dv(D.maxSan,'SAN สูงสุด','99−Mythos')+
+    dv(D.db,'Damage Bonus','STR+SIZ')+dv(D.build,'Build','STR+SIZ')+dv(D.mov,'MOV','STR/DEX/SIZ, อายุ')+dv(D.dodge,'Dodge','DEX/2');
+  $('#dbInline').textContent=D.db||'—';$('#buildInline').textContent=D.build||'—';
+  $('#dodgeInline').textContent=D.dodge==null?'—':`${D.dodge}% (${half(D.dodge)}/${fifth(D.dodge)})`;
+  renderAge();
+  if(S.charMode==='points'&&$('#poolLeft')){
+    const u=poolUsed(),p=poolTotal(),l=$('#poolLeft');$('#poolUsed').textContent=u;
+    l.textContent=p-u;l.classList.toggle('over',u>p);l.classList.toggle('done',u===p);
+    CHARS.forEach(x=>{const v=S.chars[x.k],left=p-u,pl=$(`[data-pm="${x.k}"][data-d="5"]`),mi=$(`[data-pm="${x.k}"][data-d="-5"]`);
+      if(pl)pl.disabled=v==null?left<x.min:(v>=x.max||left<=0);if(mi)mi.disabled=v==null||v<=x.min});
+  }
+  renderTray();
+  // skill points
+  let occU=0,piU=0,otU=0;S.skills.forEach(s=>{occU+=s.occ;piU+=s.pi;otU+=s.other});
+  setPts('occ',occU,D.occPts);setPts('pi',piU,D.piPts);setPts('other',otU,D.otherPts);
+  $('#occSrc').textContent=S.skillPools.occ!=null?'(KP กำหนด)':`(${OCCF[S.occFormula].label})`;
+  $('#piSrc').textContent=S.skillPools.pi!=null?'(KP กำหนด)':'(INT×2)';
+  const PU={occ:[occU,D.occPts],pi:[piU,D.piPts],other:[otU,D.otherPts]};
+  Object.entries(PU).forEach(([k,[u,t]])=>{const el=$(`[data-pleft="${k}"]`);el.innerHTML=t==null?(k==='other'?'ไม่จำกัด':'—'):`เหลือ <b>${t-u}</b>`;el.classList.toggle('over',t!=null&&u>t);el.classList.toggle('done',t!=null&&u===t&&t>0)});
+  const F=OCCF[S.occFormula];
+  const std={occ:D.occStd==null?`มาตรฐาน: ${F.label} (กรอก ${F.need.join(', ')} ก่อน)`:`มาตรฐาน: ${F.label} = ${D.occStd}`,pi:D.piStd==null?'มาตรฐาน: INT×2 (กรอก INT ก่อน)':`มาตรฐาน: INT×2 = ${D.piStd}`,other:'มาตรฐาน: ไม่จำกัด (ใช้ตอนพัฒนาหลังเล่น)',cap:'มาตรฐาน: 99%'};
+  Object.entries(std).forEach(([k,t])=>{$(`[data-pstd="${k}"]`).textContent=t;const inp=$(`[data-pool="${k}"]`);inp.placeholder=k==='occ'?(D.occStd??''):k==='pi'?(D.piStd??''):k==='cap'?'99':'∞';$(`[data-poolbox="${k}"]`).classList.toggle('custom',S.skillPools[k]!=null)});
+  S.skills.forEach((s,i)=>{
+    const row=$(`.skrow[data-i="${i}"]`);if(!row)return;
+    const b=row.querySelector(`[data-base="${i}"]`);if(b)b.textContent=baseOf(s);
+    const t=totalOf(s),te=row.querySelector('.tot');te.textContent=t;
+    te.classList.toggle('over',t>99||((s.occ+s.pi)>0&&baseOf(s)+s.occ+s.pi>D.cap));
+    row.querySelector('.hf').textContent=`${half(t)} · ${fifth(t)}`;
+    row.classList.toggle('isocc',s.isOcc);
+    const ob=row.querySelector('.occ');ob.classList.toggle('on',s.isOcc);ob.textContent=s.isOcc?'★':'☆';
+    const oi=row.querySelector('[data-f="occ"]');oi.disabled=!s.isOcc;oi.placeholder=s.isOcc?'':'—';
+    row.querySelectorAll('input.n').forEach(x=>x.classList.toggle('has',int0(x.value)>0));
+  });
+  const p=OCC[S.occPreset],nOcc=S.skills.filter(s=>s.isOcc).length;
+  $('#occFree').textContent=`ทักษะอาชีพ: ${nOcc}`+(p?` · Credit Rating ${p.cr[0]}–${p.cr[1]}`+(p.free?` · เลือกเพิ่มเอง: ${p.free}`:''):'');
+  // weapons
+  S.weapons.forEach((w,i)=>{const s=S.skills.find(x=>x.key===w.skill);const el=$(`[data-wpc="${i}"]`);if(el){const t=s?totalOf(s):null;el.textContent=s?`${t} / ${half(t)} / ${fifth(t)}`:''}});
+  // status
+  ['hp','mp','san','luck'].forEach(k=>{
+    const {v,max}=curVal(k,D);
+    const shown=k==='luck'?S.luck:max;
+    $(`[data-max="${k}"]`).textContent=shown==null?'—':shown;
+    const inp=$(`[data-cur="${k}"]`);if(document.activeElement!==inp)inp.value=v==null?'':v;
+    const ref=k==='luck'?(S.luck||99):max;
+    $(`[data-bar="${k}"]`).style.width=(ref&&v!=null?Math.max(0,Math.min(100,v/ref*100)):0)+'%';
+    const n=$(`[data-note="${k}"]`);let txt='',bad=false;
+    if(v!=null){
+      if(k==='hp'&&v<=0){txt=S.cond.major?'ใกล้ตาย (HP 0 + Major Wound) — ต้องได้ First Aid ด่วน':'หมดสติ (HP 0)';bad=true}
+      if(k==='mp'&&v<=0){txt='MP หมด — ร่ายเวทต่อจะเสีย HP แทน';bad=true}
+      if(k==='san'){if(v<=0){txt='วิกลจริตถาวร';bad=true}else if(D.san0&&v<D.san0)txt=`เสียไปแล้ว ${D.san0-v} จากค่าเริ่มต้น`}
+      if(k==='luck'&&S.luck!=null&&v<S.luck)txt=`ใช้ไปแล้ว ${S.luck-v}`;
+      if(max!=null&&v>max){txt=`เกินค่าสูงสุด (${max})`;bad=true}
+    }
+    n.textContent=txt;n.classList.toggle('bad',bad);
+  });
+  $$('[data-cond]').forEach(x=>{x.checked=!!S.cond[x.dataset.cond]});
+  renderWarnings(D,occU,piU,otU);
+}
+function renderAge(){
+  const age=S.meta.age,ai=ageInfo(age),box=$('#ageBox');
+  if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (15–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
+  if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุตามกฎ 7e ต้องอยู่ระหว่าง 15–89 ปี</div>';return}
+  const L=[];
+  if(ai.young){L.push(`หัก ${ai.ded} แต้มจาก ${ai.dedFrom} (แบ่งได้)`);L.push(`EDU −${ai.eduMinus}`);L.push('ทอย Luck 2 ครั้ง เลือกค่าที่สูงกว่า')}
+  else{
+    L.push(`ทอยพัฒนา EDU ${ai.edu} ครั้ง (ทอย d100 ได้มากกว่า EDU → +1D10)`);
+    if(ai.ded)L.push(`หักรวม ${ai.ded} แต้มจาก STR / CON / DEX (แบ่งได้ตามใจ)`);
+    if(ai.app)L.push(`APP −${ai.app}`);
+    if(ai.mov)L.push(`MOV −${ai.mov} (คำนวณให้แล้ว)`);
+  }
+  const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง เอาค่าสูง</button>`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
+  box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul><div style="font-size:12px">การหักค่าสถานะให้แก้ตัวเลขในช่องเอง (ทำหลังลงค่าสถานะเสร็จ)</div>`;
+}
+function setPts(k,used,tot){
+  const box=$('#pts'+k[0].toUpperCase()+k.slice(1)),has=tot!=null,left=has?tot-used:null;
+  $('#'+k+'Left').textContent=has?left:(k==='other'?'∞':'—');$('#'+k+'Used').textContent=used;$('#'+k+'Total').textContent=has?tot:(k==='other'?'ไม่จำกัด':'—');
+  $('#'+k+'Bar').style.width=(has&&tot?Math.min(100,used/tot*100):0)+'%';
+  box.classList.toggle('over',has&&left<0);box.classList.toggle('done',has&&tot>0&&left===0);
+}
+function renderWarnings(D,occU,piU,otU){
+  const W=[],c=S.chars;
+  const miss=CHARS.filter(x=>c[x.k]==null).map(x=>x.k);
+  if(miss.length)W.push(['','ยังไม่กรอก: '+miss.join(', ')]);
+  if(S.luck==null)W.push(['','ยังไม่ได้ทอย Luck']);
+  CHARS.forEach(x=>{const v=c[x.k];if(v!=null&&(v<x.min||v>99))W.push(['',`${x.k} = ${v} อยู่นอกช่วงปกติ (${x.min}–${x.max})`])});
+  if(S.charMode==='points'){const u=poolUsed(),p=poolTotal();
+    if(u>p)W.push(['err',`ค่าสถานะใช้เกินแต้มรวม ${u-p} แต้ม`]);else if(u<p)W.push(['',`แต้มค่าสถานะเหลือ ${p-u}`]);}
+  if(S.charMode==='assign'&&S.rollPool.length){const f=S.rollPool.filter(c=>!c.used).length;if(f)W.push(['',`ชุดค่ายังไม่ได้วาง ${f} ค่า`])}
+  if(D.occPts!=null&&occU>D.occPts)W.push(['err',`แต้มอาชีพเกิน ${occU-D.occPts} แต้ม`]);
+  if(D.piPts!=null&&piU>D.piPts)W.push(['err',`แต้มส่วนตัวเกิน ${piU-D.piPts} แต้ม`]);
+  if(D.otherPts!=null&&otU>D.otherPts)W.push(['err',`แต้ม +เพิ่ม เกิน ${otU-D.otherPts} แต้ม`]);
+  const capO=S.skills.filter(s=>(s.occ+s.pi)>0&&baseOf(s)+s.occ+s.pi>D.cap);if(capO.length)W.push(['err',`เกินเพดาน ${D.cap}% ตอนสร้าง: `+capO.map(s=>skillName(s,false)).join(', ')]);
+  const over=S.skills.filter(s=>totalOf(s)>99);if(over.length)W.push(['err','ทักษะเกิน 99%: '+over.map(s=>skillName(s,false)).join(', ')]);
+  const my=S.skills.find(s=>s.key==='mythos');if(my&&(my.occ||my.pi))W.push(['err','ห้ามลงแต้มสร้างตัวละครใน Cthulhu Mythos']);
+  const bad=S.skills.filter(s=>!s.isOcc&&s.occ>0);if(bad.length)W.push(['err','มีแต้มอาชีพในทักษะที่ไม่ใช่อาชีพ: '+bad.map(s=>skillName(s,false)).join(', ')]);
+  const p=OCC[S.occPreset],cr=S.skills.find(s=>s.key==='credit');
+  if(p&&cr){const t=totalOf(cr);if(t<p.cr[0]||t>p.cr[1])W.push(['',`Credit Rating ${t} อยู่นอกช่วงของอาชีพ (${p.cr[0]}–${p.cr[1]}) — ลงแต้มอาชีพใน Credit Rating`])}
+  const ai=ageInfo(S.meta.age);if(ai&&ai.bad)W.push(['err','อายุต้องอยู่ระหว่าง 15–89']);
+  else if(ai&&(ai.edu||ai.young)&&!S.ageLog)W.push(['',ai.young?'ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ':`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
+  if(!S.meta.name)W.push(['','ยังไม่ได้ตั้งชื่อตัวละคร']);
+  if(!miss.length&&D.occPts&&occU<D.occPts)W.push(['',`แต้มอาชีพเหลือ ${D.occPts-occU}`]);
+  if(!miss.length&&D.piPts&&piU<D.piPts)W.push(['',`แต้มส่วนตัวเหลือ ${D.piPts-piU}`]);
+  if(!lsOk)W.push(['err','เบราว์เซอร์ไม่ให้บันทึกข้อมูล — กด "ส่งออกไฟล์" เพื่อเก็บตัวละคร']);
+  $('#warnList').innerHTML=W.length?W.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join(''):'<li class="ok">✓ ตัวละครครบถ้วน พร้อมเล่น</li>';
+}
+function applyFilter(){
+  const q=$('#skFilter').value.trim().toLowerCase(),only=$('#skOnlyUsed').checked;
+  $$('.skrow').forEach(r=>{
+    const s=S.skills[+r.dataset.i];
+    const name=(s.custom?s.name+' '+(s.th||''):SKDEF[s.key].th+' '+SKDEF[s.key].en+' '+s.spec).toLowerCase();
+    let show=!q||name.includes(q);
+    if(only&&!(s.isOcc||s.occ||s.pi||s.other))show=false;
+    r.classList.toggle('hidden',!show);
+  });
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('input',e=>{
+  const el=e.target;if(!S)return;
+  if(el.dataset.bind){
+    const [a,b]=el.dataset.bind.split('.');
+    S[a][b]=el.dataset.type==='num'?intN(el.value.replace(/[^\d]/g,'')):el.value;
+    if(el.dataset.bind==='meta.era'){renderSkills();renderWeapons()}
+    if(el.dataset.bind==='meta.age')S.ageLog='';
+    touch();refresh();return;
+  }
+  if(el.classList.contains('num')&&/[^\d-]/.test(el.value))el.value=el.value.replace(/[^\d-]/g,'');
+  if(el.dataset.pool){S.skillPools[el.dataset.pool]=intN(el.value);touch();refresh();return}
+  if(el.id==='charPool'){S.charPool=intN(el.value);touch();refresh();return}
+  if(el.id==='luckIn'){S.luck=intN(el.value);touch();refresh();return}
+  if(el.dataset.char){const k=el.dataset.char;S.chars[k]=intN(el.value);
+    if(S.charMode==='assign')S.rollPool.forEach(c=>{if(c.used===k&&c.v!==S.chars[k])c.used=null});
+    touch();refresh();return}
+  if(el.dataset.f){S.skills[+el.dataset.i][el.dataset.f]=Math.max(0,int0(el.value));touch();refresh();return}
+  if(el.dataset.spec!=null&&el.dataset.spec!==''){S.skills[+el.dataset.spec].spec=el.value;touch();return}
+  if(el.dataset.cname){S.skills[+el.dataset.cname].name=el.value;touch();refresh();return}
+  if(el.dataset.cbase){S.skills[+el.dataset.cbase].base=Math.max(0,int0(el.value));touch();refresh();return}
+  if(el.dataset.cur){S.cur[el.dataset.cur]=intN(el.value);touch();refresh();return}
+  if(el.dataset.wf){const i=+el.closest('tr').dataset.w;S.weapons[i][el.dataset.wf]=el.value;touch();if(el.dataset.wf==='skill')refresh();return}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!S)return;
+  if(el.dataset.chk){S.skills[+el.dataset.chk].chk=el.checked;touch();return}
+  if(el.dataset.cname||(el.dataset.spec!=null&&el.dataset.spec!=='')){renderWeapons();refresh();return}
+  if(el.dataset.cond){S.cond[el.dataset.cond]=el.checked;touch();return}
+  if(el.dataset.char&&S.charMode==='points'){clampPoints(el.dataset.char);return}
+  if(el.dataset.f){clampSkill(+el.dataset.i,el.dataset.f);if(el.value==='0')el.value='';return}
+  if(el.id==='freeAssign'){S.freeAssign=el.checked;
+    if(!el.checked)S.rollPool.forEach(c=>{if(c.used&&!chipOk(c,c.used)){S.chars[c.used]=null;c.used=null}});
+    selChip=null;syncCharInputs();touch();refresh();return}
+  if(el.id==='occFormula'){S.occFormula=el.value;touch();refresh();return}
+  if(el.id==='addSkill'){addSkillFromMenu(el.value);el.value='';return}
+  if(el.dataset.wf==='skill'){const i=+el.closest('tr').dataset.w;S.weapons[i].skill=el.value;touch();refresh()}
+});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('num')){const t=e.target;setTimeout(()=>{if(document.activeElement===t)t.select()},0)}});
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(el.classList&&el.classList.contains('num')&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
+    if(el.disabled)return;e.preventDefault();
+    const dir=e.key==='ArrowUp'?1:-1;
+    if(el.dataset.char&&S.charMode==='points'){stepPoints(el.dataset.char,(e.shiftKey?1:5)*dir);return}
+    if(el.dataset.f){const i=+el.dataset.i,f=el.dataset.f,s=S.skills[i];s[f]=Math.max(0,s[f]+(e.shiftKey?10:1)*dir);el.value=s[f]||'';clampSkill(i,f);touch();refresh();return}
+    let v=int0(el.value)+(e.shiftKey?10:1)*dir;if(el.dataset.char)v=Math.max(0,v);
+    el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  if(e.key==='Escape'&&selChip!=null){selChip=null;refresh()}
+  if(e.key==='Escape'){$('#themePop').classList.remove('open');$('#modal').classList.remove('open')}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveNow();toast('บันทึกแล้ว')}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){e.preventDefault();doPrint()}
+});
+document.addEventListener('click',e=>{
+  if(S&&S.charMode==='assign'&&selChip!=null&&!e.target.closest('[data-chip]')){const card=e.target.closest('.ch');if(card&&card.dataset.ck!=='LUCK'){assignChip(selChip,card.dataset.ck);return}}
+  const t=e.target.closest('button,[data-roll],[data-chip]');if(!t||!S)return;
+  const ds=t.dataset;
+  if(ds.mode){if(ds.mode!==S.charMode){S.charMode=ds.mode;selChip=null;renderChars();touch();refresh()}return}
+  if(ds.chip!=null&&ds.chip!==''){const i=+ds.chip,c=S.rollPool[i];
+    if(c.used){S.chars[c.used]=null;c.used=null;syncCharInputs();touch()}selChip=i;refresh();return}
+  if(ds.pm){stepPoints(ds.pm,e.shiftKey?Math.sign(+ds.d):+ds.d);return}
+  switch(t.id){
+    case 'poolsReset':S.skillPools={occ:null,pi:null,other:null,cap:null};$$('[data-pool]').forEach(x=>x.value='');touch();refresh();toast('ใช้ค่ามาตรฐานแล้ว');return;
+    case 'rollAll':
+      if((CHARS.some(x=>S.chars[x.k]!=null)||S.luck!=null)&&!confirm('ทอยใหม่ทั้งหมด? ค่าเดิมจะถูกแทนที่'))return;
+      CHARS.forEach(x=>{S.chars[x.k]=rollChar(x)});S.luck=roll(3,6)*5;S.cur.luck=null;syncCharInputs();touch();refresh();return;
+    case 'clearChars':
+      if(!confirm('ล้างค่าสถานะทั้งหมด? (ไม่รวม Luck)'))return;
+      CHARS.forEach(x=>S.chars[x.k]=null);S.rollPool.forEach(c=>c.used=null);selChip=null;syncCharInputs();touch();refresh();return;
+    case 'rollSet':rollSet();return;
+    case 'quickSet':quickSet();return;
+    case 'unassignAll':S.rollPool.forEach(c=>{if(c.used){S.chars[c.used]=null;c.used=null}});selChip=S.rollPool.length?0:null;syncCharInputs();touch();refresh();return;
+    case 'rollLuck':
+      if(S.luck!=null&&!confirm('ทอย Luck ใหม่? ค่าเดิมจะถูกแทนที่'))return;
+      S.luck=roll(3,6)*5;S.cur.luck=null;syncCharInputs();touch();refresh();toast(`Luck = ${S.luck}`);return;
+    case 'luck2':{
+      const a=roll(3,6)*5,b=roll(3,6)*5;S.luck=Math.max(a,b);S.cur.luck=null;S.ageLog=`Luck ทอยได้ ${a} และ ${b} → ใช้ ${S.luck}`;syncCharInputs();touch();refresh();return}
+    case 'eduCheck':{
+      const ai=ageInfo(S.meta.age);if(S.chars.EDU==null){toast('กรอก EDU ก่อน');return}
+      if(S.ageLog&&!confirm('ทอยพัฒนา EDU ไปแล้ว ทอยซ้ำอีกรอบ?'))return;
+      const out=[];let edu=S.chars.EDU,gain=0;
+      for(let i=0;i<ai.edu;i++){const r=roll(1,100);if(r>edu){const g=Math.min(roll(1,10),99-edu);edu+=g;gain+=g;out.push(`ครั้งที่ ${i+1}: ทอย ${r} > ${edu-g} → <span class="gain">+${g}</span>`)}else out.push(`ครั้งที่ ${i+1}: ทอย ${r} ≤ ${edu} → ไม่เพิ่ม`)}
+      S.chars.EDU=edu;S.ageEduGain=(S.ageEduGain||0)+gain;S.ageLog=`พัฒนา EDU แล้ว (+${gain})`;
+      S.rollPool.forEach(c=>{if(c.used==='EDU')c.used=null});
+      syncCharInputs();touch();refresh();modal(`<h3>ทอยพัฒนา EDU</h3><ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul><p>EDU = <b>${edu}</b></p>`);return}
+    case 'dmgBtn':{
+      const n=int0($('#dmgN').value);if(n<=0)return;
+      const D=derive(),{v,max}=curVal('hp',D);if(max==null){toast('กรอก CON และ SIZ ก่อน');return}
+      const before=v||0,after=Math.max(0,before-n),msg=[`HP ${before} → ${after} (−${n})`];
+      if(n>max){msg.push('<b style="color:var(--bad)">ดาเมจเกิน HP สูงสุดในครั้งเดียว = ตายทันที</b>')}
+      else{
+        if(n*2>=max){S.cond.major=true;msg.push(`<b>Major Wound</b> (ดาเมจ ≥ ครึ่งหนึ่งของ HP สูงสุด ${max}) → ทอย CON ถ้าพลาด = หมดสติ`)}
+        if(after===0){if(S.cond.major){S.cond.dying=true;msg.push('<b style="color:var(--bad)">HP 0 + Major Wound = ใกล้ตาย</b> ต้องได้ First Aid ภายในรอบถัดไป')}else{S.cond.uncon=true;msg.push('HP 0 = หมดสติ')}}
+      }
+      S.cur.hp=after;$('#dmgN').value='';touch();refresh();
+      if(msg.length>1)modal('<h3>รับความเสียหาย</h3><ul>'+msg.map(m=>`<li>${m}</li>`).join('')+'</ul>');else toast(msg[0]);return}
+    case 'sanLossBtn':{
+      const n=int0($('#sanLossN').value);if(n<=0)return;
+      const D=derive(),{v}=curVal('san',D),before=v||0,after=Math.max(0,before-n);
+      S.cur.san=after;$('#sanLossN').value='';
+      const msg=[`SAN ${before} → ${after} (−${n})`];
+      if(after<=0)msg.push('<b style="color:var(--bad)">SAN หมด: วิกลจริตถาวร</b>');
+      else{
+        if(n>=5)msg.push(`เสีย ≥ 5 ในครั้งเดียว → <b>ทอย INT (${S.chars.INT??'—'}%)</b> ถ้าผ่าน = วิกลจริตชั่วคราว (ติ๊ก Temporary Insanity)`);
+        msg.push(`ถ้าวันนี้เสีย SAN รวม ≥ 1/5 ของค่าตอนต้นวัน = <b>วิกลจริตไม่มีกำหนด</b>`);
+      }
+      touch();refresh();
+      if(n>=5||after<=0)modal('<h3>เสียสติ</h3><ul>'+msg.map(m=>`<li>${m}</li>`).join('')+'</ul>');else toast(msg[0]);return}
+    case 'luckSpendBtn':{
+      const n=int0($('#luckSpendN').value);if(n<=0)return;
+      const {v}=curVal('luck',derive());S.cur.luck=Math.max(0,(v||0)-n);$('#luckSpendN').value='';touch();refresh();toast(`Luck ${v} → ${S.cur.luck}`);return}
+    case 'calcMoney':calcMoney();return;
+  }
+  if(ds.roll){const x=CHARS.find(c=>c.k===ds.roll);S.chars[x.k]=rollChar(x);syncCharInputs();touch();refresh();return}
+  if(ds.occ!=null&&ds.occ!==''){
+    const s=S.skills[+ds.occ];if(s.key==='credit'){toast('Credit Rating ใช้แต้มอาชีพได้เสมอตามกฎ 7e');return}
+    s.isOcc=!s.isOcc;
+    if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s,false)}`);s.occ=0;$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).value=''}
+    if(s.isOcc)setTimeout(()=>$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).focus(),0);
+    touch();refresh();return;
+  }
+  if(ds.delsk){const i=+ds.delsk,s=S.skills[i];if((s.occ||s.pi||s.other)&&!confirm(`ลบทักษะ "${skillName(s,false)}" ?`))return;
+    S.weapons.forEach(w=>{if(w.skill===s.key)w.skill=''});S.skills.splice(i,1);renderSkills();renderWeapons();touch();refresh();return}
+  if(ds.delw){S.weapons.splice(+ds.delw,1);renderWeapons();touch();refresh();return}
+  if(ds.adj){const D=derive(),{v}=curVal(ds.adj,D);S.cur[ds.adj]=Math.max(0,(v||0)+(+ds.d));touch();refresh();return}
+  if(ds.reset){S.cur[ds.reset]=null;if(ds.reset==='hp'){S.cond.major=S.cond.uncon=S.cond.dying=false}touch();refresh();return}
+});
+// drag & drop chips
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-chip]');if(!c)return;dragChip=+c.dataset.chip;e.dataTransfer.setData('text/plain',c.dataset.chip);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const card=e.target.closest&&e.target.closest('.ch');if(card&&dragChip!=null&&canAssign(dragChip,card.dataset.ck)){e.preventDefault();card.classList.add('dropover')}});
+document.addEventListener('dragleave',e=>{const card=e.target.closest&&e.target.closest('.ch');if(card&&!card.contains(e.relatedTarget))card.classList.remove('dropover')});
+document.addEventListener('drop',e=>{const card=e.target.closest&&e.target.closest('.ch');if(card&&dragChip!=null){e.preventDefault();card.classList.remove('dropover');assignChip(dragChip,card.dataset.ck)}dragChip=null});
+document.addEventListener('dragend',()=>{dragChip=null;$$('.ch.dropover').forEach(c=>c.classList.remove('dropover'))});
+
+function calcMoney(){
+  const cr=S.skills.find(s=>s.key==='credit');const v=cr?totalOf(cr):0;
+  if(S.meta.era!=='1920'&&!confirm('ตารางนี้เป็นของยุค 1920s ใช้ต่อหรือไม่?'))return;
+  let sp,cash,assets;
+  if(v===0){sp='$0.50';cash='$0.50';assets='ไม่มี'}
+  else if(v<=9){sp='$2';cash='$'+v;assets='$'+(v*10)}
+  else if(v<=49){sp='$10';cash='$'+(v*2);assets='$'+(v*50).toLocaleString()}
+  else if(v<=89){sp='$50';cash='$'+(v*5);assets='$'+(v*500).toLocaleString()}
+  else if(v<=98){sp='$250';cash='$'+(v*20).toLocaleString();assets='$'+(v*2000).toLocaleString()}
+  else{sp='$5,000';cash='$50,000';assets='$5,000,000+'}
+  if((S.money.spending||S.money.cash||S.money.assets)&&!confirm('แทนที่ค่าเงินเดิม?'))return;
+  S.money.spending=sp;S.money.cash=cash;S.money.assets=assets;
+  $$('[data-bind^="money."]').forEach(el=>{el.value=S.money[el.dataset.bind.split('.')[1]]});
+  touch();toast(`Credit Rating ${v} → ใช้จ่าย ${sp} · เงินสด ${cash} · ทรัพย์สิน ${assets}`,3500);
+}
+
+// occupation preset
+$('#occPreset').innerHTML='<option value="">— กำหนดเอง (กด ★ เลือกทักษะ) —</option>'+Object.entries(OCC).map(([k,o])=>`<option value="${k}">${esc(o.th)}</option>`).join('');
+$('#occList').innerHTML=Object.values(OCC).map(o=>`<option value="${esc(o.th)}">`).join('');
+$('#occFormula').innerHTML=Object.entries(OCCF).map(([k,f])=>`<option value="${k}">${esc(f.label)}</option>`).join('');
+$('#occPreset').onchange=e=>{
+  const k=e.target.value,p=OCC[k];S.occPreset=k;
+  if(p){
+    let ref=0;const want=new Set(),specs={};
+    p.skills.forEach(it=>{
+      if(it[0]==='+'){const [name,base,th]=it.slice(1).split('|');let cs=S.skills.find(s=>s.custom&&s.name===name);
+        if(!cs){cs={key:'c_'+uid(),custom:true,name,th:th||'',grp:'general',base:int0(base),occ:0,pi:0,other:0,isOcc:true,chk:false};S.skills.push(cs)}
+        want.add(cs.key);return}
+      const [key,spec]=it.split(':');want.add(key);if(spec)specs[key]=spec;
+    });
+    S.skills.forEach(s=>{
+      const w=s.key==='credit'||want.has(s.key);
+      if(s.isOcc&&!w){ref+=s.occ;s.occ=0}
+      s.isOcc=w;
+      if(specs[s.key]&&!s.spec)s.spec=specs[s.key];
+    });
+    S.occFormula=p.f;$('#occFormula').value=p.f;
+    if(!S.meta.occupation||Object.values(OCC).some(o=>o.th===S.meta.occupation)){S.meta.occupation=p.th;$('[data-bind="meta.occupation"]').value=p.th}
+    renderSkills();renderWeapons();
+    toast(`ตั้งทักษะอาชีพแล้ว · สูตรแต้ม ${OCCF[p.f].label} · Credit Rating ${p.cr[0]}–${p.cr[1]}`+(ref?` · คืนแต้ม ${ref}`:''),3600);
+  }
+  touch();refresh();
+};
+$('#skFilter').oninput=applyFilter;$('#skOnlyUsed').onchange=applyFilter;
+$('#addSkill').innerHTML='<option value="">+ เพิ่มทักษะ…</option><option value="custom">ทักษะกำหนดเอง (ตั้งชื่อ/ค่าฐานเอง)</option>'+
+  ADDABLE.map(([g,list],gi)=>`<optgroup label="${esc(g)}">`+list.map((it,ii)=>`<option value="${gi}:${ii}">${esc(it[0].replace(' ()',''))} · ${esc(it[1])} (${it[2]}%)</option>`).join('')+'</optgroup>').join('');
+function addSkillFromMenu(v){
+  if(!v)return;
+  let sk;
+  if(v==='custom')sk={name:'',th:'',base:1,grp:'general'};
+  else{const [gi,ii]=v.split(':').map(Number),it=ADDABLE[gi][1][ii];sk={name:it[0],th:it[1],base:it[2],grp:it[3]||'general'}}
+  S.skills.push(Object.assign({key:'c_'+uid(),custom:true,occ:0,pi:0,other:0,isOcc:false,chk:false},sk));
+  renderSkills();renderWeapons();touch();refresh();
+  const inp=$$('[data-cname]').find(x=>S.skills[+x.dataset.cname]===S.skills[S.skills.length-1]);
+  if(inp){inp.scrollIntoView({block:'center'});inp.focus();const p=inp.value.indexOf('()');if(p>=0)inp.setSelectionRange(p+1,p+1)}
+}
+$('#improve').onclick=()=>{
+  const list=S.skills.filter(s=>s.chk);
+  if(!list.length){toast('ยังไม่มีทักษะที่ติ๊ก ✓');return}
+  if(!confirm(`ทอยพัฒนา ${list.length} ทักษะ? (d100 > ค่าทักษะ หรือ 96+ → +1D10 ลงช่อง +เพิ่ม)`))return;
+  let sanGain=0;
+  const out=list.map(s=>{const cur=totalOf(s),r=roll(1,100);let g=0,extra='';
+    if(r>cur||r>95){g=roll(1,10);s.other+=g;if(cur<90&&cur+g>=90){const sg=roll(2,6);sanGain+=sg;extra=` · ถึง 90% ได้ SAN +${sg}`}}
+    s.chk=false;return `<li>${esc(skillName(s,false))}: ทอย ${r} vs ${cur}% → ${g?`<span class="gain">+${g} = ${cur+g}%</span>${extra}`:'ไม่เพิ่ม'}</li>`});
+  if(sanGain){const D=derive(),{v}=curVal('san',D);S.cur.san=Math.min(D.maxSan,(v||0)+sanGain)}
+  renderSkills();touch();refresh();modal('<h3>ผลการพัฒนาทักษะ</h3><ul>'+out.join('')+'</ul>'+(sanGain?`<p>SAN +${sanGain} (เพิ่มให้แล้ว)</p>`:''));
+};
+$('#addW').onclick=()=>{S.weapons.push({name:'',skill:'',dmg:'',range:'',atk:'1',ammo:'',malf:''});renderWeapons();touch();refresh();$$('#wTable tbody tr').pop().querySelector('input').focus()};
+
+// portrait
+$('#portrait').onclick=e=>{if(e.target.id==='portraitRm')return;$('#portraitFile').click()};
+$('#portraitRm').onclick=e=>{e.stopPropagation();S.meta.portrait='';renderPortrait();touch()};
+$('#portraitFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const M=420,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    S.meta.portrait=cv.toDataURL('image/jpeg',.82);renderPortrait();touch();
+  };im.src=r.result};r.readAsDataURL(f);e.target.value='';
+};
+
+// character management
+$('#charSel').onchange=e=>load(e.target.value);
+$('#bNew').onclick=()=>{saveNow();const c=normalize({});ALL[c.id]=c;load(c.id);window.scrollTo(0,0);toast('สร้างตัวละครใหม่แล้ว')};
+$('#bDup').onclick=()=>{saveNow();const c=normalize(JSON.parse(JSON.stringify(S)));c.id=uid();c.created=c.updated=Date.now();c.meta.name=(c.meta.name||'ตัวละคร')+' (สำเนา)';ALL[c.id]=c;load(c.id);toast('ทำสำเนาแล้ว')};
+$('#bDel').onclick=()=>{
+  if(!confirm(`ลบ "${S.meta.name||'(ยังไม่ตั้งชื่อ)'}" ถาวร? (แนะนำให้ส่งออกไฟล์เก็บไว้ก่อน)`))return;
+  delete ALL[S.id];store.set(LS_ALL,ALL);S=null;
+  const rest=Object.values(ALL).sort((a,b)=>b.updated-a.updated);
+  if(rest.length)load(rest[0].id);else{const c=normalize({});ALL[c.id]=c;load(c.id)}
+  toast('ลบแล้ว');
+};
+const fname=c=>(c.meta.name||'investigator').replace(/[\\/:*?"<>|]+/g,'_').trim()||'investigator';
+$('#bExport').onclick=()=>{
+  saveNow();
+  const blob=new Blob([JSON.stringify({app:'coc7e-sheet',version:1,character:S},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(S)+'.coc7e.json';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('ส่งออกไฟล์แล้ว — เก็บไฟล์ .json ไว้เปิดกลับมาแก้ไขได้');
+};
+$('#bImport').onclick=()=>$('#fileImport').click();
+$('#fileImport').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(data&&data.format==='coc-investigator'){alert('ไฟล์นี้เป็น Data สำหรับบอท (อ่านอย่างเดียว) — ให้นำเข้าไฟล์ที่ได้จากปุ่ม "ส่งออกไฟล์" แทน');return}
+      if(data.app==='coc6e-sheet'){alert('ไฟล์นี้เป็นตัวละคร CoC 6e — ให้เปิดด้วยชีท 6e (กฎต่างกัน แปลงอัตโนมัติไม่ได้)');return}
+      const list=data.character?[data.character]:Array.isArray(data.characters)?data.characters:Array.isArray(data)?data:(data.meta&&data.chars?[data]:null);
+      if(!list||!list.length)throw new Error('format');
+      saveNow();let last;
+      list.forEach(raw=>{const c=normalize(raw);if(ALL[c.id])c.id=uid();c.updated=Date.now();ALL[c.id]=c;last=c});
+      load(last.id);toast(`นำเข้า ${list.length} ตัวละครแล้ว`);
+    }catch(err){alert('ไฟล์นี้ไม่ใช่ไฟล์ตัวละครที่ส่งออกจากชีทนี้')}
+  };r.readAsText(f);e.target.value='';
+};
+
+// theme
+function applyTheme(p){
+  const th=Object.assign({accent:'#2f3439',paper:'white'},store.get(LS_THEME,{}),p||{});
+  document.documentElement.style.setProperty('--accent',th.accent);
+  document.body.classList.toggle('ivory',th.paper==='ivory');
+  $('#customColor').value=th.accent;
+  $$('#swatches button').forEach(b=>b.classList.toggle('on',b.dataset.color.toLowerCase()===th.accent.toLowerCase()));
+  $$('[data-paper]').forEach(b=>b.classList.toggle('primary',b.dataset.paper===th.paper));
+  store.set(LS_THEME,th);
+}
+$('#swatches').innerHTML=THEMES.map(([c,n])=>`<button data-color="${c}" title="${n}" style="background:${c}"></button>`).join('');
+$('#bTheme').onclick=e=>{e.stopPropagation();$('#themePop').classList.toggle('open')};
+$('#themePop').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.dataset.paper)applyTheme({paper:b.dataset.paper});if(b.dataset.color)applyTheme({accent:b.dataset.color})});
+document.addEventListener('click',()=>$('#themePop').classList.remove('open'));
+$('#customColor').oninput=e=>applyTheme({accent:e.target.value});
+
+/* ================= PRINT ================= */
+function renderPrint(){
+  const D=derive(),c=S.chars,m=S.meta,v=x=>x==null||x===''?'':esc(x);
+  const era={1920:'1920s',1890:'1890s',modern:'ยุคปัจจุบัน'}[m.era]||'';
+  const info=[['ชื่อ',m.name],['ผู้เล่น',m.player],['อาชีพ',m.occupation],['อายุ',m.age],['เพศ',m.sex],['ยุค',era],['ที่อยู่',m.residence],['บ้านเกิด',m.birthplace]]
+    .map(([a,b])=>`<div><i>${a}</i>${v(b)}</div>`).join('');
+  const ch=CHARS.map(x=>{const val=c[x.k];return `<div><small class="k">${x.k}</small><small class="t">${x.th}</small><b>${val??''}</b><span class="hf">${val!=null?`½ ${half(val)} · ⅕ ${fifth(val)}`:''}</span></div>`}).join('')+
+    `<div><small class="k">Luck</small><small class="t">โชค</small><b>${S.luck??''}</b><span class="hf">${S.luck!=null?`½ ${half(S.luck)} · ⅕ ${fifth(S.luck)}`:''}</span></div>`;
+  const dvs=[['DB',D.db],['Build',D.build],['MOV',D.mov],['Dodge',D.dodge],['SAN เริ่ม',D.san0],['SAN สูงสุด',D.maxSan],['แต้มอาชีพ',D.occPts],['แต้มส่วนตัว',D.piPts]]
+    .map(([a,b])=>`<div><b>${b??'—'}</b><small>${a}</small></div>`).join('');
+  const hp=curVal('hp',D),mp=curVal('mp',D),san=curVal('san',D),lk=curVal('luck',D);
+  const stat=[['HP','พลังชีวิต',hp.v,hp.max,'สูงสุด'],['MP','พลังเวท',mp.v,mp.max,'สูงสุด'],['SAN','สติ',san.v,D.maxSan,'เริ่มต้น '+(D.san0??'—')],['Luck','โชค',lk.v,S.luck,'เริ่มต้น']]
+    .map(([a,t,cv,mx,ex])=>`<div><div class="l"><b>${a}</b><small>${t}</small></div><div class="v">${cv??''}</div><div class="m">/ ${mx??'—'}<small>${ex}</small></div></div>`).join('');
+  const cond=CONDS.map(([k,en,th])=>`<span class="${S.cond[k]?'on':''}">${en} (${th})</span>`).join('');
+  const skg=GROUPS.map(([g,label])=>{
+    const rows=S.skills.filter(s=>grpOf(s)===g)
+      .filter(s=>s.custom||!SKDEF[s.key].o.modern||m.era==='modern'||s.occ||s.pi||s.other)
+      .map(s=>{const t=totalOf(s),used=t>baseOf(s);
+        const th=s.custom?(s.th||''):SKDEF[s.key].th;
+        return `<div class="r${used||s.isOcc?'':' dim'}"><span class="bx">${s.chk?'✓':''}</span><span class="nm">${s.isOcc?'<span class="o">★ </span>':''}${esc(skillName(s,false))}${th?` <small class="th">${esc(th)}</small>`:''}</span><b>${t}</b><span class="hf">${half(t)}/${fifth(t)}</span></div>`}).join('');
+    return `<div class="g">${label}</div>${rows}`;
+  }).join('');
+  const wrows=S.weapons.filter(w=>w.name||w.skill).map(w=>{const s=S.skills.find(x=>x.key===w.skill),t=s?totalOf(s):null;
+    return `<tr><td>${v(w.name)}</td><td>${s?esc(skillName(s,false)):''}</td><td style="text-align:center"><b>${s?t:''}</b>${s?` / ${half(t)} / ${fifth(t)}`:''}</td><td>${v(w.dmg)}</td><td>${v(w.range)}</td><td>${v(w.atk)}</td><td>${v(w.ammo)}</td><td>${v(w.malf)}</td></tr>`}).join('');
+  const blank='<tr>'+'<td></td>'.repeat(8)+'</tr>';
+  const N=S.notes,M=S.money;
+  const box=(t,txt,min)=>`<div class="blk"><h3>${t}</h3><div class="txt" style="min-height:${min||13}mm">${v(txt)}</div></div>`;
+  const now=new Date();
+  $('#print').innerHTML=`
+  <div class="pg">
+    <div class="ttl"><h1>CALL OF CTHULHU · Investigator Sheet</h1><span>7th Edition</span></div>
+    <div class="top2">
+      <div>
+        <div class="blk"><h3>ข้อมูลนักสืบ</h3><div class="pinfo">${info}</div></div>
+        <div class="blk"><h3>ค่าสถานะ</h3><div class="pch7">${ch}</div><div class="pdv" style="grid-template-columns:repeat(8,1fr)">${dvs}</div></div>
+      </div>
+      <div class="pimg">${m.portrait?`<img src="${esc(m.portrait)}">`:'รูปตัวละคร'}</div>
+    </div>
+    <div class="blk"><h3>สถานะ</h3><div class="pstat">${stat}</div><div class="pcond">${cond}</div></div>
+    <div class="blk"><h3>ทักษะ <span style="font-weight:400;opacity:.85">(★ = ทักษะอาชีพ · ☐ = ช่องติ๊กพัฒนา · ตัวเลขเล็ก = ½/⅕)</span></h3><div class="psk">${skg}</div></div>
+  </div>
+  <div class="pg">
+    <div class="ttl"><h1>${v(m.name)||'Investigator'}</h1><span>${v(m.occupation)}</span></div>
+    <div class="blk"><h3>อาวุธ · Damage Bonus ${D.db||'—'} · Build ${D.build||'—'} · Dodge ${D.dodge??'—'}</h3>
+      <table><thead><tr><th>อาวุธ</th><th>ทักษะ</th><th>ปกติ/½/⅕</th><th>ความเสียหาย</th><th>ระยะ</th><th>โจมตี</th><th>กระสุน</th><th>ขัดข้อง</th></tr></thead>
+      <tbody>${wrows}${blank.repeat(Math.max(1,5-S.weapons.length))}</tbody></table>
+    </div>
+    <div class="blk"><h3>เงินและทรัพย์สิน</h3><div class="pinfo">
+      <div><i>ระดับการใช้จ่าย</i>${v(M.spending)}</div><div><i>เงินสด</i>${v(M.cash)}</div><div><i>ทรัพย์สิน</i>${v(M.assets)}</div></div></div>
+    <div class="cols2">
+      ${box('รูปลักษณ์',N.desc)}${box('อุดมการณ์/ความเชื่อ',N.ideology)}
+      ${box('บุคคลสำคัญ',N.people)}${box('สถานที่สำคัญ',N.locations)}
+      ${box('ของล้ำค่า',N.treasured)}${box('นิสัย',N.traits)}
+      ${box('บาดแผลและแผลเป็น',N.injuries)}${box('อาการกลัว/คลั่ง',N.phobias)}
+      ${box('คัมภีร์ คาถา และของลี้ลับ',N.arcane)}${box('สิ่งประหลาดที่เคยพบ',N.encounters)}
+      ${box('อุปกรณ์และข้าวของ',N.gear)}${box('เพื่อนนักสืบ / บันทึกอื่นๆ',N.other)}
+    </div>
+    <div class="foot">พิมพ์เมื่อ ${now.toLocaleDateString('th-TH')}</div>
+  </div>`;
+}
+function doPrint(){saveNow();renderPrint();setTimeout(()=>window.print(),50)}
+$('#bPrint').onclick=()=>{doPrint();toast('ในหน้าต่างพิมพ์ เลือกปลายทาง "บันทึกเป็น PDF" (Save as PDF)',4000)};
+window.addEventListener('beforeprint',()=>{if(S)renderPrint()});
+
+async function exportPNG(){
+  const btn=$('#bPng');btn.disabled=true;const old=btn.textContent;btn.textContent='กำลังสร้างภาพ…';
+  try{
+    saveNow();renderPrint();
+    const W=794,PAD=34,SCALE=2;
+    const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2f3439';
+    const font="'Leelawadee UI','Tahoma','Sarabun','Loma','Noto Sans Thai',sans-serif";
+    const host=document.createElement('div');host.style.cssText='position:fixed;left:-30000px;top:0;';
+    const wrap=document.createElement('div');wrap.id='pngwrap';
+    wrap.setAttribute('style',`width:${W}px;padding:${PAD}px;background:#fff;color:#111;font-family:${font};font-size:14px;line-height:1.45;--accent:${accent};box-sizing:border-box`);
+    const clone=$('#print').cloneNode(true);clone.style.display='block';
+    wrap.appendChild(clone);host.appendChild(wrap);document.body.appendChild(host);
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const H=Math.ceil(wrap.getBoundingClientRect().height)+4;
+    const css=document.querySelector('style').textContent;
+    const html=new XMLSerializer().serializeToString(wrap);
+    host.remove();
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${css.replace(/]]>/g,'')}]]></style>${html}</div></foreignObject></svg>`;
+    const img=new Image();
+    await new Promise((ok,bad)=>{img.onload=ok;img.onerror=()=>bad(new Error('svg'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+    const cv=document.createElement('canvas');cv.width=W*SCALE;cv.height=H*SCALE;
+    const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+    const blob=await new Promise((ok,bad)=>{try{cv.toBlob(b=>b?ok(b):bad(new Error('blob')),'image/png')}catch(e){bad(e)}});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(S)+'.png';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+    toast('บันทึกเป็น PNG แล้ว');
+  }catch(err){
+    console.warn(err);
+    alert('เบราว์เซอร์นี้สร้างภาพ PNG ไม่ได้ (มักเกิดกับ Safari) — ลองเปิดด้วย Chrome หรือ Edge หรือใช้ "ส่งออก PDF" แทน');
+  }finally{btn.disabled=false;btn.textContent=old}
+}
+$('#bPng').onclick=exportPNG;
+
+/* ================= INIT ================= */
+applyTheme();
+const curId=store.get(LS_CUR,null);
+if(curId&&ALL[curId])load(curId);
+else{const list=Object.values(ALL).sort((a,b)=>b.updated-a.updated);if(list.length)load(list[0].id);else{const c=normalize({});ALL[c.id]=c;load(c.id)}}
+window.__coc={get S(){return S},derive,totalOf,baseOf,renderPrint,ALL:()=>ALL};
+})();
+
+</script>
+</body>
+</html>

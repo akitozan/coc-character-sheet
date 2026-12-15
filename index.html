@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call of Cthulhu — ชีทตัวละคร 6e / 7e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2f3439;--bg:#eceef1;--paper:#fff;--ink:#1d2125;--muted:#69717b;--line:#d4d8de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai','Leelawadee UI','Tahoma',sans-serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:44px 20px 40px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:.3px}
+header p{margin:8px 0 0;opacity:.8}
+main{max-width:920px;margin:-26px auto 40px;padding:0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+a.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card .ed{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
+.card h2{margin:12px 0 6px;font-size:21px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.card ul{margin:0 0 16px;padding-left:18px;font-size:14px}
+.card .go{font-weight:600}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:16px;font-size:14px}
+.note h3{margin:0 0 8px;font-size:16px}
+.note ul{margin:0;padding-left:18px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px}
+@media (max-width:680px){.cards{grid-template-columns:1fr}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Call of Cthulhu · ชีทตัวละคร</h1>
+  <p>สร้างนักสืบ ลงแต้มทักษะ บันทึก แล้วส่งออกเป็น PDF / PNG ได้ในเบราว์เซอร์</p>
+</header>
+<main>
+  <div class="cards">
+    <a class="card" href="coc6e.html">
+      <span class="ed">6th Edition</span>
+      <h2>ชีท CoC 6e</h2>
+      <p>ค่าสถานะ 3–18 · แต้มอาชีพ EDU×20 · แต้มส่วนตัว INT×10</p>
+      <ul>
+        <li>ชื่อทักษะแบบ English หรือ Japanese Localization (日本語版 6版)</li>
+        <li>ทอยค่า / ทอยแล้วเลือกช่อง / แต้มรวมจาก KP</li>
+        <li>ส่งออก Data สำหรับบอท Discord</li>
+      </ul>
+      <span class="go">เปิดชีท 6e →</span>
+    </a>
+    <a class="card" href="coc7e.html">
+      <span class="ed">7th Edition</span>
+      <h2>ชีท CoC 7e</h2>
+      <p>ค่าสถานะ ×5 · ค่า ½ และ ⅕ · Luck · Build · MOV</p>
+      <ul>
+        <li>สูตรแต้มอาชีพตามอาชีพ และช่วง Credit Rating</li>
+        <li>ผลของอายุ · ชุดค่ามาตรฐาน · แต้มรวม 460</li>
+        <li>รับดาเมจ / Major Wound / เสีย SAN ตามกฎ 7e</li>
+      </ul>
+      <span class="go">เปิดชีท 7e →</span>
+    </a>
+  </div>
+  <div class="note">
+    <h3>ควรรู้ก่อนใช้</h3>
+    <ul>
+      <li>ตัวละครบันทึกอัตโนมัติไว้ในเบราว์เซอร์ของเครื่องที่ใช้อยู่เท่านั้น ไม่ได้ส่งขึ้นเซิร์ฟเวอร์ใดๆ</li>
+      <li>กด "ส่งออกไฟล์" เก็บไฟล์ .json ไว้เป็นสำรอง หรือใช้ย้ายตัวละครไปเครื่องอื่นด้วย "นำเข้าไฟล์"</li>
+      <li>ถ้าล้างข้อมูลเบราว์เซอร์ ตัวละครที่ไม่ได้ส่งออกไว้จะหายไป</li>
+      <li>ใช้งานได้ดีที่สุดบน Chrome / Edge (ส่งออก PNG อาจใช้ไม่ได้บน Safari)</li>
+    </ul>
+  </div>
+</main>
+<footer>แฟนเมดสำหรับเล่น Call of Cthulhu · Call of Cthulhu เป็นเครื่องหมายการค้าของ Chaosium Inc. · คำแปลชื่อทักษะภาษาญี่ปุ่นอ้างอิงจาก noelrune</footer>
+</body>
+</html>
