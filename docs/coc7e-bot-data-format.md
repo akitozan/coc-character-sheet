@@ -17,9 +17,39 @@ Every value is already calculated, so a bot never needs the 7e creation rules to
 | `format` / `system` / `format_version` | string / string / int | `"coc-investigator"` / `"coc7e"` / `1` |
 | `exported_at` | ISO 8601 string | `"2026-12-16T02:55:00.000Z"` |
 | `id` | string | stable per character, same across re-exports |
-| `name`, `player`, `occupation`, `sex`, `residence`, `birthplace` | string \| null | |
+| `name`, `display_name`, `player`, `occupation`, `sex`, `residence`, `birthplace`, `doc_url` | string \| null | `occupation` is the name the player typed |
 | `era` | `"1920s"` \| `"1890s"` \| `"modern"` | |
 | `age` | int \| null | |
+
+## Occupation (house rule of kaitzitt)
+
+Occupation categories come from `data/occupations.json` in the sheet repo — a house rule of kaitzitt, not a reference for other tables.
+
+```json
+"occupation_detail": { "name": "นักสืบเอกชนประจำย่านเมืองเก่า", "category": "law", "category_name": "กฎหมายและการสืบสวน",
+                       "formula_stats": ["EDU", "STR"], "points": 256 },
+"occupation_skills": ["Spot Hidden", "Psychology", "Law", "Fast Talk", "Listen", "Persuade", "Stealth", "Library Use"]
+```
+
+- `category` is `null` when the player has not picked one (the sheet then uses EDU×4).
+- `formula_stats` lists the stat used for each term of the chosen formula, in order. If the player has not chosen yet, the sheet uses the highest stat and reports that one.
+- `occupation_skills` has up to 8 names and never includes Credit Rating (always an occupation skill) or Cthulhu Mythos.
+
+## Creation record
+
+```json
+"creation": {
+  "method": "pointbuy",
+  "characteristics_before_age": { "STR": 55, "CON": 65, "SIZ": 65, "DEX": 45, "APP": 50, "INT": 70, "POW": 50, "EDU": 60 },
+  "age_effects": { "edu_rolls": [ { "d100": 85, "improved": true, "d10": 8 }, { "d100": 10, "improved": false } ],
+                   "deduct": { "STR": 5, "CON": 5, "APP": 10 } },
+  "luck_rolls": [70]
+}
+```
+
+- `method`: `"roll"` | `"roll_assign"` | `"quickfire"` | `"pointbuy"`.
+- `characteristics` (below) are the final values: before-age − `deduct` + EDU gained from `edu_rolls`.
+- `luck_rolls` has two values when the age rule "roll Luck twice, keep the higher" was used, and is empty when the player typed Luck by hand.
 
 ## Characteristics (7e scale, already ×5)
 
@@ -60,7 +90,7 @@ Every value is already calculated, so a bot never needs the 7e creation rules to
 | `fasttalk` | `Fast Talk`, `言いくるめ`, `พูดหว่านล้อม`, `หลอกล่อ` |
 | `artcraft` (spec. Photography) | `Art/Craft (Photography)`, `芸術/製作 (Photography)`, `ศิลปะ/งานฝีมือ (Photography)`, `ศิลปะ/หัตถกรรม (Photography)` |
 
-The names are: the English name on the sheet; the Japanese (7版) name, taken from noelrune's skill list (names for the extra Fighting/Firearms specialties use common 7版 wording); the sheet's Thai name; and the Thai name from noelrune's list when it differs.
+The names are: the bot-file spelling (e.g. `Electrical Repair`, `Language (Other): Italian`); the English name on the sheet; the Japanese (7版) name, taken from noelrune's skill list (names for the extra Fighting/Firearms specialties use common 7版 wording); the sheet's Thai name; and the Thai name from noelrune's list when it differs.
 Shown English names always win: an alias never replaces another skill's English name. If two skills end up with the same English name, the second becomes `"Name #2"`.
 
 **`skills`**: full detail, one object per skill, in sheet order.
@@ -68,7 +98,8 @@ Shown English names always win: an alias never replaces another skill's English 
 | key | type | notes |
 |---|---|---|
 | `id` | string | stable id (`"spot"`, `"brawl"`, `"handgun"` …); skills the player added start with `c_` |
-| `name` | string | English name incl. specialty, e.g. `"Science (Chemistry)"` |
+| `name` | string | Name spelled as in the bot's data files; specialty as `"Language (Other): Italian"` |
+| `name_sheet` | string | Name as shown on the sheet, e.g. `"Elec. Repair"`, `"Language (Other) (Italian)"` |
 | `name_th`, `name_ja` | string \| null | |
 | `aliases` | string[] | every name above, `name` first |
 | `specialty` | string \| null | for Art/Craft, Language, Pilot, Science, Survival |
@@ -94,11 +125,12 @@ Matching tip: use `id` for built-in skills; for anything else, lower-case the in
 
 `damage` is what the player typed. Unarmed is usually `"1D3+DB"`; replace `DB` with `damage_bonus`.
 
-## Money and backstory (free text)
+## Description, money and backstory (free text)
 
 ```json
+"personal_description": { "hair_eyes_skin", "height", "build", "clothing", "other" },
 "money": { "spending_level", "cash", "assets" },
-"backstory": { "personal_description", "ideology_beliefs", "significant_people", "meaningful_locations",
+"backstory": { "story", "personal_description", "ideology_beliefs", "significant_people", "meaningful_locations",
                "treasured_possessions", "traits", "injuries_scars", "phobias_manias",
                "arcane_tomes_spells_artifacts", "encounters_with_strange_entities",
                "gear_possessions", "other_notes" }

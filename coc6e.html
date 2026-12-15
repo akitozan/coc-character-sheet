@@ -396,6 +396,26 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   .lk-info{flex:none;min-width:0;gap:8px}
   .lk-in input.n{width:52px}
 }
+
+.occbox{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.occ-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.occ-hr{font-size:12px;color:var(--warn);background:#fff6e6;border:1px solid #f1dcb3;border-radius:6px;padding:4px 10px;margin:10px 0 6px;display:inline-block}
+.occ-ex{font-size:12.5px;color:var(--muted);margin:4px 0}
+.occ-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:13px}
+.occ-lbl{font-weight:600;min-width:118px}
+.occ-hint{font-size:12px;color:var(--muted)}
+.occ-calc{font-size:15px;font-weight:600;background:var(--soft);border-radius:6px;padding:6px 12px;margin:8px 0;display:inline-block}
+.occ-calc small{font-weight:400;color:var(--muted);font-size:12px}
+.chipbtn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;font-weight:600}
+.chipbtn small{font-weight:400;font-size:11px;color:var(--muted)}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chipbtn.on small{color:rgba(255,255,255,.85)}
+.chipbtn.auto{background:var(--soft2);color:var(--ink);border-style:dashed}
+.chipbtn.auto small{color:var(--muted)}
+.okc{color:var(--good)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
+.sug{font-size:11px;margin-left:2px}
+@media (max-width:680px){.occ-top{grid-template-columns:1fr}.occ-line{display:block}.occ-lbl{display:block;min-width:0}.occ-line .chipbtn{margin:2px 2px 2px 0}}
 </style>
 </head>
 <body>
@@ -485,7 +505,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
           <div class="f"><label>ผู้เล่น</label><input data-bind="meta.player"></div>
           <div class="f"><label>ยุค</label>
             <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option></select></div>
-          <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์ หรือเลือกในส่วนทักษะ"></div>
+          <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
           <div class="f s2"><label>การศึกษา / ปริญญา</label><input data-bind="meta.degrees"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
           <div class="f"><label>อายุ</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
@@ -549,10 +569,15 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
           <div class="pool" data-poolbox="cap"><label>เพดานต่อทักษะ (ตอนสร้าง)</label><input class="num" data-pool="cap" inputmode="numeric"><span class="pl">%</span><small data-pstd="cap"></small></div>
         </div>
       </div>
+      <div class="occbox" id="occBox">
+        <div class="occ-top">
+          <div class="f"><label>หมวดอาชีพ</label><select id="occCat"></select></div>
+          <div class="f"><label>ชื่ออาชีพ (พิมพ์เอง)</label><input data-bind="meta.occupation" list="occList" placeholder="เช่น นักสืบเอกชนประจำย่านเมืองเก่า"></div>
+        </div>
+        <div class="occ-hr">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>
+        <div id="occDyn"></div>
+      </div>
       <div class="toolbar">
-        <label>อาชีพ:</label>
-        <select id="occPreset"></select>
-        <span id="occFree" style="color:var(--muted);font-size:12.5px"></span>
         <span class="grow"></span>
         <input id="skFilter" placeholder="ค้นหาทักษะ (ไทย/อังกฤษ)…" style="width:170px">
         <label style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="skOnlyUsed">เฉพาะที่ลงแต้ม/อาชีพ</label>
@@ -612,6 +637,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 <div class="modal" id="modal"><div class="box"><div id="modalBody"></div><div style="text-align:right;margin-top:14px"><button class="btn primary" id="modalOk">ตกลง</button></div></div></div>
 <div id="print"></div>
 
+<!--OCC-DATA-START--><script type="application/json" id="occData">{"version": 1, "source": "สเปกบอท CoC 7e หัวข้อ 8.2 ขั้น 7–9 และ 12.1 (อนุมัติแล้ว)", "rules": {"occupation_skill_count": 8, "credit_rating_is_always_occupation_skill": true, "credit_rating_counts_toward_8": false, "occupation_skills_free_choice": true, "excluded_skills": ["Cthulhu Mythos"], "interest_points": {"stat": "INT", "mult": 2}, "interest_points_any_skill": true, "credit_rating_can_use_interest_points": true, "credit_rating_total_must_stay_in_range": true, "formula_notes": "formulas = ทางเลือกของสูตร (เลือกได้ 1 สูตร) · terms ในสูตรบวกกัน · term ที่มี stats มากกว่า 1 ตัว ผู้เล่นเลือก 1 ตัว · ALL = เลือก Characteristic ใดก็ได้"}, "categories": [{"id": "academic", "name": "วิชาการและความรู้", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [20, 70], "examples": ["อาจารย์", "นักวิจัย", "บรรณารักษ์", "นักโบราณคดี", "นักประวัติศาสตร์"], "suggested_skills": ["Library Use", "History", "Archaeology", "Anthropology", "Language (Other)", "Science (any)", "Occult", "Appraise", "Spot Hidden", "Persuade"]}, {"id": "medical", "name": "การแพทย์และจิตใจ", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [30, 80], "examples": ["แพทย์", "พยาบาล", "จิตแพทย์", "นักจิตวิทยา", "เภสัชกร"], "suggested_skills": ["Medicine", "First Aid", "Psychology", "Psychoanalysis", "Science (any)", "Language (Other)", "Library Use", "Spot Hidden", "Persuade"]}, {"id": "law", "name": "กฎหมายและการสืบสวน", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักสืบ", "ตำรวจ", "ทนาย", "อัยการ", "ผู้พิพากษา"], "suggested_skills": ["Spot Hidden", "Listen", "Psychology", "Law", "Persuade", "Fast Talk", "Intimidate", "Stealth", "Track", "Firearms (Handgun)"]}, {"id": "media", "name": "สื่อและศิลปะ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP", "POW", "DEX"], "mult": 2}]], "credit_rating": [9, 90], "examples": ["ดารา", "นักดนตรี", "สตรีมเมอร์", "นักเขียน", "ช่างภาพ", "นักข่าว"], "suggested_skills": ["Art/Craft (any)", "Charm", "Persuade", "Psychology", "Fast Talk", "Disguise", "Computer Use", "Language (Other)", "Listen", "Spot Hidden"]}, {"id": "business", "name": "ธุรกิจและสังคมชั้นสูง", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักธุรกิจ", "เจ้าของร้าน", "ผู้บริหาร", "ทายาทตระกูลดัง"], "suggested_skills": ["Accounting", "Appraise", "Law", "Charm", "Persuade", "Psychology", "Fast Talk", "Language (Other)", "Spot Hidden"]}, {"id": "military", "name": "ทหารและการผจญภัย", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [10, 60], "examples": ["ทหาร", "นายทหาร", "นักบิน", "นักสำรวจ", "นักล่า"], "suggested_skills": ["Firearms (any)", "Fighting (Brawl)", "Dodge", "First Aid", "Survival (any)", "Navigate", "Stealth", "Climb", "Throw", "Spot Hidden"]}, {"id": "crime", "name": "อาชญากรรมและโลกมืด", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX", "APP"], "mult": 2}]], "credit_rating": [5, 70], "examples": ["โจร", "ยากูซ่า", "นักพนัน", "นักต้มตุ๋น"], "suggested_skills": ["Stealth", "Sleight of Hand", "Locksmith", "Fast Talk", "Intimidate", "Disguise", "Fighting (Brawl)", "Firearms (Handgun)", "Psychology", "Spot Hidden"]}, {"id": "tech", "name": "เทคโนโลยี ไอที ช่างเทคนิค และวิศวกรรม", "formulas": [[{"stats": ["EDU"], "mult": 4}], [{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX"], "mult": 2}]], "credit_rating": [20, 75], "examples": ["โปรแกรมเมอร์", "แฮกเกอร์", "วิศวกร", "ช่างไฟ", "ช่างซ่อม"], "suggested_skills": ["Computer Use", "Electronics", "Electrical Repair", "Mechanical Repair", "Operate Heavy Machinery", "Science (any)", "Library Use", "Drive Auto", "Spot Hidden"]}, {"id": "labor", "name": "แรงงานและบริการ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "CON", "APP"], "mult": 2}]], "credit_rating": [7, 35], "examples": ["คนงาน", "ไรเดอร์", "เกษตรกร", "พนักงานร้าน", "เมด", "พ่อบ้าน"], "suggested_skills": ["Mechanical Repair", "Drive Auto", "Operate Heavy Machinery", "Climb", "Art/Craft (any)", "Charm", "Psychology", "Listen", "Spot Hidden"]}, {"id": "student", "name": "นักเรียนนักศึกษา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["INT", "POW"], "mult": 2}]], "credit_rating": [0, 30], "examples": ["นักเรียน ม.ปลาย", "นักศึกษา", "นักศึกษาฝึกงาน"], "suggested_skills": ["Library Use", "Computer Use", "Language (Other)", "Science (any)", "Spot Hidden", "Listen", "Persuade", "Psychology", "Stealth", "Dodge"]}, {"id": "religion", "name": "ศาสนาและความเชื่อ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["POW"], "mult": 2}]], "credit_rating": [9, 60], "examples": ["นักบวช", "พระ", "มิโกะ", "หมอดู", "ร่างทรง"], "suggested_skills": ["Occult", "History", "Psychology", "Persuade", "Charm", "Listen", "Library Use", "Language (Other)", "First Aid"]}, {"id": "sports", "name": "กีฬา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX", "CON"], "mult": 2}]], "credit_rating": [9, 70], "examples": ["นักกีฬา", "นักมวย", "โค้ช"], "suggested_skills": ["Climb", "Jump", "Swim", "Throw", "Dodge", "Fighting (Brawl)", "First Aid", "Intimidate", "Spot Hidden"]}, {"id": "other", "name": "อื่นๆ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["ALL"], "mult": 2}]], "credit_rating": [0, 60], "examples": ["คนเร่ร่อน", "คนว่างงาน", "อาชีพที่ไม่เข้าหมวดไหน"], "suggested_skills": []}]}</script><!--OCC-DATA-END-->
 <script>
 (function(){
 'use strict';
@@ -694,20 +720,6 @@ SKILLS.push(['meteorology','อุตุนิยมวิทยา','Meteorolog
 const SKDEF=Object.fromEntries(SKILLS.map(([k,th,en,base,o])=>[k,{k,th,en,base,o:o||{}}]));
 const GROUPS=[['general','General · ทักษะทั่วไป'],['combat','Combat · การต่อสู้ประชิด'],['firearm','Firearms · อาวุธปืน']];
 
-// Occupation examples (based on the 6e rulebook list; keeper may vary)
-const OCC={
- antiquarian:{th:'นักสะสมของเก่า (Antiquarian)',skills:['art','craft','history','library','otherlang','bargain','spot'],free:1},
- author:{th:'นักเขียน (Author)',skills:['art','history','library','occult','otherlang','ownlang','psychology'],free:1},
- dilettante:{th:'ผู้ดีมีอันจะกิน (Dilettante)',skills:['art','craft','credit','otherlang','ride','shotgun'],free:2},
- doctor:{th:'แพทย์ (Doctor of Medicine)',skills:['biology','credit','firstaid','otherlang','medicine','pharmacy','psychoanalysis','psychology'],free:0},
- journalist:{th:'นักข่าว (Journalist)',skills:['fasttalk','history','library','ownlang','persuade','photography','psychology'],free:1},
- police:{th:'นักสืบตำรวจ (Police Detective)',skills:['fasttalk','law','listen','persuade','psychology','spot','handgun'],free:1},
- pi:{th:'นักสืบเอกชน (Private Investigator)',skills:['fasttalk','law','library','locksmith','photography','psychology','spot'],free:1},
- professor:{th:'ศาสตราจารย์ (Professor)',skills:['credit','library','otherlang','persuade','psychology'],free:3},
- parapsych:{th:'นักจิตศาสตร์ (Parapsychologist)',skills:['anthropology','history','library','occult','otherlang','photography','psychology'],free:1},
- soldier:{th:'ทหาร (Soldier)',skills:['climb','dodge','hide','listen','mechrepair','rifle','sneak','swim'],free:0},
-};
-
 const RGROUPS=[
  {g:'a',f:'3D6',n:3,s:6,a:0,count:5,stats:['STR','CON','POW','DEX','APP']},
  {g:'b',f:'2D6+6',n:2,s:6,a:6,count:2,stats:['SIZ','INT']},
@@ -779,6 +791,92 @@ const showSkill=(s,era)=>{if(s.custom)return true;const d=SKDEF[s.key],has=s.occ
   if(d.o.luckopt)return false;
   if(d.o.modern&&era!=='modern'&&!has)return false;if(d.o.jp&&LOC!=='ja'&&!has)return false;return true};
 
+// 7e-style skill names in occupations.json -> 6e skill keys (only used to show ⭐ suggestions)
+const SUG6={'Library Use':['library'],'History':['history'],'Archaeology':['archaeology'],'Anthropology':['anthropology'],'Language (Other)':['otherlang'],
+ 'Science (any)':['chemistry','biology','physics','astronomy','geology','pharmacy','meteorology','engineering'],'Occult':['occult'],'Spot Hidden':['spot'],
+ 'Persuade':['persuade'],'Medicine':['medicine'],'First Aid':['firstaid'],'Psychology':['psychology'],'Psychoanalysis':['psychoanalysis'],'Listen':['listen'],
+ 'Law':['law'],'Fast Talk':['fasttalk'],'Stealth':['sneak','hide'],'Track':['track'],'Firearms (Handgun)':['handgun'],'Art/Craft (any)':['art','craft'],
+ 'Disguise':['disguise'],'Computer Use':['computer'],'Accounting':['accounting'],'Firearms (any)':['handgun','rifle','shotgun','smg','machinegun'],
+ 'Fighting (Brawl)':['fist'],'Dodge':['dodge'],'Navigate':['navigate'],'Climb':['climb'],'Throw':['throw'],'Sleight of Hand':['conceal'],'Locksmith':['locksmith'],
+ 'Electronics':['electronics'],'Electrical Repair':['elecrepair'],'Mechanical Repair':['mechrepair'],'Operate Heavy Machinery':['heavymach'],
+ 'Drive Auto':['drive'],'Jump':['jump'],'Swim':['swim'],'Credit Rating':['credit'],'Bargain':['bargain'],'Ride':['ride']};
+const canonRoot=s=>s.custom?(s.name||'').trim():(SKDEF[s.key].en0||SKDEF[s.key].en);
+function sugMatch(n,s){
+  if(!s.custom)return (SUG6[n]||[]).includes(s.key)||n===SKDEF[s.key].en0;
+  const nm=(s.name||'').trim(),root=n.replace(/ \(any\)$/,'');return nm===n||nm===root||nm.startsWith(root+' (')||nm.startsWith(root+':');
+}
+
+/* ================= OCCUPATION CATEGORIES =================
+   Occupation categories are a house rule of kaitzitt — not meant as a reference anywhere else.
+   Every category value comes from data/occupations.json: the copy in <script id="occData"> is generated
+   from that file (tools/embed_occupations.py), and on a web server the page reloads data/occupations.json
+   itself, so editing that one file is enough. */
+let OCCDATA={rules:{},categories:[]};
+try{OCCDATA=JSON.parse(document.getElementById('occData').textContent)}catch(e){}
+const OCC_SCALE=5; // characteristics are multiplied by this before the formula (6e: 3–18 → ×5)
+const OCC_STD='EDU×20';   // used when no category is chosen
+const occRules=()=>OCCDATA.rules||{};
+const occLimit=()=>occRules().occupation_skill_count||8;
+const occExcluded=()=>occRules().excluded_skills||['Cthulhu Mythos'];
+const occCats=()=>Array.isArray(OCCDATA.categories)?OCCDATA.categories:[];
+const occCat=()=>S?occCats().find(c=>c.id===S.occCat)||null:null;
+const termOpts=t=>(t.stats||[]).includes('ALL')?CHARS.map(x=>x.k):(t.stats||[]);
+const statPts=k=>S.chars[k]==null?null:S.chars[k]*OCC_SCALE;
+function pickStat(ti,t){
+  const o=termOpts(t),ch=(S.occStats||[])[ti];
+  if(o.includes(ch))return{stat:ch,auto:false};
+  if(o.length===1)return{stat:o[0],auto:false};
+  let best=null;o.forEach(k=>{const v=statPts(k);if(v!=null&&(best==null||v>statPts(best)))best=k});
+  return{stat:best,auto:true};
+}
+function occCalc(){
+  const c=occCat();
+  if(!c||!Array.isArray(c.formulas)||!c.formulas.length){
+    const v=statPts('EDU');return{none:true,points:v==null?null:v*4,parts:[{ti:0,stat:'EDU',auto:false,val:v,mult:4,opts:['EDU']}]};
+  }
+  const fi=Math.max(0,Math.min(S.occFormulaIdx|0,c.formulas.length-1));
+  let total=0,missing=false;
+  const parts=c.formulas[fi].map((t,ti)=>{const {stat,auto}=pickStat(ti,t),v=stat?statPts(stat):null;if(v==null)missing=true;else total+=v*t.mult;return{ti,stat,auto,val:v,mult:t.mult,opts:termOpts(t)}});
+  return{points:missing?null:total,parts,fi,cat:c};
+}
+const occLhs=r=>r.parts.map(p=>`${p.stat||'?'} × ${p.mult}`).join(' + ');
+function occCalcText(r){
+  return `${occLhs(r)} = ${r.parts.map(p=>`(${p.val??'?'} × ${p.mult})`).join(' + ')} = ${r.points??'?'} แต้ม`;
+}
+const occCount=()=>S.skills.filter(s=>s.isOcc&&s.key!=='credit').length;
+const isExcludedOcc=s=>s.key==='mythos'||occExcluded().includes(canonRoot(s));
+function isSuggested(s){const c=occCat();return !!c&&(c.suggested_skills||[]).some(n=>sugMatch(n,s))}
+function renderOccStatic(){
+  const sel=$('#occCat');if(!sel)return;
+  sel.innerHTML='<option value="">— เลือกหมวดอาชีพ —</option>'+occCats().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${(c.examples||[]).length?` — เช่น ${esc(c.examples.slice(0,3).join(', '))}`:''}</option>`).join('');
+  sel.value=occCat()?S.occCat:'';
+  const dl=$('#occList');if(dl)dl.innerHTML=occCats().flatMap(c=>c.examples||[]).map(x=>`<option value="${esc(x)}">`).join('');
+}
+function renderOccDyn(){
+  const box=$('#occDyn');if(!box)return;
+  const c=occCat(),r=occCalc(),lim=occLimit(),n=occCount();
+  let h='';
+  if(!c){
+    h+=`<div class="occ-line">ยังไม่ได้เลือกหมวด — ใช้สูตรมาตรฐาน ${OCC_STD}${r.points!=null?` = <b>${r.points}</b> แต้ม`:''}</div>`;
+  }else{
+    if((c.examples||[]).length)h+=`<div class="occ-ex">ตัวอย่างอาชีพในหมวดนี้: ${esc(c.examples.join(' · '))}</div>`;
+    if(c.formulas.length>1)h+=`<div class="occ-line"><span class="occ-lbl">สูตร</span>${c.formulas.map((f,i)=>`<button class="chipbtn${i===r.fi?' on':''}" data-ofi="${i}">${esc(f.map(t=>`${t.stats.join('/')} × ${t.mult}`).join(' + '))}</button>`).join('')}</div>`;
+    r.parts.forEach(p=>{
+      if(p.opts.length<2)return;
+      const others=r.parts.reduce((a,q)=>q.ti===p.ti||q.val==null?a:a+q.val*q.mult,0),othersOk=r.parts.every(q=>q.ti===p.ti||q.val!=null);
+      h+=`<div class="occ-line"><span class="occ-lbl">เลือกค่าสถานะ${r.parts.length>1?` (ส่วนที่ ${p.ti+1})`:''}</span>`+p.opts.map(k=>{const v=statPts(k),tot=v!=null&&othersOk?others+v*p.mult:null;
+        return `<button class="chipbtn${p.stat===k?' on':''}${p.stat===k&&p.auto?' auto':''}" data-ost="${p.ti}:${k}" title="${p.stat===k&&p.auto?'เลือกให้อัตโนมัติ (ค่าสูงสุด) — กดเพื่อยืนยัน':''}">${k}<small>${tot==null?'—':tot+' แต้ม'}</small></button>`}).join('')+
+        (p.auto?`<span class="occ-hint">ยังไม่ได้เลือก — ใช้ค่าสูงสุดให้ก่อน</span>`:'')+`</div>`;
+    });
+    h+=`<div class="occ-calc">${esc(occCalcText(r))}${OCC_SCALE>1?' <small>(6e: ค่าสถานะ ×5 ก่อนเข้าสูตร)</small>':''}</div>`;
+  }
+  if(S.skillPools.occ!=null)h+=`<div class="occ-line warnc">KP กำหนดแต้มอาชีพเอง ${S.skillPools.occ} แต้ม (ใช้แทนสูตร)</div>`;
+  const cr=S.skills.find(s=>s.key==='credit'),crv=cr?totalOf(cr):null;
+  if(c&&Array.isArray(c.credit_rating)){const [a,b]=c.credit_rating,ok=crv!=null&&crv>=a&&crv<=b;
+    h+=`<div class="occ-line"><span class="occ-lbl">Credit Rating</span>ช่วงของหมวด <b>${a}–${b}</b> · ตอนนี้ <b class="${ok?'okc':'badc'}">${crv??'—'}</b>${ok?' ✓':' — ปรับให้อยู่ในช่วง'}</div>`}
+  h+=`<div class="occ-line"><span class="occ-lbl">สกิลอาชีพ</span><b class="${n>lim?'badc':n===lim?'okc':''}">${n}/${lim}</b> ตัว (ไม่นับ Credit Rating) · เลือกได้ทุกสกิลยกเว้น Cthulhu Mythos${c&&(c.suggested_skills||[]).length?' · <span class="sug">⭐</span> = แนะนำสำหรับหมวดนี้ (ไม่บังคับ)':''}</div>`;
+  box.innerHTML=h;
+}
 /* ================= MODEL ================= */
 function defaultWeapons(){return [
   {name:'Fist/Punch',skill:'fist',dmg:'1D3+db',range:'ประชิด',atk:'1',ammo:'',malf:'',hp:''},
@@ -792,7 +890,7 @@ function normalize(c){
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
     meta:Object.assign({name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
     chars:{},cur:Object.assign({hp:null,mp:null,san:null},c.cur||{}),
-    occPreset:c.occPreset||'',skills:[],luckOn:!!c.luckOn,
+    occPreset:'',occCat:typeof c.occCat==='string'?c.occCat:'',occFormulaIdx:Math.max(0,int0(c.occFormulaIdx)),occStats:Array.isArray(c.occStats)?c.occStats.map(x=>CHARS.some(k=>k.k===x)?x:null):[],skills:[],luckOn:!!c.luckOn,
     skillPools:(()=>{const sp=Object.assign({occ:null,pi:null,other:null,cap:null},c.skillPools||{});Object.keys(sp).forEach(k=>sp[k]=intN(sp[k]));return sp})(),
     charMode:['roll','assign','points'].includes(c.charMode)?c.charMode:'roll',
     charPool:intN(c.charPool),freeAssign:!!c.freeAssign,
@@ -809,11 +907,16 @@ function normalize(c){
   ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
   if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
   if(!['1920','1890','modern'].includes(o.meta.era))o.meta.era='1920';
-  if(!Object.prototype.hasOwnProperty.call(OCC,o.occPreset))o.occPreset='';
+  // v2: old book-occupation presets / formula choice -> category "other" with the same points
+  if(c.occCat===undefined&&(c.occPreset)){
+    const oc=occCats().find(x=>x.id==='other');
+    if(oc&&oc.formulas&&oc.formulas[0]){const ti=oc.formulas[0].findIndex(t=>(t.stats||[]).includes('ALL'));
+      if(ti>=0){o.occCat='other';o.occFormulaIdx=0;o.occStats=[];o.occStats[ti]='EDU'}}
+  }
   o.rollPool=o.rollPool.filter(x=>x&&typeof x==='object').map(x=>({v:x.v,g:x.g,used:CHARS.some(c=>c.k===x.used)?x.used:null}));
   o.weapons=o.weapons.map(w=>{Object.keys(w).forEach(k=>{w[k]=w[k]==null?'':String(w[k])});return w});
   const old={};(c.skills||[]).forEach(s=>{if(s&&!s.custom)old[s.key]=s});
-  o.skills=SKILLS.map(([key])=>{const p=old[key]||{};return{key,spec:p.spec||'',occ:int0(p.occ),pi:int0(p.pi),other:int0(p.other),isOcc:!!p.isOcc,chk:!!p.chk}});
+  o.skills=SKILLS.map(([key])=>{const p=old[key]||{};return{key,spec:p.spec||'',occ:int0(p.occ),pi:int0(p.pi),other:int0(p.other),isOcc:key==='credit'?true:!!p.isOcc,chk:!!p.chk}});
   (c.skills||[]).filter(s=>s&&s.custom).forEach(s=>o.skills.push({key:(typeof s.key==='string'&&/^c_[a-z0-9]+$/i.test(s.key)&&!o.skills.some(x=>x.key===s.key))?s.key:('c_'+uid()),custom:true,name:s.name||'',base:int0(s.base),occ:int0(s.occ),pi:int0(s.pi),other:int0(s.other),isOcc:!!s.isOcc,chk:!!s.chk}));
   o.skills.forEach(s=>{if(!s.custom)s.spec=str(s.spec);if(s.custom){s.name=str(s.name);if('th' in s)s.th=str(s.th)}});
   return o;
@@ -854,9 +957,9 @@ function derive(){
     mp:has('POW')?c.POW:null,
     db:has('STR')&&has('SIZ')?dbFor(c.STR+c.SIZ):null,
     maxSan:99-myth,
-    occStd:has('EDU')?c.EDU*20:null,
+    occStd:occCalc().points,
     piStd:has('INT')?c.INT*10:null,
-    occPts:S.skillPools.occ??(has('EDU')?c.EDU*20:null),
+    occPts:S.skillPools.occ??occCalc().points,
     piPts:S.skillPools.pi??(has('INT')?c.INT*10:null),
     otherPts:S.skillPools.other,
     cap:S.skillPools.cap??99,
@@ -898,8 +1001,8 @@ window.addEventListener('beforeunload',()=>{if(S)saveNow()});
 function renderAll(){
   $$('[data-bind]').forEach(el=>{const [a,b]=el.dataset.bind.split('.');const v=S[a][b];el.value=v==null?'':v});
   $$('[data-pool]').forEach(x=>{const v=S.skillPools[x.dataset.pool];x.value=v==null?'':v});
+  renderOccStatic();
   selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();renderLuckBox();
-  $('#occPreset').value=S.occPreset||'';
   refresh();
 }
 let selChip=null,dragChip=null;
@@ -1014,7 +1117,7 @@ function skillRowHTML(s,i){
   const baseCell=s.custom?`<input class="base" data-cbase="${i}" value="${s.base}" inputmode="numeric" title="ค่าฐาน">`:`<span class="base" data-base="${i}"></span>`;
   return `<div class="skrow" data-i="${i}">
     <button class="occ" data-occ="${i}" title="ทักษะอาชีพ (กดเพื่อเปิด/ปิด)">${s.isOcc?'★':'☆'}</button>
-    <div class="nm">${nm}${s.custom?`<button class="delx" data-delsk="${i}" title="ลบทักษะนี้">×</button>`:''}</div>
+    <div class="nm">${nm}${isSuggested(s)?'<span class="sug" title="แนะนำสำหรับหมวดอาชีพนี้ (ไม่บังคับ)">⭐</span>':''}${s.custom?`<button class="delx" data-delsk="${i}" title="ลบทักษะนี้">×</button>`:''}</div>
     ${baseCell}
     <input class="n num" data-f="occ" data-i="${i}" inputmode="numeric" value="${s.occ||''}">
     <input class="n num" data-f="pi" data-i="${i}" inputmode="numeric" value="${s.pi||''}">
@@ -1070,6 +1173,7 @@ function renderPortrait(){
 
 /* ================= REFRESH (computed values only) ================= */
 function refresh(){
+  S.skills.forEach(s=>{if(s.key==='credit')s.isOcc=true});
   S.rollPool.forEach(c=>{if(c.used&&S.chars[c.used]!==c.v)c.used=null});
   const D=derive(),c=S.chars;
   // characteristics
@@ -1106,11 +1210,12 @@ function refresh(){
   let occU=0,piU=0;S.skills.forEach(s=>{occU+=s.occ;piU+=s.pi});
   let otU=0;S.skills.forEach(s=>{otU+=s.other});
   setPts('occ',occU,D.occPts);setPts('pi',piU,D.piPts);setPts('other',otU,D.otherPts);
-  $('#occSrc').textContent=S.skillPools.occ!=null?'(KP กำหนด)':'(EDU×20)';
+  $('#occSrc').textContent=S.skillPools.occ!=null?'(KP กำหนด)':(occCat()?`(${occCat().name})`:'(EDU×20)');
   $('#piSrc').textContent=S.skillPools.pi!=null?'(KP กำหนด)':'(INT×10)';
   const PU={occ:[occU,D.occPts],pi:[piU,D.piPts],other:[otU,D.otherPts]};
   Object.entries(PU).forEach(([k,[u,t]])=>{const el=$(`[data-pleft="${k}"]`);el.innerHTML=t==null?(k==='other'?'ไม่จำกัด':'—'):`เหลือ <b>${t-u}</b>`;el.classList.toggle('over',t!=null&&u>t);el.classList.toggle('done',t!=null&&u===t&&t>0)});
-  const std={occ:D.occStd==null?'มาตรฐาน: EDU×20 (กรอก EDU ก่อน)':`มาตรฐาน: EDU×20 = ${D.occStd}`,pi:D.piStd==null?'มาตรฐาน: INT×10 (กรอก INT ก่อน)':`มาตรฐาน: INT×10 = ${D.piStd}`,other:'มาตรฐาน: ไม่จำกัด (ใช้ตอนพัฒนาหลังเล่น)',cap:'มาตรฐาน: 99%'};
+  const OR=occCalc();
+  const std={occ:D.occStd==null?`ตามหมวด: ${occLhs(OR)} (กรอกค่าสถานะก่อน)`:`ตามหมวด: ${occLhs(OR)}${OCC_SCALE>1?' (ค่า×5)':''} = ${D.occStd}`,pi:D.piStd==null?'มาตรฐาน: INT×10 (กรอก INT ก่อน)':`มาตรฐาน: INT×10 = ${D.piStd}`,other:'มาตรฐาน: ไม่จำกัด (ใช้ตอนพัฒนาหลังเล่น)',cap:'มาตรฐาน: 99%'};
   Object.entries(std).forEach(([k,t])=>{$(`[data-pstd="${k}"]`).textContent=t;const inp=$(`[data-pool="${k}"]`);inp.placeholder=k==='occ'?(D.occStd??''):k==='pi'?(D.piStd??''):k==='cap'?'99':'∞';$(`[data-poolbox="${k}"]`).classList.toggle('custom',S.skillPools[k]!=null)});
   // skills
   S.skills.forEach((s,i)=>{
@@ -1122,8 +1227,6 @@ function refresh(){
     const oi=row.querySelector('[data-f="occ"]');oi.disabled=!s.isOcc;oi.placeholder=s.isOcc?'':'—';
     row.querySelectorAll('input.n').forEach(x=>x.classList.toggle('has',int0(x.value)>0));
   });
-  const p=OCC[S.occPreset],nOcc=S.skills.filter(s=>s.isOcc).length;
-  $('#occFree').textContent=`ทักษะอาชีพที่เลือก: ${nOcc}`+(p&&p.free?` (อาชีพนี้เลือกเพิ่มเองได้อีก ${p.free} ทักษะ)`:'');
   // weapons
   S.weapons.forEach((w,i)=>{const s=S.skills.find(x=>x.key===w.skill);const el=$(`[data-wpc="${i}"]`);if(el)el.textContent=s?totalOf(s)+'%':''});
   // status
@@ -1142,6 +1245,7 @@ function refresh(){
     }
     n.textContent=txt;n.classList.toggle('bad',bad);
   });
+  renderOccDyn();
   renderWarnings(D,occU,piU);
 }
 function renderLuckBox(){
@@ -1188,6 +1292,11 @@ function renderWarnings(D,occU,piU){
   const capO=S.skills.filter(s=>(s.occ+s.pi)>0&&baseOf(s)+s.occ+s.pi>D.cap);if(capO.length)W.push(['err',`เกินเพดาน ${D.cap}% ตอนสร้าง: `+capO.map(s=>skillName(s,false)).join(', ')]);
   const over=S.skills.filter(s=>totalOf(s)>99);if(over.length)W.push(['err','ทักษะเกิน 99%: '+over.map(s=>skillName(s,false)).join(', ')]);
   const my=S.skills.find(s=>s.key==='mythos');if(my&&(my.occ||my.pi))W.push(['err','ห้ามลงแต้มสร้างตัวละครใน ตำนานคธูลู']);
+  {const c=occCat(),n=occCount(),crs=S.skills.find(s=>s.key==='credit');
+   if(!c)W.push(['','ยังไม่ได้เลือกหมวดอาชีพ (ใช้สูตรมาตรฐาน '+OCC_STD+')']);
+   if(n>occLimit())W.push(['err',`สกิลอาชีพเกิน ${occLimit()} ตัว (${n})`]);
+   if(c&&occCalc().parts.some(p=>p.auto))W.push(['','ยังไม่ได้เลือกค่าสถานะในสูตรอาชีพ (ตอนนี้ใช้ค่าที่สูงสุดให้ก่อน)']);
+   if(c&&crs&&Array.isArray(c.credit_rating)){const t=totalOf(crs);if(t<c.credit_rating[0]||t>c.credit_rating[1])W.push(['err',`Credit Rating ${t} อยู่นอกช่วงของหมวด (${c.credit_rating[0]}–${c.credit_rating[1]})`])}}
   const bad=S.skills.filter(s=>!s.isOcc&&s.occ>0);if(bad.length)W.push(['err','มีแต้มอาชีพในทักษะที่ไม่ใช่อาชีพ: '+bad.map(s=>skillName(s)).join(', ')]);
   if(c.EDU!=null&&S.meta.age!=null&&S.meta.age<c.EDU+6)W.push(['',`อายุต่ำกว่าขั้นต่ำ (EDU+6 = ${c.EDU+6})`]);
   if(!S.meta.name)W.push(['','ยังไม่ได้ตั้งชื่อตัวละคร']);
@@ -1214,6 +1323,7 @@ document.addEventListener('input',e=>{
   const el=e.target;if(!S)return;
   if(el.dataset.bind){
     const [a,b]=el.dataset.bind.split('.');
+    $$(`[data-bind="${el.dataset.bind}"]`).forEach(o=>{if(o!==el)o.value=el.value});
     S[a][b]=el.dataset.type==='num'?intN(el.value.replace(/[^\d]/g,'')):el.value;
     if(el.dataset.bind==='meta.era'){renderSkills();renderWeapons()}
     touch();refresh();return;
@@ -1273,6 +1383,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-roll],[data-chip]');if(!t||!S)return;
   if(ds_mode(t))return;
   const ds=t.dataset;
+  if(ds.ofi!=null&&ds.ofi!==''){S.occFormulaIdx=+ds.ofi;S.occStats=[];touch();refresh();return}
+  if(ds.ost){const [ti,st]=ds.ost.split(':');S.occStats=Array.isArray(S.occStats)?S.occStats:[];S.occStats[+ti]=st;touch();refresh();return}
   if(ds.chip!=null&&ds.chip!==''){const i=+ds.chip,c=S.rollPool[i];
     if(c.used){S.chars[c.used]=null;c.used=null;syncCharInputs();touch()}selChip=i;
     refresh();return}
@@ -1284,7 +1396,9 @@ document.addEventListener('click',e=>{
   if(t.id==='unassignAll'){S.rollPool.forEach(c=>{if(c.used){S.chars[c.used]=null;c.used=null}});selChip=S.rollPool.length?0:null;syncCharInputs();touch();refresh();return}
   if(ds.roll){const x=CHARS.find(c=>c.k===ds.roll);S.chars[x.k]=roll(x.n,x.s)+x.a;syncCharInputs();touch();refresh();return}
   if(ds.occ!=null&&ds.occ!==''){
-    const s=S.skills[+ds.occ];s.isOcc=!s.isOcc;
+    const s=S.skills[+ds.occ];if(s.key==='credit'){toast('Credit Rating เป็นสกิลอาชีพเสมอ (ไม่นับใน '+occLimit()+' ตัว)');return}
+    if(!s.isOcc){if(isExcludedOcc(s)){toast('Cthulhu Mythos เป็นสกิลอาชีพไม่ได้');return}if(occCount()>=occLimit()){toast(`เลือกสกิลอาชีพได้ ${occLimit()} ตัว (ไม่นับ Credit Rating) — เอาดาวออกจากตัวอื่นก่อน`,3200);return}}
+    s.isOcc=!s.isOcc;
     if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s)}`);s.occ=0;$(`input[data-f="occ"][data-i="${ds.occ}"]`).value=''}
     if(s.isOcc)setTimeout(()=>$(`input[data-f="occ"][data-i="${ds.occ}"]`).focus(),0);
     touch();refresh();return;
@@ -1330,24 +1444,12 @@ document.addEventListener('click',e=>{
   if(msg.length>1)modal('<h3>เสียสติ</h3><ul>'+msg.map(m=>`<li>${m}</li>`).join('')+'</ul>');else toast(msg[0]);
 });
 
-// occupation preset
-$('#occPreset').innerHTML='<option value="">— กำหนดเอง (กด ★ เลือกทักษะ) —</option>'+Object.entries(OCC).map(([k,o])=>`<option value="${k}">${esc(o.th)}</option>`).join('');
-$('#occList').innerHTML=Object.values(OCC).map(o=>`<option value="${esc(o.th)}">`).join('');
-$('#occPreset').onchange=e=>{
-  const k=e.target.value,p=OCC[k];S.occPreset=k;
-  if(p){
-    let ref=0;
-    S.skills.forEach(s=>{
-      const want=!s.custom&&p.skills.includes(s.key);
-      if(s.isOcc&&!want){ref+=s.occ;s.occ=0}
-      s.isOcc=want;
-    });
-    if(!S.meta.occupation||Object.values(OCC).some(o=>o.th===S.meta.occupation)){S.meta.occupation=p.th;$('[data-bind="meta.occupation"]').value=p.th}
-    renderSkills();
-    toast(`ตั้งทักษะอาชีพ ${p.skills.length} ทักษะ`+(p.free?` · เลือกเพิ่มเองได้อีก ${p.free}`:'')+(ref?` · คืนแต้ม ${ref}`:''),3200);
-  }
-  touch();refresh();
-};
+// occupation category
+renderOccStatic();
+$('#occCat').onchange=e=>{S.occCat=e.target.value;S.occFormulaIdx=0;S.occStats=[];renderSkills();renderWeapons();touch();refresh();
+  const c=occCat();if(c)toast(`หมวด ${c.name} · เลือกสกิลอาชีพเองได้ ${occLimit()} ตัว`,3000)};
+if(/^https?:/.test(location.protocol))fetch('data/occupations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&Array.isArray(d.categories)&&d.categories.length){OCCDATA=d;if(S){renderOccStatic();renderSkills();refresh()}}}).catch(()=>{});
 $('#skFilter').oninput=applyFilter;$('#skOnlyUsed').onchange=applyFilter;
 $('#addSkill').onclick=()=>{
   S.skills.push({key:'c_'+uid(),custom:true,name:'',base:1,occ:0,pi:0,other:0,isOcc:false,chk:false});
@@ -1549,7 +1651,7 @@ function botData(){
       range:nz(w.range),attacks_per_round:nz(w.atk),ammo:nz(w.ammo),malfunction:nz(w.malf),hp:nz(w.hp)}});
   const x5={};CHARS.forEach(x=>{x5[x.k]=c[x.k]==null?null:c[x.k]*5});
   return{
-    format:'coc-investigator',system:'coc6e',format_version:1,exported_at:new Date().toISOString(),localization:LOC==='ja'?'japanese':'english',luck_upgradable:!!S.luckOn,luck_points:(()=>{const l=S.skills.find(s=>s.key==='luck');return S.luckOn&&l?{occupation:l.occ,personal:l.pi,improvement:l.other}:null})(),
+    format:'coc-investigator',system:'coc6e',format_version:1,exported_at:new Date().toISOString(),localization:LOC==='ja'?'japanese':'english',luck_upgradable:!!S.luckOn,occupation_detail:(()=>{const c=occCat(),r=occCalc();return{name:S.meta.occupation||null,category:c?c.id:null,category_name:c?c.name:null,formula_stats:r.parts.map(p=>p.stat),points:r.points}})(),luck_points:(()=>{const l=S.skills.find(s=>s.key==='luck');return S.luckOn&&l?{occupation:l.occ,personal:l.pi,improvement:l.other}:null})(),
     id:S.id,
     name:nz(m.name),player:nz(m.player),occupation:nz(m.occupation),
     era:{1920:'1920s',1890:'1890s',modern:'modern'}[m.era]||null,

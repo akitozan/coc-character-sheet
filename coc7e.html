@@ -398,6 +398,26 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   .lk-in input.n{width:52px}
 }
 
+.occbox{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.occ-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.occ-hr{font-size:12px;color:var(--warn);background:#fff6e6;border:1px solid #f1dcb3;border-radius:6px;padding:4px 10px;margin:10px 0 6px;display:inline-block}
+.occ-ex{font-size:12.5px;color:var(--muted);margin:4px 0}
+.occ-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:13px}
+.occ-lbl{font-weight:600;min-width:118px}
+.occ-hint{font-size:12px;color:var(--muted)}
+.occ-calc{font-size:15px;font-weight:600;background:var(--soft);border-radius:6px;padding:6px 12px;margin:8px 0;display:inline-block}
+.occ-calc small{font-weight:400;color:var(--muted);font-size:12px}
+.chipbtn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;font-weight:600}
+.chipbtn small{font-weight:400;font-size:11px;color:var(--muted)}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chipbtn.on small{color:rgba(255,255,255,.85)}
+.chipbtn.auto{background:var(--soft2);color:var(--ink);border-style:dashed}
+.chipbtn.auto small{color:var(--muted)}
+.okc{color:var(--good)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
+.sug{font-size:11px;margin-left:2px}
+@media (max-width:680px){.occ-top{grid-template-columns:1fr}.occ-line{display:block}.occ-lbl{display:block;min-width:0}.occ-line .chipbtn{margin:2px 2px 2px 0}}
+
 /* ===== 7e overrides ===== */
 .layout{max-width:1560px}
 .chars{grid-template-columns:repeat(3,1fr)}
@@ -433,6 +453,11 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 #print .pcond span.on:before{content:'☑ ';}
 @media (max-width:1100px){.chars{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:1fr 1fr}.money{grid-template-columns:1fr}}
 @media (max-width:1350px){.status{grid-template-columns:1fr 1fr}}
+.desc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ded-row{font-size:13px}
+.ded{display:inline-flex;align-items:center;gap:3px}
+.ded input{width:46px;text-align:center;padding:2px 4px}
+.ded-st{font-size:12px;font-weight:600}
 #print .psk .r .hf{font-size:7pt;color:#666;width:30px;text-align:right}
 
 @media (max-width:680px){
@@ -444,6 +469,26 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   .skrow input.n{width:40px}
   .conds{gap:10px}
 }
+
+.occbox{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.occ-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.occ-hr{font-size:12px;color:var(--warn);background:#fff6e6;border:1px solid #f1dcb3;border-radius:6px;padding:4px 10px;margin:10px 0 6px;display:inline-block}
+.occ-ex{font-size:12.5px;color:var(--muted);margin:4px 0}
+.occ-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:13px}
+.occ-lbl{font-weight:600;min-width:118px}
+.occ-hint{font-size:12px;color:var(--muted)}
+.occ-calc{font-size:15px;font-weight:600;background:var(--soft);border-radius:6px;padding:6px 12px;margin:8px 0;display:inline-block}
+.occ-calc small{font-weight:400;color:var(--muted);font-size:12px}
+.chipbtn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;font-weight:600}
+.chipbtn small{font-weight:400;font-size:11px;color:var(--muted)}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chipbtn.on small{color:rgba(255,255,255,.85)}
+.chipbtn.auto{background:var(--soft2);color:var(--ink);border-style:dashed}
+.chipbtn.auto small{color:var(--muted)}
+.okc{color:var(--good)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
+.sug{font-size:11px;margin-left:2px}
+@media (max-width:680px){.occ-top{grid-template-columns:1fr}.occ-line{display:block}.occ-lbl{display:block;min-width:0}.occ-line .chipbtn{margin:2px 2px 2px 0}}
 </style>
 </head>
 <body>
@@ -520,14 +565,16 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <div class="info">
         <div class="fields">
           <div class="f s2"><label>ชื่อนักสืบ</label><input data-bind="meta.name" placeholder="เช่น Harvey Walters"></div>
+          <div class="f"><label>ชื่อเรียกสั้น (Display name)</label><input data-bind="meta.display_name" placeholder="เช่น Valen"></div>
           <div class="f"><label>ผู้เล่น</label><input data-bind="meta.player"></div>
           <div class="f"><label>ยุค</label>
             <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option></select></div>
-          <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์ หรือเลือกในส่วนทักษะ"></div>
+          <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
           <div class="f"><label>อายุ (15–89)</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
           <div class="f s2"><label>ที่อยู่ปัจจุบัน</label><input data-bind="meta.residence"></div>
           <div class="f s2"><label>บ้านเกิด</label><input data-bind="meta.birthplace"></div>
+          <div class="f s4"><label>ลิงก์เอกสารตัวละคร (ถ้ามี)</label><input data-bind="meta.doc_url" placeholder="https://…"></div>
         </div>
         <div>
           <div class="portrait" id="portrait" title="คลิกเพื่อใส่รูป">
@@ -576,16 +623,21 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <div class="modepanel">
         <div class="mp-row"><b>แต้มที่ KP ให้</b><span class="mp-hint">ช่องว่าง = ใช้ค่ามาตรฐานของ 7e · ใส่ตัวเลขเมื่อ KP กำหนดเอง · ระบบจะไม่ให้ลงแต้มเกิน</span><span style="flex:1"></span><button class="btn sm" id="poolsReset">คืนค่ามาตรฐานทั้งหมด</button></div>
         <div class="pools">
-          <div class="pool" data-poolbox="occ"><label>แต้มอาชีพ</label><select id="occFormula" title="สูตรแต้มอาชีพ (ขึ้นกับอาชีพ)"></select><input class="num" data-pool="occ" inputmode="numeric"><span class="pl" data-pleft="occ"></span><small data-pstd="occ"></small></div>
+          <div class="pool" data-poolbox="occ"><label>แต้มอาชีพ</label><input class="num" data-pool="occ" inputmode="numeric"><span class="pl" data-pleft="occ"></span><small data-pstd="occ"></small></div>
           <div class="pool" data-poolbox="pi"><label>แต้มความสนใจส่วนตัว</label><input class="num" data-pool="pi" inputmode="numeric"><span class="pl" data-pleft="pi"></span><small data-pstd="pi"></small></div>
           <div class="pool" data-poolbox="other"><label>แต้ม +เพิ่ม (พิเศษ/พัฒนา)</label><input class="num" data-pool="other" inputmode="numeric"><span class="pl" data-pleft="other"></span><small data-pstd="other"></small></div>
           <div class="pool" data-poolbox="cap"><label>เพดานต่อทักษะ (ตอนสร้าง)</label><input class="num" data-pool="cap" inputmode="numeric"><span class="pl">%</span><small data-pstd="cap"></small></div>
         </div>
       </div>
+      <div class="occbox" id="occBox">
+        <div class="occ-top">
+          <div class="f"><label>หมวดอาชีพ</label><select id="occCat"></select></div>
+          <div class="f"><label>ชื่ออาชีพ (พิมพ์เอง)</label><input data-bind="meta.occupation" list="occList" placeholder="เช่น นักสืบเอกชนประจำย่านเมืองเก่า"></div>
+        </div>
+        <div class="occ-hr">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>
+        <div id="occDyn"></div>
+      </div>
       <div class="toolbar">
-        <label>อาชีพ:</label>
-        <select id="occPreset"></select>
-        <span id="occFree" style="color:var(--muted);font-size:12.5px"></span>
         <span class="grow"></span>
         <input id="skFilter" placeholder="ค้นหาทักษะ (ไทย/อังกฤษ)…" style="width:190px">
         <label style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="skOnlyUsed">เฉพาะที่ลงแต้ม/อาชีพ</label>
@@ -623,7 +675,15 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
         <button class="btn" id="calcMoney" title="คำนวณจาก Credit Rating ตามตารางยุค 1920s">คำนวณจาก Credit Rating</button>
       </div>
       <div class="grid2">
-        <div class="f"><label>รูปลักษณ์ (Personal Description)</label><textarea data-bind="notes.desc"></textarea></div>
+        <div class="f"><label>รูปลักษณ์ (Personal Description)</label>
+          <div class="desc-grid">
+            <input data-bind="notes.desc_hair" placeholder="ผม / ตา / ผิว">
+            <input data-bind="notes.desc_height" placeholder="ส่วนสูง">
+            <input data-bind="notes.desc_build" placeholder="รูปร่าง">
+            <input data-bind="notes.desc_clothing" placeholder="การแต่งกาย">
+          </div>
+          <textarea data-bind="notes.desc" placeholder="อื่นๆ" style="min-height:60px;margin-top:6px"></textarea></div>
+        <div class="f"><label>ประวัติความเป็นมา (Backstory)</label><textarea data-bind="notes.backstory"></textarea></div>
         <div class="f"><label>อุดมการณ์/ความเชื่อ (Ideology/Beliefs)</label><textarea data-bind="notes.ideology"></textarea></div>
         <div class="f"><label>บุคคลสำคัญ (Significant People)</label><textarea data-bind="notes.people"></textarea></div>
         <div class="f"><label>สถานที่สำคัญ (Meaningful Locations)</label><textarea data-bind="notes.locations"></textarea></div>
@@ -644,6 +704,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 <div class="modal" id="modal"><div class="box"><div id="modalBody"></div><div style="text-align:right;margin-top:14px"><button class="btn primary" id="modalOk">ตกลง</button></div></div></div>
 <div id="print"></div>
 
+<!--OCC-DATA-START--><script type="application/json" id="occData">{"version": 1, "source": "สเปกบอท CoC 7e หัวข้อ 8.2 ขั้น 7–9 และ 12.1 (อนุมัติแล้ว)", "rules": {"occupation_skill_count": 8, "credit_rating_is_always_occupation_skill": true, "credit_rating_counts_toward_8": false, "occupation_skills_free_choice": true, "excluded_skills": ["Cthulhu Mythos"], "interest_points": {"stat": "INT", "mult": 2}, "interest_points_any_skill": true, "credit_rating_can_use_interest_points": true, "credit_rating_total_must_stay_in_range": true, "formula_notes": "formulas = ทางเลือกของสูตร (เลือกได้ 1 สูตร) · terms ในสูตรบวกกัน · term ที่มี stats มากกว่า 1 ตัว ผู้เล่นเลือก 1 ตัว · ALL = เลือก Characteristic ใดก็ได้"}, "categories": [{"id": "academic", "name": "วิชาการและความรู้", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [20, 70], "examples": ["อาจารย์", "นักวิจัย", "บรรณารักษ์", "นักโบราณคดี", "นักประวัติศาสตร์"], "suggested_skills": ["Library Use", "History", "Archaeology", "Anthropology", "Language (Other)", "Science (any)", "Occult", "Appraise", "Spot Hidden", "Persuade"]}, {"id": "medical", "name": "การแพทย์และจิตใจ", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [30, 80], "examples": ["แพทย์", "พยาบาล", "จิตแพทย์", "นักจิตวิทยา", "เภสัชกร"], "suggested_skills": ["Medicine", "First Aid", "Psychology", "Psychoanalysis", "Science (any)", "Language (Other)", "Library Use", "Spot Hidden", "Persuade"]}, {"id": "law", "name": "กฎหมายและการสืบสวน", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักสืบ", "ตำรวจ", "ทนาย", "อัยการ", "ผู้พิพากษา"], "suggested_skills": ["Spot Hidden", "Listen", "Psychology", "Law", "Persuade", "Fast Talk", "Intimidate", "Stealth", "Track", "Firearms (Handgun)"]}, {"id": "media", "name": "สื่อและศิลปะ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP", "POW", "DEX"], "mult": 2}]], "credit_rating": [9, 90], "examples": ["ดารา", "นักดนตรี", "สตรีมเมอร์", "นักเขียน", "ช่างภาพ", "นักข่าว"], "suggested_skills": ["Art/Craft (any)", "Charm", "Persuade", "Psychology", "Fast Talk", "Disguise", "Computer Use", "Language (Other)", "Listen", "Spot Hidden"]}, {"id": "business", "name": "ธุรกิจและสังคมชั้นสูง", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักธุรกิจ", "เจ้าของร้าน", "ผู้บริหาร", "ทายาทตระกูลดัง"], "suggested_skills": ["Accounting", "Appraise", "Law", "Charm", "Persuade", "Psychology", "Fast Talk", "Language (Other)", "Spot Hidden"]}, {"id": "military", "name": "ทหารและการผจญภัย", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [10, 60], "examples": ["ทหาร", "นายทหาร", "นักบิน", "นักสำรวจ", "นักล่า"], "suggested_skills": ["Firearms (any)", "Fighting (Brawl)", "Dodge", "First Aid", "Survival (any)", "Navigate", "Stealth", "Climb", "Throw", "Spot Hidden"]}, {"id": "crime", "name": "อาชญากรรมและโลกมืด", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX", "APP"], "mult": 2}]], "credit_rating": [5, 70], "examples": ["โจร", "ยากูซ่า", "นักพนัน", "นักต้มตุ๋น"], "suggested_skills": ["Stealth", "Sleight of Hand", "Locksmith", "Fast Talk", "Intimidate", "Disguise", "Fighting (Brawl)", "Firearms (Handgun)", "Psychology", "Spot Hidden"]}, {"id": "tech", "name": "เทคโนโลยี ไอที ช่างเทคนิค และวิศวกรรม", "formulas": [[{"stats": ["EDU"], "mult": 4}], [{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX"], "mult": 2}]], "credit_rating": [20, 75], "examples": ["โปรแกรมเมอร์", "แฮกเกอร์", "วิศวกร", "ช่างไฟ", "ช่างซ่อม"], "suggested_skills": ["Computer Use", "Electronics", "Electrical Repair", "Mechanical Repair", "Operate Heavy Machinery", "Science (any)", "Library Use", "Drive Auto", "Spot Hidden"]}, {"id": "labor", "name": "แรงงานและบริการ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "CON", "APP"], "mult": 2}]], "credit_rating": [7, 35], "examples": ["คนงาน", "ไรเดอร์", "เกษตรกร", "พนักงานร้าน", "เมด", "พ่อบ้าน"], "suggested_skills": ["Mechanical Repair", "Drive Auto", "Operate Heavy Machinery", "Climb", "Art/Craft (any)", "Charm", "Psychology", "Listen", "Spot Hidden"]}, {"id": "student", "name": "นักเรียนนักศึกษา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["INT", "POW"], "mult": 2}]], "credit_rating": [0, 30], "examples": ["นักเรียน ม.ปลาย", "นักศึกษา", "นักศึกษาฝึกงาน"], "suggested_skills": ["Library Use", "Computer Use", "Language (Other)", "Science (any)", "Spot Hidden", "Listen", "Persuade", "Psychology", "Stealth", "Dodge"]}, {"id": "religion", "name": "ศาสนาและความเชื่อ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["POW"], "mult": 2}]], "credit_rating": [9, 60], "examples": ["นักบวช", "พระ", "มิโกะ", "หมอดู", "ร่างทรง"], "suggested_skills": ["Occult", "History", "Psychology", "Persuade", "Charm", "Listen", "Library Use", "Language (Other)", "First Aid"]}, {"id": "sports", "name": "กีฬา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX", "CON"], "mult": 2}]], "credit_rating": [9, 70], "examples": ["นักกีฬา", "นักมวย", "โค้ช"], "suggested_skills": ["Climb", "Jump", "Swim", "Throw", "Dodge", "Fighting (Brawl)", "First Aid", "Intimidate", "Spot Hidden"]}, {"id": "other", "name": "อื่นๆ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["ALL"], "mult": 2}]], "credit_rating": [0, 60], "examples": ["คนเร่ร่อน", "คนว่างงาน", "อาชีพที่ไม่เข้าหมวดไหน"], "suggested_skills": []}]}</script><!--OCC-DATA-END-->
 <script>
 (function(){
 'use strict';
@@ -725,30 +786,6 @@ const ADDABLE=[
  ['เพิ่มอีกสาขา',[['Art/Craft ()','ศิลปะ/งานฝีมือ',5],['Language (Other) ()','ภาษาอื่น',1],['Science ()','วิทยาศาสตร์',1],['Pilot ()','ขับยาน',1],['Survival ()','เอาตัวรอด',10]]],
  ['ทักษะหายาก (Uncommon)',[['Animal Handling','ฝึกสัตว์',5],['Artillery','ปืนใหญ่',1],['Demolitions','วัตถุระเบิด',1],['Diving','ดำน้ำ',1],['Hypnosis','สะกดจิต',1],['Read Lips','อ่านปาก',1],['Lore ()','ความรู้เฉพาะทาง',1]]],
 ];
-const OCCF={
-  edu4:{label:'EDU×4',need:['EDU'],fn:c=>c.EDU*4},
-  edu2dexstr:{label:'EDU×2 + (DEX หรือ STR)×2',need:['EDU','DEX','STR'],fn:c=>c.EDU*2+Math.max(c.DEX,c.STR)*2},
-  edu2dex:{label:'EDU×2 + DEX×2',need:['EDU','DEX'],fn:c=>c.EDU*2+c.DEX*2},
-  edu2str:{label:'EDU×2 + STR×2',need:['EDU','STR'],fn:c=>c.EDU*2+c.STR*2},
-  edu2app:{label:'EDU×2 + APP×2',need:['EDU','APP'],fn:c=>c.EDU*2+c.APP*2},
-  edu2pow:{label:'EDU×2 + POW×2',need:['EDU','POW'],fn:c=>c.EDU*2+c.POW*2},
-};
-// Occupation examples from the 7e Investigator Handbook (keeper may vary). 'key:Spec' fills specialty, '+Name|base|thai' adds a row.
-const OCC={
- antiquarian:{th:'นักสะสมของเก่า (Antiquarian)',f:'edu4',cr:[30,70],skills:['appraise','artcraft','history','library','langother','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
- archaeologist:{th:'นักโบราณคดี (Archaeologist)',f:'edu4',cr:[10,40],skills:['appraise','archaeology','history','langother','library','spot','mechrepair','navigate'],free:''},
- author:{th:'นักเขียน (Author)',f:'edu4',cr:[9,30],skills:['artcraft:Literature','history','library','occult','langother','langown','psychology'],free:'อื่นๆ 1 (Occult หรือ Natural World)'},
- dilettante:{th:'ผู้ดีมีอันจะกิน (Dilettante)',f:'edu2app',cr:[50,99],skills:['artcraft','handgun','langother','ride'],free:'ทักษะสื่อสาร 1 + อื่นๆ 3'},
- doctor:{th:'แพทย์ (Doctor of Medicine)',f:'edu4',cr:[30,80],skills:['firstaid','langother:Latin','medicine','psychology','science:Biology','+Science (Pharmacy)|1|วิทยาศาสตร์ (เภสัช)'],free:'สาขาวิชาการ 2'},
- journalist:{th:'นักข่าว (Journalist)',f:'edu4',cr:[9,30],skills:['artcraft:Photography','history','library','langown','psychology'],free:'ทักษะสื่อสาร 1 + อื่นๆ 2'},
- lawyer:{th:'ทนายความ (Lawyer)',f:'edu4',cr:[30,80],skills:['accounting','law','library','psychology'],free:'ทักษะสื่อสาร 2 + อื่นๆ 2'},
- librarian:{th:'บรรณารักษ์ (Librarian)',f:'edu4',cr:[9,35],skills:['accounting','library','langother','langown'],free:'อื่นๆ 4'},
- police:{th:'นักสืบตำรวจ (Police Detective)',f:'edu2dexstr',cr:[20,50],skills:['disguise','handgun','law','listen','psychology','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
- pi:{th:'นักสืบเอกชน (Private Investigator)',f:'edu2dexstr',cr:[9,30],skills:['artcraft:Photography','disguise','law','library','psychology','spot'],free:'ทักษะสื่อสาร 1 + อื่นๆ 1'},
- professor:{th:'ศาสตราจารย์ (Professor)',f:'edu4',cr:[20,70],skills:['library','langother','langown','psychology'],free:'อื่นๆ 4 (สายวิชาการ)'},
- parapsych:{th:'นักจิตศาสตร์ (Parapsychologist)',f:'edu4',cr:[9,30],skills:['anthropology','artcraft:Photography','history','library','occult','langother','psychology'],free:'อื่นๆ 1'},
- soldier:{th:'ทหาร (Soldier)',f:'edu2dexstr',cr:[9,30],skills:['climb','dodge','brawl','rifle','stealth','survival'],free:'2 อย่างจาก First Aid / Mech. Repair / Language (Other)'},
-};
 const THEMES=[['#2f3439','กราไฟต์'],['#1f3a5f','กรมท่า'],['#7a1f2b','เลือดหมู'],['#2d5a3d','เขียวป่า'],['#6b4f2a','ซีเปีย'],['#4b3b6b','ม่วงหม่น']];
 const CONDS=[['major','Major Wound','บาดเจ็บสาหัส'],['uncon','Unconscious','หมดสติ'],['dying','Dying','ใกล้ตาย'],['tempIns','Temporary Insanity','วิกลจริตชั่วคราว'],['indefIns','Indefinite Insanity','วิกลจริตไม่มีกำหนด']];
 
@@ -772,24 +809,127 @@ function modal(html,wide){$('#modalBody').innerHTML=html;$('#modal').classList.t
 $('#modalOk').onclick=()=>$('#modal').classList.remove('open');
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
 
+// Skill names exactly as the bot's data files spell them (specialty → "Name: Specialty")
+const CANON7={accounting:'Accounting',anthropology:'Anthropology',appraise:'Appraise',archaeology:'Archaeology',artcraft:'Art/Craft',charm:'Charm',
+ climb:'Climb',computer:'Computer Use',credit:'Credit Rating',mythos:'Cthulhu Mythos',disguise:'Disguise',dodge:'Dodge',drive:'Drive Auto',
+ elecrepair:'Electrical Repair',electronics:'Electronics',fasttalk:'Fast Talk',firstaid:'First Aid',history:'History',intimidate:'Intimidate',
+ jump:'Jump',langother:'Language (Other)',langown:'Language (Own)',law:'Law',library:'Library Use',listen:'Listen',locksmith:'Locksmith',
+ mechrepair:'Mechanical Repair',medicine:'Medicine',naturalworld:'Natural World',navigate:'Navigate',occult:'Occult',heavymach:'Operate Heavy Machinery',
+ persuade:'Persuade',pilot:'Pilot',psychology:'Psychology',psychoanalysis:'Psychoanalysis',ride:'Ride',science:'Science',sleight:'Sleight of Hand',
+ spot:'Spot Hidden',stealth:'Stealth',survival:'Survival',swim:'Swim',throw:'Throw',track:'Track',brawl:'Fighting (Brawl)',
+ handgun:'Firearms (Handgun)',rifle:'Firearms (Rifle/Shotgun)'};
+const SPEC_ROOTS=['Art/Craft','Language (Other)','Language (Own)','Science','Pilot','Survival','Lore'];
+// root name without specialty, e.g. "Science"; for custom rows typed as "Science (Chemistry)" or "Science: Chemistry"
+function canonRoot(s){
+  if(!s.custom)return CANON7[s.key]||SKDEF[s.key].en;
+  const n=(s.name||'').trim(),r=SPEC_ROOTS.find(x=>n===x||n.startsWith(x+' (')||n.startsWith(x+':')||n.startsWith(x+' '));
+  return r||n;
+}
+function canonSpec(s){
+  if(!s.custom)return (s.spec||'').trim();
+  const n=(s.name||'').trim(),r=canonRoot(s);if(r===n)return '';
+  return n.slice(r.length).trim().replace(/^:\s*/,'').replace(/^\((.*)\)$/,'$1').trim();
+}
+function canonName(s){const r=canonRoot(s),sp=canonSpec(s);return sp?`${r}: ${sp}`:r}
+function sugMatch(n,s){
+  const r=canonRoot(s);if(n===r||n===canonName(s))return true;
+  if(n.endsWith(' (any)')){const root=n.slice(0,-6);return r===root||r.startsWith(root+' (')}
+  return false;
+}
+
+/* ================= OCCUPATION CATEGORIES =================
+   Occupation categories are a house rule of kaitzitt — not meant as a reference anywhere else.
+   Every category value comes from data/occupations.json: the copy in <script id="occData"> is generated
+   from that file (tools/embed_occupations.py), and on a web server the page reloads data/occupations.json
+   itself, so editing that one file is enough. */
+let OCCDATA={rules:{},categories:[]};
+try{OCCDATA=JSON.parse(document.getElementById('occData').textContent)}catch(e){}
+const OCC_SCALE=1; // characteristics are multiplied by this before the formula (6e: 3–18 → ×5)
+const OCC_STD='EDU×4';   // used when no category is chosen
+const occRules=()=>OCCDATA.rules||{};
+const occLimit=()=>occRules().occupation_skill_count||8;
+const occExcluded=()=>occRules().excluded_skills||['Cthulhu Mythos'];
+const occCats=()=>Array.isArray(OCCDATA.categories)?OCCDATA.categories:[];
+const occCat=()=>S?occCats().find(c=>c.id===S.occCat)||null:null;
+const termOpts=t=>(t.stats||[]).includes('ALL')?CHARS.map(x=>x.k):(t.stats||[]);
+const statPts=k=>S.chars[k]==null?null:S.chars[k]*OCC_SCALE;
+function pickStat(ti,t){
+  const o=termOpts(t),ch=(S.occStats||[])[ti];
+  if(o.includes(ch))return{stat:ch,auto:false};
+  if(o.length===1)return{stat:o[0],auto:false};
+  let best=null;o.forEach(k=>{const v=statPts(k);if(v!=null&&(best==null||v>statPts(best)))best=k});
+  return{stat:best,auto:true};
+}
+function occCalc(){
+  const c=occCat();
+  if(!c||!Array.isArray(c.formulas)||!c.formulas.length){
+    const v=statPts('EDU');return{none:true,points:v==null?null:v*4,parts:[{ti:0,stat:'EDU',auto:false,val:v,mult:4,opts:['EDU']}]};
+  }
+  const fi=Math.max(0,Math.min(S.occFormulaIdx|0,c.formulas.length-1));
+  let total=0,missing=false;
+  const parts=c.formulas[fi].map((t,ti)=>{const {stat,auto}=pickStat(ti,t),v=stat?statPts(stat):null;if(v==null)missing=true;else total+=v*t.mult;return{ti,stat,auto,val:v,mult:t.mult,opts:termOpts(t)}});
+  return{points:missing?null:total,parts,fi,cat:c};
+}
+const occLhs=r=>r.parts.map(p=>`${p.stat||'?'} × ${p.mult}`).join(' + ');
+function occCalcText(r){
+  return `${occLhs(r)} = ${r.parts.map(p=>`(${p.val??'?'} × ${p.mult})`).join(' + ')} = ${r.points??'?'} แต้ม`;
+}
+const occCount=()=>S.skills.filter(s=>s.isOcc&&s.key!=='credit').length;
+const isExcludedOcc=s=>s.key==='mythos'||occExcluded().includes(canonRoot(s));
+function isSuggested(s){const c=occCat();return !!c&&(c.suggested_skills||[]).some(n=>sugMatch(n,s))}
+function renderOccStatic(){
+  const sel=$('#occCat');if(!sel)return;
+  sel.innerHTML='<option value="">— เลือกหมวดอาชีพ —</option>'+occCats().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${(c.examples||[]).length?` — เช่น ${esc(c.examples.slice(0,3).join(', '))}`:''}</option>`).join('');
+  sel.value=occCat()?S.occCat:'';
+  const dl=$('#occList');if(dl)dl.innerHTML=occCats().flatMap(c=>c.examples||[]).map(x=>`<option value="${esc(x)}">`).join('');
+}
+function renderOccDyn(){
+  const box=$('#occDyn');if(!box)return;
+  const c=occCat(),r=occCalc(),lim=occLimit(),n=occCount();
+  let h='';
+  if(!c){
+    h+=`<div class="occ-line">ยังไม่ได้เลือกหมวด — ใช้สูตรมาตรฐาน ${OCC_STD}${r.points!=null?` = <b>${r.points}</b> แต้ม`:''}</div>`;
+  }else{
+    if((c.examples||[]).length)h+=`<div class="occ-ex">ตัวอย่างอาชีพในหมวดนี้: ${esc(c.examples.join(' · '))}</div>`;
+    if(c.formulas.length>1)h+=`<div class="occ-line"><span class="occ-lbl">สูตร</span>${c.formulas.map((f,i)=>`<button class="chipbtn${i===r.fi?' on':''}" data-ofi="${i}">${esc(f.map(t=>`${t.stats.join('/')} × ${t.mult}`).join(' + '))}</button>`).join('')}</div>`;
+    r.parts.forEach(p=>{
+      if(p.opts.length<2)return;
+      const others=r.parts.reduce((a,q)=>q.ti===p.ti||q.val==null?a:a+q.val*q.mult,0),othersOk=r.parts.every(q=>q.ti===p.ti||q.val!=null);
+      h+=`<div class="occ-line"><span class="occ-lbl">เลือกค่าสถานะ${r.parts.length>1?` (ส่วนที่ ${p.ti+1})`:''}</span>`+p.opts.map(k=>{const v=statPts(k),tot=v!=null&&othersOk?others+v*p.mult:null;
+        return `<button class="chipbtn${p.stat===k?' on':''}${p.stat===k&&p.auto?' auto':''}" data-ost="${p.ti}:${k}" title="${p.stat===k&&p.auto?'เลือกให้อัตโนมัติ (ค่าสูงสุด) — กดเพื่อยืนยัน':''}">${k}<small>${tot==null?'—':tot+' แต้ม'}</small></button>`}).join('')+
+        (p.auto?`<span class="occ-hint">ยังไม่ได้เลือก — ใช้ค่าสูงสุดให้ก่อน</span>`:'')+`</div>`;
+    });
+    h+=`<div class="occ-calc">${esc(occCalcText(r))}${OCC_SCALE>1?' <small>(6e: ค่าสถานะ ×5 ก่อนเข้าสูตร)</small>':''}</div>`;
+  }
+  if(S.skillPools.occ!=null)h+=`<div class="occ-line warnc">KP กำหนดแต้มอาชีพเอง ${S.skillPools.occ} แต้ม (ใช้แทนสูตร)</div>`;
+  const cr=S.skills.find(s=>s.key==='credit'),crv=cr?totalOf(cr):null;
+  if(c&&Array.isArray(c.credit_rating)){const [a,b]=c.credit_rating,ok=crv!=null&&crv>=a&&crv<=b;
+    h+=`<div class="occ-line"><span class="occ-lbl">Credit Rating</span>ช่วงของหมวด <b>${a}–${b}</b> · ตอนนี้ <b class="${ok?'okc':'badc'}">${crv??'—'}</b>${ok?' ✓':' — ปรับให้อยู่ในช่วง'}</div>`}
+  h+=`<div class="occ-line"><span class="occ-lbl">สกิลอาชีพ</span><b class="${n>lim?'badc':n===lim?'okc':''}">${n}/${lim}</b> ตัว (ไม่นับ Credit Rating) · เลือกได้ทุกสกิลยกเว้น Cthulhu Mythos${c&&(c.suggested_skills||[]).length?' · <span class="sug">⭐</span> = แนะนำสำหรับหมวดนี้ (ไม่บังคับ)':''}</div>`;
+  box.innerHTML=h;
+}
 /* ================= MODEL ================= */
 function defaultWeapons(){return [{name:'Unarmed (มือเปล่า)',skill:'brawl',dmg:'1D3+DB',range:'ประชิด',atk:'1',ammo:'',malf:''}]}
 function normalize(c){
   c=c&&typeof c==='object'?c:{};
   const o={
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
-    meta:Object.assign({name:'',player:'',occupation:'',residence:'',birthplace:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
+    meta:Object.assign({name:'',display_name:'',player:'',occupation:'',residence:'',birthplace:'',sex:'',age:null,era:'1920',portrait:'',doc_url:''},c.meta||{}),
     chars:{},luck:intN(c.luck),
     cur:Object.assign({hp:null,mp:null,san:null,luck:null},c.cur||{}),
     cond:Object.assign({major:false,uncon:false,dying:false,tempIns:false,indefIns:false},c.cond||{}),
-    occPreset:c.occPreset||'',occFormula:Object.prototype.hasOwnProperty.call(OCCF,c.occFormula)?c.occFormula:'edu4',ageEduGain:Math.max(0,int0(c.ageEduGain)),skills:[],
+    occPreset:'',occCat:typeof c.occCat==='string'?c.occCat:'',occFormulaIdx:Math.max(0,int0(c.occFormulaIdx)),occStats:Array.isArray(c.occStats)?c.occStats.map(x=>CHARS.some(k=>k.k===x)?x:null):[],ageEduGain:Math.max(0,int0(c.ageEduGain)),skills:[],
     skillPools:(()=>{const sp=Object.assign({occ:null,pi:null,other:null,cap:null},c.skillPools||{});Object.keys(sp).forEach(k=>sp[k]=intN(sp[k]));return sp})(),
     charMode:['roll','assign','points'].includes(c.charMode)?c.charMode:'roll',
     charPool:intN(c.charPool),freeAssign:!!c.freeAssign,
     rollPool:Array.isArray(c.rollPool)?c.rollPool.filter(x=>x&&typeof x==='object').map(x=>({v:int0(x.v),g:String(x.g),used:x.used||null})):[],
     ageLog:c.ageLog||'',
+    // creation record (for the bot's character file): age deductions per stat, each EDU improvement roll, Luck rolls
+    ageDeduct:(()=>{const d={};const src=c.ageDeduct&&typeof c.ageDeduct==='object'?c.ageDeduct:{};['STR','CON','DEX','APP','SIZ','EDU'].forEach(k=>{const v=int0(src[k]);if(v>0)d[k]=v});return d})(),
+    eduRolls:Array.isArray(c.eduRolls)?c.eduRolls.filter(r=>r&&typeof r==='object').map(r=>{const o={d100:int0(r.d100),improved:!!r.improved};if(r.improved)o.d10=int0(r.d10);return o}):[],
+    luckRolls:Array.isArray(c.luckRolls)?c.luckRolls.map(int0).filter(v=>v>0):[],
     weapons:Array.isArray(c.weapons)?c.weapons.filter(w=>w&&typeof w==='object').map(w=>Object.assign({name:'',skill:'',dmg:'',range:'',atk:'1',ammo:'',malf:''},w)):defaultWeapons(),
-    notes:Object.assign({desc:'',ideology:'',people:'',locations:'',treasured:'',traits:'',injuries:'',phobias:'',arcane:'',encounters:'',gear:'',other:''},c.notes||{}),
+    notes:Object.assign({desc:'',desc_hair:'',desc_height:'',desc_build:'',desc_clothing:'',backstory:'',ideology:'',people:'',locations:'',treasured:'',traits:'',injuries:'',phobias:'',arcane:'',encounters:'',gear:'',other:''},c.notes||{}),
     money:Object.assign({spending:'',cash:'',assets:''},c.money||{}),
   };
   CHARS.forEach(x=>{o.chars[x.k]=intN((c.chars||{})[x.k])});
@@ -801,7 +941,12 @@ function normalize(c){
   ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
   if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
   if(!['1920','1890','modern'].includes(o.meta.era))o.meta.era='1920';
-  if(!Object.prototype.hasOwnProperty.call(OCC,o.occPreset))o.occPreset='';
+  // v2: old book-occupation presets / formula choice -> category "other" with the same points
+  if(c.occCat===undefined&&(c.occPreset||(c.occFormula&&c.occFormula!=='edu4'))){
+    const oc=occCats().find(x=>x.id==='other');
+    if(oc&&oc.formulas&&oc.formulas[0]){const ti=oc.formulas[0].findIndex(t=>(t.stats||[]).includes('ALL'));
+      if(ti>=0){o.occCat='other';o.occFormulaIdx=0;o.occStats=[];o.occStats[ti]=({edu4:'EDU',edu2dex:'DEX',edu2str:'STR',edu2app:'APP',edu2pow:'POW'})[c.occFormula]||((c.occFormula==='edu2dexstr')?((int0((c.chars||{}).STR)>int0((c.chars||{}).DEX))?'STR':'DEX'):'EDU')}}
+  }
   o.rollPool=o.rollPool.filter(x=>x&&typeof x==='object').map(x=>({v:x.v,g:x.g,used:CHARS.some(c=>c.k===x.used)?x.used:null}));
   o.weapons=o.weapons.map(w=>{Object.keys(w).forEach(k=>{w[k]=w[k]==null?'':String(w[k])});return w});
   const old={};(c.skills||[]).forEach(s=>{if(s&&!s.custom)old[s.key]=s});
@@ -848,8 +993,7 @@ function derive(){
   const c=S.chars,has=k=>c[k]!=null;
   const mythos=S.skills.find(s=>s.key==='mythos');
   const myth=mythos?totalOf(mythos):0;
-  const F=OCCF[S.occFormula];
-  const occStd=F.need.every(has)?F.fn(c):null;
+  const occStd=occCalc().points;
   const piStd=has('INT')?c.INT*2:null;
   let mov=null;
   if(has('STR')&&has('DEX')&&has('SIZ')){
@@ -909,9 +1053,8 @@ let selChip=null,dragChip=null;
 function renderAll(){
   $$('[data-bind]').forEach(el=>{const [a,b]=el.dataset.bind.split('.');const v=S[a][b];el.value=v==null?'':v});
   $$('[data-pool]').forEach(x=>{const v=S.skillPools[x.dataset.pool];x.value=v==null?'':v});
-  $('#occFormula').value=S.occFormula;
+  renderOccStatic();
   selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();
-  $('#occPreset').value=S.occPreset||'';
   refresh();
 }
 function charCard(x,m){
@@ -970,7 +1113,7 @@ function assignChip(i,k){
   if(!canAssign(i,k)){const g=RGROUPS.find(g=>g.g===c.g);toast(`ค่าจาก ${g.f} ใส่ได้เฉพาะ ${g.stats.join(', ')} (หรือติ๊ก "วางช่องไหนก็ได้")`,3200);return}
   S.rollPool.forEach(o=>{if(o.used===k)o.used=null});
   if(c.used&&c.used!==k)S.chars[c.used]=null;
-  c.used=k;S.chars[k]=c.v;
+  c.used=k;S.chars[k]=c.v-((S.ageDeduct||{})[k]||0)+(k==='EDU'?(S.ageEduGain||0):0);
   let nxt=S.rollPool.findIndex(o=>!o.used&&(S.freeAssign||o.g===c.g));
   if(nxt<0)nxt=S.rollPool.findIndex(o=>!o.used);
   selChip=nxt>=0?nxt:null;
@@ -978,14 +1121,20 @@ function assignChip(i,k){
 }
 function newPool(list){
   if((S.rollPool.some(c=>c.used)||CHARS.some(x=>S.chars[x.k]!=null))&&!confirm('สร้างชุดค่าใหม่? ค่าในทุกช่อง (ยกเว้น Luck) จะถูกล้าง'))return false;
-  S.rollPool=list;CHARS.forEach(x=>S.chars[x.k]=null);selChip=0;syncCharInputs();touch();refresh();return true;
+  S.rollPool=list;CHARS.forEach(x=>S.chars[x.k]=null);resetAge();selChip=0;syncCharInputs();touch();refresh();return true;
 }
 function rollSet(){
   const L=[];RGROUPS.forEach(g=>{const a=[];for(let i=0;i<g.count;i++)a.push({v:(roll(g.n,6)+g.a)*5,g:g.g,used:null});a.sort((x,y)=>y.v-x.v);L.push(...a)});
   newPool(L);
 }
 function quickSet(){newPool(QUICK.map(v=>({v,g:'q',used:null})))}
-const poolUsed=()=>CHARS.reduce((t,x)=>t+(S.chars[x.k]||0),0)-(S.ageEduGain||0);
+// value a stat had before age effects: final + deducted − EDU gained from improvement rolls
+const baseStat=k=>S.chars[k]==null?null:S.chars[k]+((S.ageDeduct||{})[k]||0)-(k==='EDU'?(S.ageEduGain||0):0);
+const poolUsed=()=>CHARS.reduce((t,x)=>t+(baseStat(x.k)||0),0);
+function resetAge(keys){ // stats re-rolled or cleared: their age effects no longer apply
+  (keys||Object.keys(S.ageDeduct||{})).forEach(k=>{if(S.ageDeduct)delete S.ageDeduct[k]});
+  if(!keys||keys.includes('EDU')){S.ageEduGain=0;S.eduRolls=[];S.ageLog=''}
+}
 function stepPoints(k,d){
   const x=CHARS.find(c=>c.k===k),left=poolTotal()-poolUsed();let v=S.chars[k];
   if(d>0){
@@ -997,7 +1146,7 @@ function stepPoints(k,d){
 function clampPoints(k){
   const x=CHARS.find(c=>c.k===k),v=S.chars[k];if(v==null)return;
   let nv=Math.min(x.max+(k==='EDU'?(S.ageEduGain||0):0),Math.max(x.min,v));
-  nv=Math.min(nv,poolTotal()-(poolUsed()-v));if(nv<x.min){nv=null;toast(`แต้มรวมเหลือไม่พอสำหรับ ${k}`)}
+  nv=Math.min(nv,poolTotal()-(poolUsed()-(baseStat(k)||0))-((S.ageDeduct||{})[k]||0)+(k==='EDU'?(S.ageEduGain||0):0));if(nv<x.min){nv=null;toast(`แต้มรวมเหลือไม่พอสำหรับ ${k}`)}
   if(nv!==v){S.chars[k]=nv;if(nv!=null)toast(`${k} ปรับเป็น ${nv} (ช่วง ${x.min}–${x.max} และไม่เกินแต้มที่เหลือ)`,3000);syncCharInputs();touch();refresh()}
 }
 function clampSkill(i,f){
@@ -1040,7 +1189,7 @@ function skillRowHTML(s,i){
   const lock=s.key==='credit';
   return `<div class="skrow" data-i="${i}">
     <button class="occ${lock?' lock':''}" data-occ="${i}" title="${lock?'Credit Rating ใช้แต้มอาชีพได้เสมอ (กฎ 7e)':'ทักษะอาชีพ (กดเพื่อเปิด/ปิด)'}">${s.isOcc?'★':'☆'}</button>
-    <div class="nm">${nm}${s.custom?`<button class="delx" data-delsk="${i}" title="ลบทักษะนี้">×</button>`:''}</div>
+    <div class="nm">${nm}${isSuggested(s)?'<span class="sug" title="แนะนำสำหรับหมวดอาชีพนี้ (ไม่บังคับ)">⭐</span>':''}${s.custom?`<button class="delx" data-delsk="${i}" title="ลบทักษะนี้">×</button>`:''}</div>
     ${baseCell}
     <input class="n num" data-f="occ" data-i="${i}" inputmode="numeric" value="${s.occ||''}">
     <input class="n num" data-f="pi" data-i="${i}" inputmode="numeric" value="${s.pi||''}">
@@ -1093,7 +1242,7 @@ function renderPortrait(){
 
 /* ================= REFRESH ================= */
 function refresh(){
-  S.rollPool.forEach(c=>{if(c.used&&S.chars[c.used]!==c.v)c.used=null});
+  S.rollPool.forEach(c=>{if(c.used&&baseStat(c.used)!==c.v)c.used=null});
   const D=derive(),c=S.chars;
   S.skills.forEach(s=>{if(s.key==='credit')s.isOcc=true});
   CHARS.forEach(x=>{
@@ -1119,12 +1268,12 @@ function refresh(){
   // skill points
   let occU=0,piU=0,otU=0;S.skills.forEach(s=>{occU+=s.occ;piU+=s.pi;otU+=s.other});
   setPts('occ',occU,D.occPts);setPts('pi',piU,D.piPts);setPts('other',otU,D.otherPts);
-  $('#occSrc').textContent=S.skillPools.occ!=null?'(KP กำหนด)':`(${OCCF[S.occFormula].label})`;
+  $('#occSrc').textContent=S.skillPools.occ!=null?'(KP กำหนด)':(occCat()?`(${occCat().name})`:'('+OCC_STD+')');
   $('#piSrc').textContent=S.skillPools.pi!=null?'(KP กำหนด)':'(INT×2)';
   const PU={occ:[occU,D.occPts],pi:[piU,D.piPts],other:[otU,D.otherPts]};
   Object.entries(PU).forEach(([k,[u,t]])=>{const el=$(`[data-pleft="${k}"]`);el.innerHTML=t==null?(k==='other'?'ไม่จำกัด':'—'):`เหลือ <b>${t-u}</b>`;el.classList.toggle('over',t!=null&&u>t);el.classList.toggle('done',t!=null&&u===t&&t>0)});
-  const F=OCCF[S.occFormula];
-  const std={occ:D.occStd==null?`มาตรฐาน: ${F.label} (กรอก ${F.need.join(', ')} ก่อน)`:`มาตรฐาน: ${F.label} = ${D.occStd}`,pi:D.piStd==null?'มาตรฐาน: INT×2 (กรอก INT ก่อน)':`มาตรฐาน: INT×2 = ${D.piStd}`,other:'มาตรฐาน: ไม่จำกัด (ใช้ตอนพัฒนาหลังเล่น)',cap:'มาตรฐาน: 99%'};
+  const OR=occCalc();
+  const std={occ:D.occStd==null?`ตามหมวด: ${occLhs(OR)} (กรอกค่าสถานะก่อน)`:`ตามหมวด: ${occLhs(OR)} = ${D.occStd}`,pi:D.piStd==null?'มาตรฐาน: INT×2 (กรอก INT ก่อน)':`มาตรฐาน: INT×2 = ${D.piStd}`,other:'มาตรฐาน: ไม่จำกัด (ใช้ตอนพัฒนาหลังเล่น)',cap:'มาตรฐาน: 99%'};
   Object.entries(std).forEach(([k,t])=>{$(`[data-pstd="${k}"]`).textContent=t;const inp=$(`[data-pool="${k}"]`);inp.placeholder=k==='occ'?(D.occStd??''):k==='pi'?(D.piStd??''):k==='cap'?'99':'∞';$(`[data-poolbox="${k}"]`).classList.toggle('custom',S.skillPools[k]!=null)});
   S.skills.forEach((s,i)=>{
     const row=$(`.skrow[data-i="${i}"]`);if(!row)return;
@@ -1137,8 +1286,6 @@ function refresh(){
     const oi=row.querySelector('[data-f="occ"]');oi.disabled=!s.isOcc;oi.placeholder=s.isOcc?'':'—';
     row.querySelectorAll('input.n').forEach(x=>x.classList.toggle('has',int0(x.value)>0));
   });
-  const p=OCC[S.occPreset],nOcc=S.skills.filter(s=>s.isOcc).length;
-  $('#occFree').textContent=`ทักษะอาชีพ: ${nOcc}`+(p?` · Credit Rating ${p.cr[0]}–${p.cr[1]}`+(p.free?` · เลือกเพิ่มเอง: ${p.free}`:''):'');
   // weapons
   S.weapons.forEach((w,i)=>{const s=S.skills.find(x=>x.key===w.skill);const el=$(`[data-wpc="${i}"]`);if(el){const t=s?totalOf(s):null;el.textContent=s?`${t} / ${half(t)} / ${fifth(t)}`:''}});
   // status
@@ -1160,22 +1307,35 @@ function refresh(){
     n.textContent=txt;n.classList.toggle('bad',bad);
   });
   $$('[data-cond]').forEach(x=>{x.checked=!!S.cond[x.dataset.cond]});
+  renderOccDyn();
   renderWarnings(D,occU,piU,otU);
+}
+function ageNeeds(ai){ // which stats take deductions in this bracket, and how much in total
+  if(!ai||ai.bad)return null;
+  if(ai.young)return{groups:[{keys:['STR','SIZ'],total:ai.ded},{keys:['EDU'],total:ai.eduMinus}]};
+  const g=[];if(ai.ded)g.push({keys:['STR','CON','DEX'],total:ai.ded});if(ai.app)g.push({keys:['APP'],total:ai.app});
+  return{groups:g};
 }
 function renderAge(){
   const age=S.meta.age,ai=ageInfo(age),box=$('#ageBox');
-  if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (15–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
-  if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุตามกฎ 7e ต้องอยู่ระหว่าง 15–89 ปี</div>';return}
-  const L=[];
-  if(ai.young){L.push(`หัก ${ai.ded} แต้มจาก ${ai.dedFrom} (แบ่งได้)`);L.push(`EDU −${ai.eduMinus}`);L.push('ทอย Luck 2 ครั้ง เลือกค่าที่สูงกว่า')}
-  else{
-    L.push(`ทอยพัฒนา EDU ${ai.edu} ครั้ง (ทอย d100 ได้มากกว่า EDU → +1D10)`);
-    if(ai.ded)L.push(`หักรวม ${ai.ded} แต้มจาก STR / CON / DEX (แบ่งได้ตามใจ)`);
-    if(ai.app)L.push(`APP −${ai.app}`);
-    if(ai.mov)L.push(`MOV −${ai.mov} (คำนวณให้แล้ว)`);
+  const key=ai==null?'none':ai.bad?'bad':`${age}|${!!S.ageLog}`;
+  if(box.dataset.k!==key){
+    box.dataset.k=key;
+    if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (15–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
+    if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุตามกฎ 7e ต้องอยู่ระหว่าง 15–89 ปี</div>';return}
+    const L=[];
+    if(ai.young){L.push('ทอย Luck 2 ครั้ง เลือกค่าที่สูงกว่า')}
+    else{L.push(`ทอยพัฒนา EDU ${ai.edu} ครั้ง (ทอย d100 ได้มากกว่า EDU → +1D10)`);if(ai.mov)L.push(`MOV −${ai.mov} (คำนวณให้แล้ว)`)}
+    const need=ageNeeds(ai);
+    const ded=need.groups.map((g,gi)=>`<div class="row ded-row"><span>หัก${g.keys.length>1?`รวม <b>${g.total}</b> จาก ${g.keys.join(' / ')} (แบ่งได้)`:` ${g.keys[0]} <b>${g.total}</b>`}:</span>${g.keys.map(k=>`<label class="ded">${k} −<input class="num" data-ded="${k}" inputmode="numeric"></label>`).join('')}<span class="ded-st" data-dedst="${gi}"></span></div>`).join('');
+    const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง เอาค่าสูง</button>`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
+    box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${ded}<div style="font-size:12px">ใส่จำนวนที่หักในช่อง ระบบจะลดค่าสถานะให้และจำไว้ว่าหักจากตัวไหน (ทำหลังลงค่าสถานะเสร็จ)</div>`;
   }
-  const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง เอาค่าสูง</button>`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
-  box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul><div style="font-size:12px">การหักค่าสถานะให้แก้ตัวเลขในช่องเอง (ทำหลังลงค่าสถานะเสร็จ)</div>`;
+  if(ai==null||ai.bad)return;
+  const need=ageNeeds(ai),D=S.ageDeduct||{};
+  $$('#ageBox [data-ded]').forEach(x=>{if(document.activeElement!==x)x.value=D[x.dataset.ded]||''});
+  need.groups.forEach((g,gi)=>{const sum=g.keys.reduce((t,k)=>t+(D[k]||0),0),el=$(`#ageBox [data-dedst="${gi}"]`);if(!el)return;
+    el.className='ded-st '+(sum===g.total?'okc':sum>g.total?'badc':'');el.textContent=sum===g.total?'✓ ครบ':`หักแล้ว ${sum}/${g.total}`});
 }
 function setPts(k,used,tot){
   const box=$('#pts'+k[0].toUpperCase()+k.slice(1)),has=tot!=null,left=has?tot-used:null;
@@ -1199,11 +1359,15 @@ function renderWarnings(D,occU,piU,otU){
   const capO=S.skills.filter(s=>(s.occ+s.pi)>0&&baseOf(s)+s.occ+s.pi>D.cap);if(capO.length)W.push(['err',`เกินเพดาน ${D.cap}% ตอนสร้าง: `+capO.map(s=>skillName(s,false)).join(', ')]);
   const over=S.skills.filter(s=>totalOf(s)>99);if(over.length)W.push(['err','ทักษะเกิน 99%: '+over.map(s=>skillName(s,false)).join(', ')]);
   const my=S.skills.find(s=>s.key==='mythos');if(my&&(my.occ||my.pi))W.push(['err','ห้ามลงแต้มสร้างตัวละครใน Cthulhu Mythos']);
+  {const c=occCat(),n=occCount(),crs=S.skills.find(s=>s.key==='credit');
+   if(!c)W.push(['','ยังไม่ได้เลือกหมวดอาชีพ (ใช้สูตรมาตรฐาน '+OCC_STD+')']);
+   if(n>occLimit())W.push(['err',`สกิลอาชีพเกิน ${occLimit()} ตัว (${n})`]);
+   if(c&&occCalc().parts.some(p=>p.auto))W.push(['','ยังไม่ได้เลือกค่าสถานะในสูตรอาชีพ (ตอนนี้ใช้ค่าที่สูงสุดให้ก่อน)']);
+   if(c&&crs&&Array.isArray(c.credit_rating)){const t=totalOf(crs);if(t<c.credit_rating[0]||t>c.credit_rating[1])W.push(['err',`Credit Rating ${t} อยู่นอกช่วงของหมวด (${c.credit_rating[0]}–${c.credit_rating[1]})`])}}
   const bad=S.skills.filter(s=>!s.isOcc&&s.occ>0);if(bad.length)W.push(['err','มีแต้มอาชีพในทักษะที่ไม่ใช่อาชีพ: '+bad.map(s=>skillName(s,false)).join(', ')]);
-  const p=OCC[S.occPreset],cr=S.skills.find(s=>s.key==='credit');
-  if(p&&cr){const t=totalOf(cr);if(t<p.cr[0]||t>p.cr[1])W.push(['',`Credit Rating ${t} อยู่นอกช่วงของอาชีพ (${p.cr[0]}–${p.cr[1]}) — ลงแต้มอาชีพใน Credit Rating`])}
   const ai=ageInfo(S.meta.age);if(ai&&ai.bad)W.push(['err','อายุต้องอยู่ระหว่าง 15–89']);
-  else if(ai&&(ai.edu||ai.young)&&!S.ageLog)W.push(['',ai.young?'ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ':`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
+  if(ai&&!ai.bad){const need=ageNeeds(ai),D=S.ageDeduct||{};need.groups.forEach(g=>{const sum=g.keys.reduce((t,k)=>t+(D[k]||0),0);if(sum!==g.total)W.push(['',`หักค่าสถานะตามอายุ ${g.keys.join('/')}: ${sum}/${g.total}`])})}
+  if(ai&&!ai.bad&&(ai.edu||ai.young)&&!S.ageLog)W.push(['',ai.young?'ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ':`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
   if(!S.meta.name)W.push(['','ยังไม่ได้ตั้งชื่อตัวละคร']);
   if(!miss.length&&D.occPts&&occU<D.occPts)W.push(['',`แต้มอาชีพเหลือ ${D.occPts-occU}`]);
   if(!miss.length&&D.piPts&&piU<D.piPts)W.push(['',`แต้มส่วนตัวเหลือ ${D.piPts-piU}`]);
@@ -1226,6 +1390,7 @@ document.addEventListener('input',e=>{
   const el=e.target;if(!S)return;
   if(el.dataset.bind){
     const [a,b]=el.dataset.bind.split('.');
+    $$(`[data-bind="${el.dataset.bind}"]`).forEach(o=>{if(o!==el)o.value=el.value});
     S[a][b]=el.dataset.type==='num'?intN(el.value.replace(/[^\d]/g,'')):el.value;
     if(el.dataset.bind==='meta.era'){renderSkills();renderWeapons()}
     if(el.dataset.bind==='meta.age')S.ageLog='';
@@ -1234,9 +1399,13 @@ document.addEventListener('input',e=>{
   if(el.classList.contains('num')&&/[^\d-]/.test(el.value))el.value=el.value.replace(/[^\d-]/g,'');
   if(el.dataset.pool){S.skillPools[el.dataset.pool]=intN(el.value);touch();refresh();return}
   if(el.id==='charPool'){S.charPool=intN(el.value);touch();refresh();return}
-  if(el.id==='luckIn'){S.luck=intN(el.value);touch();refresh();return}
+  if(el.dataset.ded){const k=el.dataset.ded,nv=Math.max(0,int0(el.value)),old=(S.ageDeduct||{})[k]||0;
+    if(S.chars[k]==null){toast(`กรอก ${k} ก่อน`);el.value='';return}
+    S.ageDeduct=S.ageDeduct||{};if(nv)S.ageDeduct[k]=nv;else delete S.ageDeduct[k];
+    S.chars[k]-=nv-old;syncCharInputs();touch();refresh();return}
+  if(el.id==='luckIn'){S.luck=intN(el.value);S.luckRolls=[];touch();refresh();return}
   if(el.dataset.char){const k=el.dataset.char;S.chars[k]=intN(el.value);
-    if(S.charMode==='assign')S.rollPool.forEach(c=>{if(c.used===k&&c.v!==S.chars[k])c.used=null});
+    if(S.charMode==='assign')S.rollPool.forEach(c=>{if(c.used===k&&c.v!==baseStat(k))c.used=null});
     touch();refresh();return}
   if(el.dataset.f){S.skills[+el.dataset.i][el.dataset.f]=Math.max(0,int0(el.value));touch();refresh();return}
   if(el.dataset.spec!=null&&el.dataset.spec!==''){S.skills[+el.dataset.spec].spec=el.value;touch();return}
@@ -1255,7 +1424,6 @@ document.addEventListener('change',e=>{
   if(el.id==='freeAssign'){S.freeAssign=el.checked;
     if(!el.checked)S.rollPool.forEach(c=>{if(c.used&&!chipOk(c,c.used)){S.chars[c.used]=null;c.used=null}});
     selChip=null;syncCharInputs();touch();refresh();return}
-  if(el.id==='occFormula'){S.occFormula=el.value;touch();refresh();return}
   if(el.id==='addSkill'){addSkillFromMenu(el.value);el.value='';return}
   if(el.dataset.wf==='skill'){const i=+el.closest('tr').dataset.w;S.weapons[i].skill=el.value;touch();refresh()}
 });
@@ -1279,6 +1447,8 @@ document.addEventListener('click',e=>{
   if(S&&S.charMode==='assign'&&selChip!=null&&!e.target.closest('[data-chip]')){const card=e.target.closest('.ch');if(card&&card.dataset.ck!=='LUCK'){assignChip(selChip,card.dataset.ck);return}}
   const t=e.target.closest('button,[data-roll],[data-chip]');if(!t||!S)return;
   const ds=t.dataset;
+  if(ds.ofi!=null&&ds.ofi!==''){S.occFormulaIdx=+ds.ofi;S.occStats=[];touch();refresh();return}
+  if(ds.ost){const [ti,st]=ds.ost.split(':');S.occStats=Array.isArray(S.occStats)?S.occStats:[];S.occStats[+ti]=st;touch();refresh();return}
   if(ds.mode){if(ds.mode!==S.charMode){S.charMode=ds.mode;selChip=null;renderChars();touch();refresh()}return}
   if(ds.chip!=null&&ds.chip!==''){const i=+ds.chip,c=S.rollPool[i];
     if(c.used){S.chars[c.used]=null;c.used=null;syncCharInputs();touch()}selChip=i;refresh();return}
@@ -1287,25 +1457,25 @@ document.addEventListener('click',e=>{
     case 'poolsReset':S.skillPools={occ:null,pi:null,other:null,cap:null};$$('[data-pool]').forEach(x=>x.value='');touch();refresh();toast('ใช้ค่ามาตรฐานแล้ว');return;
     case 'rollAll':
       if((CHARS.some(x=>S.chars[x.k]!=null)||S.luck!=null)&&!confirm('ทอยใหม่ทั้งหมด? ค่าเดิมจะถูกแทนที่'))return;
-      CHARS.forEach(x=>{S.chars[x.k]=rollChar(x)});S.luck=roll(3,6)*5;S.cur.luck=null;syncCharInputs();touch();refresh();return;
+      CHARS.forEach(x=>{S.chars[x.k]=rollChar(x)});resetAge();S.luck=roll(3,6)*5;S.luckRolls=[S.luck];S.cur.luck=null;syncCharInputs();touch();refresh();return;
     case 'clearChars':
       if(!confirm('ล้างค่าสถานะทั้งหมด? (ไม่รวม Luck)'))return;
-      CHARS.forEach(x=>S.chars[x.k]=null);S.rollPool.forEach(c=>c.used=null);selChip=null;syncCharInputs();touch();refresh();return;
+      CHARS.forEach(x=>S.chars[x.k]=null);resetAge();S.rollPool.forEach(c=>c.used=null);selChip=null;syncCharInputs();touch();refresh();return;
     case 'rollSet':rollSet();return;
     case 'quickSet':quickSet();return;
-    case 'unassignAll':S.rollPool.forEach(c=>{if(c.used){S.chars[c.used]=null;c.used=null}});selChip=S.rollPool.length?0:null;syncCharInputs();touch();refresh();return;
+    case 'unassignAll':S.rollPool.forEach(c=>{if(c.used){S.chars[c.used]=null;c.used=null}});resetAge();selChip=S.rollPool.length?0:null;syncCharInputs();touch();refresh();return;
     case 'rollLuck':
       if(S.luck!=null&&!confirm('ทอย Luck ใหม่? ค่าเดิมจะถูกแทนที่'))return;
-      S.luck=roll(3,6)*5;S.cur.luck=null;syncCharInputs();touch();refresh();toast(`Luck = ${S.luck}`);return;
+      S.luck=roll(3,6)*5;S.luckRolls=[S.luck];S.cur.luck=null;syncCharInputs();touch();refresh();toast(`Luck = ${S.luck}`);return;
     case 'luck2':{
-      const a=roll(3,6)*5,b=roll(3,6)*5;S.luck=Math.max(a,b);S.cur.luck=null;S.ageLog=`Luck ทอยได้ ${a} และ ${b} → ใช้ ${S.luck}`;syncCharInputs();touch();refresh();return}
+      const a=roll(3,6)*5,b=roll(3,6)*5;S.luck=Math.max(a,b);S.luckRolls=[a,b];S.cur.luck=null;S.ageLog=`Luck ทอยได้ ${a} และ ${b} → ใช้ ${S.luck}`;syncCharInputs();touch();refresh();return}
     case 'eduCheck':{
       const ai=ageInfo(S.meta.age);if(S.chars.EDU==null){toast('กรอก EDU ก่อน');return}
       if(S.ageLog&&!confirm('ทอยพัฒนา EDU ไปแล้ว ทอยซ้ำอีกรอบ?'))return;
       const out=[];let edu=S.chars.EDU,gain=0;
-      for(let i=0;i<ai.edu;i++){const r=roll(1,100);if(r>edu){const g=Math.min(roll(1,10),99-edu);edu+=g;gain+=g;out.push(`ครั้งที่ ${i+1}: ทอย ${r} > ${edu-g} → <span class="gain">+${g}</span>`)}else out.push(`ครั้งที่ ${i+1}: ทอย ${r} ≤ ${edu} → ไม่เพิ่ม`)}
-      S.chars.EDU=edu;S.ageEduGain=(S.ageEduGain||0)+gain;S.ageLog=`พัฒนา EDU แล้ว (+${gain})`;
-      S.rollPool.forEach(c=>{if(c.used==='EDU')c.used=null});
+      const rolls=[];
+      for(let i=0;i<ai.edu;i++){const r=roll(1,100);if(r>edu){const d10=roll(1,10),g=Math.min(d10,99-edu);edu+=g;gain+=g;rolls.push({d100:r,improved:true,d10});out.push(`ครั้งที่ ${i+1}: ทอย ${r} > ${edu-g} → <span class="gain">+${g}</span>`)}else{rolls.push({d100:r,improved:false});out.push(`ครั้งที่ ${i+1}: ทอย ${r} ≤ ${edu} → ไม่เพิ่ม`)}}
+      S.chars.EDU=edu;S.ageEduGain=(S.ageEduGain||0)+gain;S.eduRolls=(S.eduRolls||[]).concat(rolls);S.ageLog=`พัฒนา EDU แล้ว (+${gain})`;
       syncCharInputs();touch();refresh();modal(`<h3>ทอยพัฒนา EDU</h3><ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul><p>EDU = <b>${edu}</b></p>`);return}
     case 'dmgBtn':{
       const n=int0($('#dmgN').value);if(n<=0)return;
@@ -1335,9 +1505,10 @@ document.addEventListener('click',e=>{
       const {v}=curVal('luck',derive());S.cur.luck=Math.max(0,(v||0)-n);$('#luckSpendN').value='';touch();refresh();toast(`Luck ${v} → ${S.cur.luck}`);return}
     case 'calcMoney':calcMoney();return;
   }
-  if(ds.roll){const x=CHARS.find(c=>c.k===ds.roll);S.chars[x.k]=rollChar(x);syncCharInputs();touch();refresh();return}
+  if(ds.roll){const x=CHARS.find(c=>c.k===ds.roll);S.chars[x.k]=rollChar(x);resetAge([x.k]);syncCharInputs();touch();refresh();return}
   if(ds.occ!=null&&ds.occ!==''){
-    const s=S.skills[+ds.occ];if(s.key==='credit'){toast('Credit Rating ใช้แต้มอาชีพได้เสมอตามกฎ 7e');return}
+    const s=S.skills[+ds.occ];if(s.key==='credit'){toast('Credit Rating เป็นสกิลอาชีพเสมอ (ไม่นับใน '+occLimit()+' ตัว)');return}
+    if(!s.isOcc){if(isExcludedOcc(s)){toast('Cthulhu Mythos เป็นสกิลอาชีพไม่ได้');return}if(occCount()>=occLimit()){toast(`เลือกสกิลอาชีพได้ ${occLimit()} ตัว (ไม่นับ Credit Rating) — เอาดาวออกจากตัวอื่นก่อน`,3200);return}}
     s.isOcc=!s.isOcc;
     if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s,false)}`);s.occ=0;$(`input[data-f="occ"][data-i="${ds.occ}"]`).value=''}
     if(s.isOcc)setTimeout(()=>$(`input[data-f="occ"][data-i="${ds.occ}"]`).focus(),0);
@@ -1372,33 +1543,12 @@ function calcMoney(){
   touch();toast(`Credit Rating ${v} → ใช้จ่าย ${sp} · เงินสด ${cash} · ทรัพย์สิน ${assets}`,3500);
 }
 
-// occupation preset
-$('#occPreset').innerHTML='<option value="">— กำหนดเอง (กด ★ เลือกทักษะ) —</option>'+Object.entries(OCC).map(([k,o])=>`<option value="${k}">${esc(o.th)}</option>`).join('');
-$('#occList').innerHTML=Object.values(OCC).map(o=>`<option value="${esc(o.th)}">`).join('');
-$('#occFormula').innerHTML=Object.entries(OCCF).map(([k,f])=>`<option value="${k}">${esc(f.label)}</option>`).join('');
-$('#occPreset').onchange=e=>{
-  const k=e.target.value,p=OCC[k];S.occPreset=k;
-  if(p){
-    let ref=0;const want=new Set(),specs={};
-    p.skills.forEach(it=>{
-      if(it[0]==='+'){const [name,base,th]=it.slice(1).split('|');let cs=S.skills.find(s=>s.custom&&s.name===name);
-        if(!cs){cs={key:'c_'+uid(),custom:true,name,th:th||'',grp:'general',base:int0(base),occ:0,pi:0,other:0,isOcc:true,chk:false};S.skills.push(cs)}
-        want.add(cs.key);return}
-      const [key,spec]=it.split(':');want.add(key);if(spec)specs[key]=spec;
-    });
-    S.skills.forEach(s=>{
-      const w=s.key==='credit'||want.has(s.key);
-      if(s.isOcc&&!w){ref+=s.occ;s.occ=0}
-      s.isOcc=w;
-      if(specs[s.key]&&!s.spec)s.spec=specs[s.key];
-    });
-    S.occFormula=p.f;$('#occFormula').value=p.f;
-    if(!S.meta.occupation||Object.values(OCC).some(o=>o.th===S.meta.occupation)){S.meta.occupation=p.th;$('[data-bind="meta.occupation"]').value=p.th}
-    renderSkills();renderWeapons();
-    toast(`ตั้งทักษะอาชีพแล้ว · สูตรแต้ม ${OCCF[p.f].label} · Credit Rating ${p.cr[0]}–${p.cr[1]}`+(ref?` · คืนแต้ม ${ref}`:''),3600);
-  }
-  touch();refresh();
-};
+// occupation category
+renderOccStatic();
+$('#occCat').onchange=e=>{S.occCat=e.target.value;S.occFormulaIdx=0;S.occStats=[];renderSkills();renderWeapons();touch();refresh();
+  const c=occCat();if(c)toast(`หมวด ${c.name} · เลือกสกิลอาชีพเองได้ ${occLimit()} ตัว`,3000)};
+if(/^https?:/.test(location.protocol))fetch('data/occupations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&Array.isArray(d.categories)&&d.categories.length){OCCDATA=d;if(S){renderOccStatic();renderSkills();refresh()}}}).catch(()=>{});
 $('#skFilter').oninput=applyFilter;$('#skOnlyUsed').onchange=applyFilter;
 $('#addSkill').innerHTML='<option value="">+ เพิ่มทักษะ…</option><option value="custom">ทักษะกำหนดเอง (ตั้งชื่อ/ค่าฐานเอง)</option>'+
   ADDABLE.map(([g,list],gi)=>`<optgroup label="${esc(g)}">`+list.map((it,ii)=>`<option value="${gi}:${ii}">${esc(it[0].replace(' ()',''))} · ${esc(it[1])} (${it[2]}%)</option>`).join('')+'</optgroup>').join('');
@@ -1538,7 +1688,8 @@ function renderPrint(){
     <div class="blk"><h3>เงินและทรัพย์สิน</h3><div class="pinfo">
       <div><i>ระดับการใช้จ่าย</i>${v(M.spending)}</div><div><i>เงินสด</i>${v(M.cash)}</div><div><i>ทรัพย์สิน</i>${v(M.assets)}</div></div></div>
     <div class="cols2">
-      ${box('รูปลักษณ์',N.desc)}${box('อุดมการณ์/ความเชื่อ',N.ideology)}
+      ${box('รูปลักษณ์',[N.desc_hair,N.desc_height,N.desc_build,N.desc_clothing,N.desc].filter(Boolean).join(' · '))}${box('ประวัติความเป็นมา',N.backstory)}
+      ${box('อุดมการณ์/ความเชื่อ',N.ideology)}
       ${box('บุคคลสำคัญ',N.people)}${box('สถานที่สำคัญ',N.locations)}
       ${box('ของล้ำค่า',N.treasured)}${box('นิสัย',N.traits)}
       ${box('บาดแผลและแผลเป็น',N.injuries)}${box('อาการกลัว/คลั่ง',N.phobias)}
@@ -1615,13 +1766,13 @@ function botData(){
   const skills=[],values={},seen={},later=[];
   S.skills.forEach(s=>{
     const d=s.custom?null:SKDEF[s.key];
-    const name=skillName(s,false),val=totalOf(s),sp=s.spec?` (${s.spec})`:'';
+    const shown=skillName(s,false),name=canonName(s),val=totalOf(s),sp=s.spec?` (${s.spec})`:'';
     const ja=d?(JA7[s.key]?JA7[s.key]+sp:null):jaOfCustom(s.name||'');
     let th=d?d.th+sp:(s.th||null);
     if(!d&&th){const pre=['Art/Craft','Language (Other)','Science','Pilot','Survival','Lore'].find(x=>(s.name||'').startsWith(x)&&(s.name||'').length>x.length);if(pre)th+=s.name.slice(pre.length)}
     const thg=d&&TH7G[s.key]?TH7G[s.key]+sp:null;
-    const names=[name];[ja,th,thg].forEach(n=>{if(n&&!names.includes(n))names.push(n)});
-    skills.push({id:s.key,name,name_th:th,name_ja:ja,aliases:names,specialty:d&&d.o.spec?nz(s.spec):null,
+    const names=[name];[shown,ja,th,thg].forEach(n=>{if(n&&!names.includes(n))names.push(n)});
+    skills.push({id:s.key,name,name_sheet:shown,name_th:th,name_ja:ja,aliases:names,specialty:d&&d.o.spec?nz(s.spec):null,
       value:val,half:half(val),fifth:fifth(val),base:baseOf(s),occupation_points:s.occ,personal_points:s.pi,improvement_points:s.other,
       is_occupation_skill:!!s.isOcc,improvement_check:!!s.chk,category:grpOf(s),custom:!!s.custom});
     let k=name;if(seen[k]){seen[k]++;k=`${name} #${seen[name]}`}else seen[k]=1;
@@ -1632,26 +1783,34 @@ function botData(){
     return{name:nz(w.name),skill:s?skillName(s,false):null,skill_id:s?s.key:null,skill_value:t,skill_half:t==null?null:half(t),skill_fifth:t==null?null:fifth(t),
       damage:nz(w.dmg),damage_bonus:D.db,range:nz(w.range),attacks_per_round:nz(w.atk),ammo:nz(w.ammo),malfunction:nz(w.malf)}});
   const ch={},chh={};CHARS.forEach(x=>{ch[x.k]=c[x.k];chh[x.k]=hf(c[x.k])});
-  const cr=S.skills.find(s=>s.key==='credit'),occ=OCC[S.occPreset];
+  const cr=S.skills.find(s=>s.key==='credit'),occ=occCat(),OR=occCalc();
   return{
     format:'coc-investigator',system:'coc7e',format_version:1,exported_at:new Date().toISOString(),
     id:S.id,
-    name:nz(m.name),player:nz(m.player),occupation:nz(m.occupation),
+    name:nz(m.name),display_name:nz(m.display_name),player:nz(m.player),occupation:nz(m.occupation),doc_url:nz(m.doc_url),
     era:{1920:'1920s',1890:'1890s',modern:'modern'}[m.era]||null,
     age:m.age,sex:nz(m.sex),residence:nz(m.residence),birthplace:nz(m.birthplace),
     characteristics:ch,
     characteristic_levels:chh,
     derived:{hp_max:D.hp,mp_max:D.mp,san_start:D.san0,san_max:D.maxSan,luck_start:S.luck,damage_bonus:D.db,build:D.build,move:D.mov,
-      dodge:D.dodge,credit_rating:cr?totalOf(cr):null,credit_rating_range:occ?{min:occ.cr[0],max:occ.cr[1]}:null},
+      dodge:D.dodge,credit_rating:cr?totalOf(cr):null,credit_rating_range:occ&&Array.isArray(occ.credit_rating)?{min:occ.credit_rating[0],max:occ.credit_rating[1]}:null},
     current:{hp:hp.v,mp:mp.v,san:san.v,luck:lk.v},
     current_levels:{san:hf(san.v),luck:hf(lk.v)},
     conditions:{major_wound:!!S.cond.major,unconscious:!!S.cond.uncon,dying:!!S.cond.dying,temporary_insanity:!!S.cond.tempIns,indefinite_insanity:!!S.cond.indefIns},
-    skill_points:{occupation_formula:OCCF[S.occFormula].label,occupation_total:D.occPts,personal_total:D.piPts},
+    occupation_detail:{name:nz(m.occupation),category:occ?occ.id:null,category_name:occ?occ.name:null,formula_stats:OR.parts.map(p=>p.stat),points:OR.points},
+    skill_points:{occupation_formula:occLhs(OR),occupation_total:D.occPts,personal_total:D.piPts},
     skill_values:values,
     skills,
     weapons,
     money:{spending_level:nz(S.money.spending),cash:nz(S.money.cash),assets:nz(S.money.assets)},
-    backstory:{personal_description:nz(S.notes.desc),ideology_beliefs:nz(S.notes.ideology),significant_people:nz(S.notes.people),
+    creation:{
+      method:S.charMode==='points'?'pointbuy':S.charMode==='assign'?(S.rollPool.some(c=>c.g==='q')?'quickfire':'roll_assign'):'roll',
+      characteristics_before_age:Object.fromEntries(CHARS.map(x=>[x.k,baseStat(x.k)])),
+      age_effects:{edu_rolls:(S.eduRolls||[]).map(r=>({...r})),deduct:{...(S.ageDeduct||{})}},
+      luck_rolls:[...(S.luckRolls||[])]},
+    occupation_skills:S.skills.filter(s=>s.isOcc&&s.key!=='credit').map(canonName),
+    personal_description:{hair_eyes_skin:nz(S.notes.desc_hair),height:nz(S.notes.desc_height),build:nz(S.notes.desc_build),clothing:nz(S.notes.desc_clothing),other:nz(S.notes.desc)},
+    backstory:{story:nz(S.notes.backstory),personal_description:nz(S.notes.desc),ideology_beliefs:nz(S.notes.ideology),significant_people:nz(S.notes.people),
       meaningful_locations:nz(S.notes.locations),treasured_possessions:nz(S.notes.treasured),traits:nz(S.notes.traits),
       injuries_scars:nz(S.notes.injuries),phobias_manias:nz(S.notes.phobias),arcane_tomes_spells_artifacts:nz(S.notes.arcane),
       encounters_with_strange_entities:nz(S.notes.encounters),gear_possessions:nz(S.notes.gear),other_notes:nz(S.notes.other)},

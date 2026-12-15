@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "source": "สเปกบอท CoC 7e หัวข้อ 8.2 ขั้น 7–9 และ 12.1 (อนุมัติแล้ว)",
+  "rules": {
+    "occupation_skill_count": 8,
+    "credit_rating_is_always_occupation_skill": true,
+    "credit_rating_counts_toward_8": false,
+    "occupation_skills_free_choice": true,
+    "excluded_skills": ["Cthulhu Mythos"],
+    "interest_points": { "stat": "INT", "mult": 2 },
+    "interest_points_any_skill": true,
+    "credit_rating_can_use_interest_points": true,
+    "credit_rating_total_must_stay_in_range": true,
+    "formula_notes": "formulas = ทางเลือกของสูตร (เลือกได้ 1 สูตร) · terms ในสูตรบวกกัน · term ที่มี stats มากกว่า 1 ตัว ผู้เล่นเลือก 1 ตัว · ALL = เลือก Characteristic ใดก็ได้"
+  },
+  "categories": [
+    {
+      "id": "academic",
+      "name": "วิชาการและความรู้",
+      "formulas": [[{ "stats": ["EDU"], "mult": 4 }]],
+      "credit_rating": [20, 70],
+      "examples": ["อาจารย์", "นักวิจัย", "บรรณารักษ์", "นักโบราณคดี", "นักประวัติศาสตร์"],
+      "suggested_skills": ["Library Use", "History", "Archaeology", "Anthropology", "Language (Other)", "Science (any)", "Occult", "Appraise", "Spot Hidden", "Persuade"]
+    },
+    {
+      "id": "medical",
+      "name": "การแพทย์และจิตใจ",
+      "formulas": [[{ "stats": ["EDU"], "mult": 4 }]],
+      "credit_rating": [30, 80],
+      "examples": ["แพทย์", "พยาบาล", "จิตแพทย์", "นักจิตวิทยา", "เภสัชกร"],
+      "suggested_skills": ["Medicine", "First Aid", "Psychology", "Psychoanalysis", "Science (any)", "Language (Other)", "Library Use", "Spot Hidden", "Persuade"]
+    },
+    {
+      "id": "law",
+      "name": "กฎหมายและการสืบสวน",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["STR", "DEX"], "mult": 2 }]],
+      "credit_rating": [20, 80],
+      "examples": ["นักสืบ", "ตำรวจ", "ทนาย", "อัยการ", "ผู้พิพากษา"],
+      "suggested_skills": ["Spot Hidden", "Listen", "Psychology", "Law", "Persuade", "Fast Talk", "Intimidate", "Stealth", "Track", "Firearms (Handgun)"]
+    },
+    {
+      "id": "media",
+      "name": "สื่อและศิลปะ",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["APP", "POW", "DEX"], "mult": 2 }]],
+      "credit_rating": [9, 90],
+      "examples": ["ดารา", "นักดนตรี", "สตรีมเมอร์", "นักเขียน", "ช่างภาพ", "นักข่าว"],
+      "suggested_skills": ["Art/Craft (any)", "Charm", "Persuade", "Psychology", "Fast Talk", "Disguise", "Computer Use", "Language (Other)", "Listen", "Spot Hidden"]
+    },
+    {
+      "id": "business",
+      "name": "ธุรกิจและสังคมชั้นสูง",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["APP"], "mult": 2 }]],
+      "credit_rating": [20, 80],
+      "examples": ["นักธุรกิจ", "เจ้าของร้าน", "ผู้บริหาร", "ทายาทตระกูลดัง"],
+      "suggested_skills": ["Accounting", "Appraise", "Law", "Charm", "Persuade", "Psychology", "Fast Talk", "Language (Other)", "Spot Hidden"]
+    },
+    {
+      "id": "military",
+      "name": "ทหารและการผจญภัย",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["STR", "DEX"], "mult": 2 }]],
+      "credit_rating": [10, 60],
+      "examples": ["ทหาร", "นายทหาร", "นักบิน", "นักสำรวจ", "นักล่า"],
+      "suggested_skills": ["Firearms (any)", "Fighting (Brawl)", "Dodge", "First Aid", "Survival (any)", "Navigate", "Stealth", "Climb", "Throw", "Spot Hidden"]
+    },
+    {
+      "id": "crime",
+      "name": "อาชญากรรมและโลกมืด",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["DEX", "APP"], "mult": 2 }]],
+      "credit_rating": [5, 70],
+      "examples": ["โจร", "ยากูซ่า", "นักพนัน", "นักต้มตุ๋น"],
+      "suggested_skills": ["Stealth", "Sleight of Hand", "Locksmith", "Fast Talk", "Intimidate", "Disguise", "Fighting (Brawl)", "Firearms (Handgun)", "Psychology", "Spot Hidden"]
+    },
+    {
+      "id": "tech",
+      "name": "เทคโนโลยี ไอที ช่างเทคนิค และวิศวกรรม",
+      "formulas": [
+        [{ "stats": ["EDU"], "mult": 4 }],
+        [{ "stats": ["EDU"], "mult": 2 }, { "stats": ["DEX"], "mult": 2 }]
+      ],
+      "credit_rating": [20, 75],
+      "examples": ["โปรแกรมเมอร์", "แฮกเกอร์", "วิศวกร", "ช่างไฟ", "ช่างซ่อม"],
+      "suggested_skills": ["Computer Use", "Electronics", "Electrical Repair", "Mechanical Repair", "Operate Heavy Machinery", "Science (any)", "Library Use", "Drive Auto", "Spot Hidden"]
+    },
+    {
+      "id": "labor",
+      "name": "แรงงานและบริการ",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["STR", "CON", "APP"], "mult": 2 }]],
+      "credit_rating": [7, 35],
+      "examples": ["คนงาน", "ไรเดอร์", "เกษตรกร", "พนักงานร้าน", "เมด", "พ่อบ้าน"],
+      "suggested_skills": ["Mechanical Repair", "Drive Auto", "Operate Heavy Machinery", "Climb", "Art/Craft (any)", "Charm", "Psychology", "Listen", "Spot Hidden"]
+    },
+    {
+      "id": "student",
+      "name": "นักเรียนนักศึกษา",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["INT", "POW"], "mult": 2 }]],
+      "credit_rating": [0, 30],
+      "examples": ["นักเรียน ม.ปลาย", "นักศึกษา", "นักศึกษาฝึกงาน"],
+      "suggested_skills": ["Library Use", "Computer Use", "Language (Other)", "Science (any)", "Spot Hidden", "Listen", "Persuade", "Psychology", "Stealth", "Dodge"]
+    },
+    {
+      "id": "religion",
+      "name": "ศาสนาและความเชื่อ",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["POW"], "mult": 2 }]],
+      "credit_rating": [9, 60],
+      "examples": ["นักบวช", "พระ", "มิโกะ", "หมอดู", "ร่างทรง"],
+      "suggested_skills": ["Occult", "History", "Psychology", "Persuade", "Charm", "Listen", "Library Use", "Language (Other)", "First Aid"]
+    },
+    {
+      "id": "sports",
+      "name": "กีฬา",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["STR", "DEX", "CON"], "mult": 2 }]],
+      "credit_rating": [9, 70],
+      "examples": ["นักกีฬา", "นักมวย", "โค้ช"],
+      "suggested_skills": ["Climb", "Jump", "Swim", "Throw", "Dodge", "Fighting (Brawl)", "First Aid", "Intimidate", "Spot Hidden"]
+    },
+    {
+      "id": "other",
+      "name": "อื่นๆ",
+      "formulas": [[{ "stats": ["EDU"], "mult": 2 }, { "stats": ["ALL"], "mult": 2 }]],
+      "credit_rating": [0, 60],
+      "examples": ["คนเร่ร่อน", "คนว่างงาน", "อาชีพที่ไม่เข้าหมวดไหน"],
+      "suggested_skills": []
+    }
+  ]
+}

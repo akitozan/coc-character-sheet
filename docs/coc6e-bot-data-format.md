@@ -18,6 +18,7 @@ Every value is already calculated, so a bot never needs to know the 6e rules to 
 | `format_version` | int | `1` |
 | `exported_at` | ISO 8601 string | `"2026-12-02T11:04:01.661Z"` |
 | `localization` | `"english"` \| `"japanese"` | which skill names the sheet was showing (see Skills) |
+| `occupation_detail` | object | `{ "name", "category", "category_name", "formula_stats", "points" }` — occupation categories are a house rule of kaitzitt (`data/occupations.json`). In 6e, characteristics are ×5 before the formula, so EDU×4 = EDU×20 |
 | `luck_upgradable` | bool | `true` when the scenario option "Luck can take skill points" is on; `derived.luck` then includes those points |
 | `luck_points` | object \| null | `{ "occupation", "personal", "improvement" }` points put into Luck, or `null` when the option is off. Luck is not listed in `skills` |
 | `id` | string | stable per character, same across re-exports |
