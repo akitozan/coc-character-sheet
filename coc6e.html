@@ -1525,19 +1525,25 @@ $('#locTabs').addEventListener('click',e=>{const b=e.target.closest('[data-loc]'
 function botData(){
   const D=derive(),c=S.chars,m=S.meta,nz=v=>v===''||v==null?null:v;
   const hp=curVal('hp',D),mp=curVal('mp',D),san=curVal('san',D);
-  const skills=[],values={},seen={};
+  const skills=[],values={},seen={},later=[];
   S.skills.forEach(s=>{
     if(s.key==='luck')return; // reported in derived.luck / luck_points
     const d=s.custom?null:SKDEF[s.key];
     const name=skillName(s,false);
     const cat=s.custom?'general':(d.o.grp||'general');
     const val=totalOf(s);
-    skills.push({id:s.custom?s.key:s.key,name,name_th:d?d.th:null,name_ja:d&&d.ja?d.ja:null,name_rulebook:d?d.en0:null,specialty:d&&d.o.spec?nz(s.spec):null,
+    // every name this skill goes by: shown name, 6e rulebook English, Japanese-localization English, 日本語, both Thai names
+    const sp=s.spec?` (${s.spec})`:'',names=[name];
+    if(d){const j=JA[s.key]||[];[d.en0+sp,j[1]&&j[1]+sp,d.ja&&d.ja+sp,d.th0+sp,j[2]&&j[2]+sp].forEach(n=>{if(n&&!names.includes(n))names.push(n)})}
+    skills.push({id:s.custom?s.key:s.key,name,name_th:d?d.th:null,name_ja:d&&d.ja?d.ja:null,name_rulebook:d?d.en0:null,aliases:names,specialty:d&&d.o.spec?nz(s.spec):null,
       value:val,base:baseOf(s),occupation_points:s.occ,personal_points:s.pi,improvement_points:s.other,
       is_occupation_skill:!!s.isOcc,improvement_check:!!s.chk,category:cat,custom:!!s.custom});
     let k=name;if(seen[k]){seen[k]++;k=`${name} #${seen[name]}`}else seen[k]=1;
     values[k]=val;
+    later.push([names.slice(1),val]);
   });
+  // aliases after all shown names, so a shown name is never overwritten
+  later.forEach(([ns,val])=>ns.forEach(n=>{if(!(n in values))values[n]=val}));
   const weapons=S.weapons.filter(w=>w.name||w.skill).map(w=>{const s=S.skills.find(x=>x.key===w.skill);
     return{name:nz(w.name),skill:s?skillName(s,false):null,skill_value:s?totalOf(s):null,damage:nz(w.dmg),damage_bonus:D.db,
       range:nz(w.range),attacks_per_round:nz(w.atk),ammo:nz(w.ammo),malfunction:nz(w.malf),hp:nz(w.hp)}});

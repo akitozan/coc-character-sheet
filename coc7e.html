@@ -457,6 +457,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   <div class="sep"></div>
   <button class="btn" id="bImport" title="เปิดไฟล์ .json ที่ส่งออกไว้">นำเข้าไฟล์</button>
   <button class="btn" id="bExport" title="บันทึกตัวละครเป็นไฟล์ .json เก็บไว้">ส่งออกไฟล์</button>
+  <button class="btn" id="bBot" title="ข้อมูลตัวละครแบบอ่านง่ายสำหรับบอท Discord หรือโปรแกรมอื่น">Data บอท</button>
   <div class="spacer"></div>
   <span id="saveState"></span>
   <button class="btn" id="bTheme">โทนสี</button>
@@ -767,7 +768,7 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){lsOk=false;return false}}
 };
 function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||2200)}
-function modal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('open')}
+function modal(html,wide){$('#modalBody').innerHTML=html;$('#modal').classList.toggle('wide',!!wide);$('#modal').classList.add('open')}
 $('#modalOk').onclick=()=>$('#modal').classList.remove('open');
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
 
@@ -1583,6 +1584,100 @@ async function exportPNG(){
   }finally{btn.disabled=false;btn.textContent=old}
 }
 $('#bPng').onclick=exportPNG;
+/* ================= BOT DATA EXPORT ================= */
+// Flat, stable, English-keyed JSON with every value already calculated (see docs/coc7e-bot-data-format.md).
+const JA7={accounting:'経理',anthropology:'人類学',appraise:'鑑定',archaeology:'考古学',artcraft:'芸術/製作',charm:'魅惑',climb:'登攀',
+ computer:'コンピューター',credit:'信用',mythos:'クトゥルフ神話',disguise:'変装',dodge:'回避',drive:'運転（自動車）',elecrepair:'電気修理',
+ electronics:'電子工学',fasttalk:'言いくるめ',firstaid:'応急手当',history:'歴史',intimidate:'威圧',jump:'跳躍',langother:'ほかの言語',
+ langown:'母国語',law:'法律',library:'図書館',listen:'聞き耳',locksmith:'鍵開け',mechrepair:'機械修理',medicine:'医学',naturalworld:'自然',
+ navigate:'ナビゲート',occult:'オカルト',heavymach:'重機械操作',persuade:'説得',pilot:'操縦',psychology:'心理学',psychoanalysis:'精神分析',
+ ride:'乗馬',science:'科学',sleight:'手さばき',spot:'目星',stealth:'隠密',survival:'サバイバル',swim:'水泳',throw:'投擲',track:'追跡',
+ brawl:'近接戦闘（格闘）',handgun:'射撃（拳銃）',rifle:'射撃（ライフル／ショットガン）'};
+const JA7_CUSTOM=[['Fighting (Axe)','近接戦闘（斧）'],['Fighting (Chainsaw)','近接戦闘（チェーンソー）'],['Fighting (Flail)','近接戦闘（フレイル）'],
+ ['Fighting (Garrote)','近接戦闘（絞殺具）'],['Fighting (Spear)','近接戦闘（槍）'],['Fighting (Sword)','近接戦闘（刀剣）'],['Fighting (Whip)','近接戦闘（鞭）'],
+ ['Firearms (Bow)','射撃（弓）'],['Firearms (Flamethrower)','射撃（火炎放射器）'],['Firearms (Heavy Weapons)','射撃（重火器）'],
+ ['Firearms (Machine Gun)','射撃（機関銃）'],['Firearms (Submachine Gun)','射撃（サブマシンガン）'],
+ ['Animal Handling','動物使い'],['Artillery','砲'],['Demolitions','爆破'],['Diving','ダイビング'],['Hypnosis','ヒプノーシス'],['Read Lips','読唇術'],
+ ['Art/Craft','芸術/製作'],['Language (Other)','ほかの言語'],['Science','科学'],['Pilot','操縦'],['Survival','サバイバル'],['Lore','伝承']];
+// Thai names the group uses (noelrune's skill list) – extra aliases for skill_values
+const TH7G={intimidate:'ข่มขวัญ',fasttalk:'หลอกล่อ',drive:'ขับขี่(รถ)',stealth:'ซ่อนตัว',dodge:'หลบหนี',locksmith:'สะเดาะกลอน',appraise:'ประเมิน',
+ mechrepair:'ซ่อมแซม',artcraft:'ศิลปะ/หัตถกรรม',computer:'คอมพิวเตอร์',naturalworld:'ธรรมชาติ',heavymach:'รถหุ้มเกราะ',credit:'ความน่าเชื่อถือ',
+ persuade:'เกลี้ยกล่อม',pilot:'ขับขี่(เรือ/เครื่องบิน)',track:'สะกดรอย',sleight:'ซ่อนของ',elecrepair:'ช่างไฟ',electronics:'วิศวะไฟฟ้า',throw:'ขว้าง',
+ library:'ห้องสมุด',charm:'ยั่วยวน'};
+function jaOfCustom(name){
+  for(const [en,ja] of JA7_CUSTOM){if(name===en)return ja;if(name.startsWith(en+' ')||name.startsWith(en+'('))return ja+name.slice(en.length)}
+  return null;
+}
+function botData(){
+  const D=derive(),c=S.chars,m=S.meta,nz=v=>v===''||v==null?null:v;
+  const hp=curVal('hp',D),mp=curVal('mp',D),san=curVal('san',D),lk=curVal('luck',D);
+  const hf=v=>v==null?null:{regular:v,hard:half(v),extreme:fifth(v)};
+  const skills=[],values={},seen={},later=[];
+  S.skills.forEach(s=>{
+    const d=s.custom?null:SKDEF[s.key];
+    const name=skillName(s,false),val=totalOf(s),sp=s.spec?` (${s.spec})`:'';
+    const ja=d?(JA7[s.key]?JA7[s.key]+sp:null):jaOfCustom(s.name||'');
+    let th=d?d.th+sp:(s.th||null);
+    if(!d&&th){const pre=['Art/Craft','Language (Other)','Science','Pilot','Survival','Lore'].find(x=>(s.name||'').startsWith(x)&&(s.name||'').length>x.length);if(pre)th+=s.name.slice(pre.length)}
+    const thg=d&&TH7G[s.key]?TH7G[s.key]+sp:null;
+    const names=[name];[ja,th,thg].forEach(n=>{if(n&&!names.includes(n))names.push(n)});
+    skills.push({id:s.key,name,name_th:th,name_ja:ja,aliases:names,specialty:d&&d.o.spec?nz(s.spec):null,
+      value:val,half:half(val),fifth:fifth(val),base:baseOf(s),occupation_points:s.occ,personal_points:s.pi,improvement_points:s.other,
+      is_occupation_skill:!!s.isOcc,improvement_check:!!s.chk,category:grpOf(s),custom:!!s.custom});
+    let k=name;if(seen[k]){seen[k]++;k=`${name} #${seen[name]}`}else seen[k]=1;
+    values[k]=val;later.push([names.slice(1),val]);
+  });
+  later.forEach(([ns,val])=>ns.forEach(n=>{if(!(n in values))values[n]=val}));
+  const weapons=S.weapons.filter(w=>w.name||w.skill).map(w=>{const s=S.skills.find(x=>x.key===w.skill),t=s?totalOf(s):null;
+    return{name:nz(w.name),skill:s?skillName(s,false):null,skill_id:s?s.key:null,skill_value:t,skill_half:t==null?null:half(t),skill_fifth:t==null?null:fifth(t),
+      damage:nz(w.dmg),damage_bonus:D.db,range:nz(w.range),attacks_per_round:nz(w.atk),ammo:nz(w.ammo),malfunction:nz(w.malf)}});
+  const ch={},chh={};CHARS.forEach(x=>{ch[x.k]=c[x.k];chh[x.k]=hf(c[x.k])});
+  const cr=S.skills.find(s=>s.key==='credit'),occ=OCC[S.occPreset];
+  return{
+    format:'coc-investigator',system:'coc7e',format_version:1,exported_at:new Date().toISOString(),
+    id:S.id,
+    name:nz(m.name),player:nz(m.player),occupation:nz(m.occupation),
+    era:{1920:'1920s',1890:'1890s',modern:'modern'}[m.era]||null,
+    age:m.age,sex:nz(m.sex),residence:nz(m.residence),birthplace:nz(m.birthplace),
+    characteristics:ch,
+    characteristic_levels:chh,
+    derived:{hp_max:D.hp,mp_max:D.mp,san_start:D.san0,san_max:D.maxSan,luck_start:S.luck,damage_bonus:D.db,build:D.build,move:D.mov,
+      dodge:D.dodge,credit_rating:cr?totalOf(cr):null,credit_rating_range:occ?{min:occ.cr[0],max:occ.cr[1]}:null},
+    current:{hp:hp.v,mp:mp.v,san:san.v,luck:lk.v},
+    current_levels:{san:hf(san.v),luck:hf(lk.v)},
+    conditions:{major_wound:!!S.cond.major,unconscious:!!S.cond.uncon,dying:!!S.cond.dying,temporary_insanity:!!S.cond.tempIns,indefinite_insanity:!!S.cond.indefIns},
+    skill_points:{occupation_formula:OCCF[S.occFormula].label,occupation_total:D.occPts,personal_total:D.piPts},
+    skill_values:values,
+    skills,
+    weapons,
+    money:{spending_level:nz(S.money.spending),cash:nz(S.money.cash),assets:nz(S.money.assets)},
+    backstory:{personal_description:nz(S.notes.desc),ideology_beliefs:nz(S.notes.ideology),significant_people:nz(S.notes.people),
+      meaningful_locations:nz(S.notes.locations),treasured_possessions:nz(S.notes.treasured),traits:nz(S.notes.traits),
+      injuries_scars:nz(S.notes.injuries),phobias_manias:nz(S.notes.phobias),arcane_tomes_spells_artifacts:nz(S.notes.arcane),
+      encounters_with_strange_entities:nz(S.notes.encounters),gear_possessions:nz(S.notes.gear),other_notes:nz(S.notes.other)},
+  };
+}
+let botCompact=false;
+function botText(){return botCompact?JSON.stringify(botData()):JSON.stringify(botData(),null,2)}
+$('#bBot').onclick=()=>{
+  saveNow();
+  modal(`<h3>Data สำหรับบอท</h3>
+   <div class="mp-hint">ข้อมูล JSON ที่คำนวณค่าไว้ครบแล้ว (ค่าทักษะรวม ½ ⅕, HP/MP/SAN/Luck, Build, MOV ฯลฯ) · ชื่อ key เป็นภาษาอังกฤษ · ไม่รวมรูปตัวละคร · ส่งไฟล์หรือข้อความนี้ให้บอทได้เลย</div>
+   <div class="botbar">
+     <button class="btn primary" id="botCopy">คัดลอก</button>
+     <button class="btn" id="botDl">ดาวน์โหลด .json</button>
+     <label class="mp-hint" style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="botCompact" ${botCompact?'checked':''}>แบบย่อ (บรรทัดเดียว)</label>
+     <span class="mp-hint" id="botLen"></span>
+   </div>
+   <textarea class="botdata" id="botText" readonly></textarea>`,true);
+  const upd=()=>{const t=botText();$('#botText').value=t;$('#botLen').textContent=`${t.length.toLocaleString()} ตัวอักษร`+(t.length>2000?' · เกิน 2,000 ตัวอักษร (ข้อความ Discord ส่งไม่ได้ ให้แนบเป็นไฟล์)':'')};
+  upd();
+  $('#botCompact').onchange=e=>{botCompact=e.target.checked;upd()};
+  $('#botCopy').onclick=async()=>{const t=$('#botText').value;
+    try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว')}catch(e){const ta=$('#botText');ta.focus();ta.select();try{document.execCommand('copy');toast('คัดลอกแล้ว')}catch(_){toast('คัดลอกไม่ได้ — กด Ctrl+C เอง')}}};
+  $('#botDl').onclick=()=>{const blob=new Blob([botText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(S)+'.bot.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('ดาวน์โหลดแล้ว')};
+};
+
 
 
 /* ================= PHONE LAYOUT (≤680px): one page at a time + bottom menu ================= */
@@ -1620,7 +1715,7 @@ applyTheme();
 const curId=store.get(LS_CUR,null);
 if(curId&&ALL[curId])load(curId);
 else{const list=Object.values(ALL).sort((a,b)=>b.updated-a.updated);if(list.length)load(list[0].id);else{const c=normalize({});ALL[c.id]=c;load(c.id)}}
-window.__coc={get S(){return S},derive,totalOf,baseOf,renderPrint,ALL:()=>ALL};
+window.__coc={get S(){return S},botData,derive,totalOf,baseOf,renderPrint,ALL:()=>ALL};
 })();
 
 </script>

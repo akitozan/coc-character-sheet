@@ -46,11 +46,13 @@ Every value is already calculated, so a bot never needs to know the 6e rules to 
 
 Two views of the same data:
 
-**`skill_values`**: quick lookup, display name → final %.
+**`skill_values`**: name → final %. Every skill is listed under **every name it goes by**, so the bot can look up whichever word the player or scenario uses:
 ```json
-"skill_values": { "Spot Hidden": 84, "Other Language (Latin)": 51, "Handgun": 60, ... }
+"skill_values": { "Spot Hidden": 84, "Sneak": 10, "Stealth": 10, "忍び歩き": 10, "ย่องเบา": 10,
+                  "Other Language (Latin)": 51, "Language (Other) (Latin)": 51, "ほかの言語 (Latin)": 51, ... }
 ```
-Specialties are in brackets. If two skills end up with the same name, the second becomes `"Name #2"`.
+The names are: the name shown on the sheet; the 6e rulebook English name; the Japanese-localization English name; the Japanese (日本語版 6版) name; and both Thai names. Specialties are in brackets after each.
+Shown names always win: an alias never replaces another skill's shown name. If two skills end up with the same shown name, the second becomes `"Name #2"`.
 
 **`skills`**: full detail, one object per skill, in sheet order.
 
@@ -61,6 +63,7 @@ Specialties are in brackets. If two skills end up with the same name, the second
 | `name_th` | string \| null | Thai name in the active localization (null for custom skills) |
 | `name_ja` | string \| null | Japanese name, e.g. `"忍び歩き"` (null for custom skills) |
 | `name_rulebook` | string \| null | English 6e rulebook name, e.g. `"Sneak"`, the same in both localizations |
+| `aliases` | string[] | every name the skill goes by (all of them are keys in `skill_values`), `name` first |
 | `specialty` | string \| null | for Art, Craft, Other/Own Language, Pilot |
 | `value` | int | final % (base + all points) |
 | `base` | int | |
@@ -83,7 +86,7 @@ Matching tip: match on `id` for built-in skills (never changes); match on lower-
 | `fist` | Fist/Punch | Brawl (Fist) | こぶし（パンチ） |
 | `otherlang` | Other Language | Language (Other) | ほかの言語 |
 
-`skill_values` keys follow `name`, so the same skill can appear as `"Sneak"` or `"Stealth"` depending on the switch. A bot that must handle both should read `skills[]` and match on `id`.
+Because `skill_values` holds every name, lookups work the same whichever localization the player used. `id` is still the safest match for built-in skills.
 The Japanese list also has two extra skills, `meteorology` (気象学) and `engineering` (工学), base 1%.
 
 ## Weapons
@@ -107,4 +110,4 @@ The Japanese list also has two extra skills, `meteorology` (気象学) and `engi
 
 ## Size
 
-A full character is about 26 KB pretty-printed and 18 KB compact. That is above Discord's 2,000-character message limit, so send it to the bot as a file attachment.
+A full character is about 40 KB pretty-printed and 28 KB compact. That is above Discord's 2,000-character message limit, so send it to the bot as a file attachment.
