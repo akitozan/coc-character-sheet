@@ -886,7 +886,9 @@ function renderTray(){
   const free=S.rollPool.filter(c=>!c.used).length;
   $('#trayHint').innerHTML=selChip!=null&&S.rollPool[selChip]?`เลือกค่า <b>${S.rollPool[selChip].v}</b> แล้ว → คลิกช่องค่าสถานะที่มีกรอบประ`:free?`เหลือ ${free} ค่าที่ยังไม่ได้วาง · คลิกตัวเลข แล้วคลิกช่อง (หรือลากไปวาง) · คลิกค่าที่วางแล้วเพื่อย้าย`:'✓ วางครบทุกค่าแล้ว · คลิกค่าที่วางแล้วเพื่อย้ายช่อง';
 }
-function syncCharInputs(){CHARS.forEach(x=>{const el=$(`[data-char="${x.k}"]`);if(el&&document.activeElement!==el)el.value=S.chars[x.k]??''})}
+// update a stat box unless the user is mid-typing the same number in it
+const setBox=(el,v)=>{if(!el)return;const want=v==null?'':String(v);if(el.value===want)return;if(document.activeElement===el&&intN(el.value)===(v??null))return;el.value=want};
+function syncCharInputs(){CHARS.forEach(x=>setBox($(`[data-char="${x.k}"]`),S.chars[x.k]))}
 function assignChip(i,k){
   const c=S.rollPool[i];if(!c)return;
   if(!canAssign(i,k)){const g=RGROUPS.find(g=>g.g===c.g);toast(`ค่าจาก ${g.f} ใส่ได้เฉพาะ ${g.stats.join(', ')} (หรือติ๊ก "วางช่องไหนก็ได้")`,3200);return}
