@@ -315,6 +315,12 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .lk-num b{font-size:18px;line-height:1.2}
 .lk-num.tot{background:var(--accent);color:#fff}.lk-num.tot small{color:rgba(255,255,255,.8)}
 .lk-op{color:var(--muted);font-weight:700}
+.lk-in{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lk-in small{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;height:20px}
+.lk-in input.n{width:58px;text-align:center;padding:4px;font-weight:600}
+.lk-in input.n.has{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.lk-in input:disabled{background:transparent;border-color:var(--line2)}
+.lk-in .occ{width:20px;height:20px;font-size:12px}
 .brand .bshort{display:none}
 @media (max-width:1250px){.brand .bfull{display:none}.brand .bshort{display:inline}#saveState{display:none}header.top .btn{padding:6px 7px}header.top{gap:6px}header.top select{min-width:110px;max-width:180px}}
 @media (max-width:980px){header.top{position:static;flex-wrap:wrap;height:auto;padding:8px 12px}.skheads{top:0}aside.side{top:10px}section.card{scroll-margin-top:10px}}
@@ -359,6 +365,32 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   input,select,textarea{font-size:16px}
   .skrow input.n,.skrow input.spec{font-size:15px}
 }
+
+/* ===== phone pages + bottom menu ===== */
+#mNav,#mMenu,.mnext,#mPts{display:none}
+@media (max-width:680px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  #mNav{display:flex;gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.07);padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
+  #mNav button{flex:1;border:none;background:none;padding:11px 2px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);border-radius:8px}
+  #mNav button.on{background:var(--accent);color:#fff}
+  main>section.card{display:none}
+  body.mt-info #s-info,body.mt-chars #s-chars,body.mt-skills #s-skills,body.mt-play #s-status,body.mt-play #s-weapons,body.mt-notes #s-notes{display:block}
+  aside.side{display:none}
+  body.mt-info aside.side{display:flex}
+  aside .p-pts,aside .p-nav{display:none}
+  .mnext{display:flex;justify-content:flex-end;margin-top:18px}
+  .mnext .btn{padding:10px 18px}
+  #mPts{display:flex;gap:14px;justify-content:center;position:sticky;top:0;z-index:7;background:var(--accent);color:#fff;border-radius:8px;padding:8px 10px;margin:0 0 6px;font-size:13.5px}
+  #mPts b{font-size:16px}
+  #mPts .over b{color:#ffb4ab}
+  .skheads{top:44px}
+  #mMenu{display:inline-block}
+  header.top>.btn:not(#mMenu),header.top .sep{display:none}
+  header.top.menu-open>.btn:not(#mMenu){display:inline-block}
+  header.top select{flex:1 1 120px;order:0;min-width:0}
+  header.top .brand small{display:none}
+  #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -402,7 +434,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       </div>
       <div class="lochint" id="locHint" style="display:none">โหมดนี้เปลี่ยนเฉพาะชื่อทักษะ (อังกฤษ / 日本語 / ไทย โดยอ้างอิงคำแปลจาก noelrune) และเพิ่ม Meteorology กับ Engineering · ค่าเริ่มต้นยังใช้ตามหนังสือกฎ 6 版 เหมือนเดิม</div>
     </div>
-    <div class="panel">
+    <div class="panel p-pts">
       <h4>แต้มทักษะ</h4>
       <div class="pts" id="ptsOcc">
         <div class="row"><span class="lbl">อาชีพ</span><span class="left" id="occLeft">—</span></div>
@@ -424,7 +456,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <h4>ตรวจสอบ</h4>
       <ul id="warnList"></ul>
     </div>
-    <div class="panel">
+    <div class="panel p-nav">
       <h4>ไปที่</h4>
       <nav class="toc">
         <a href="#s-info">1. ข้อมูลตัวละคร</a>
@@ -739,7 +771,7 @@ function applyLoc(){
 const skillOrder=list=>list.slice().sort((a,b)=>{const ga=a.s.custom?1:0,gb=b.s.custom?1:0;if(ga!==gb)return ga-gb;if(a.s.custom)return 0;
   return SKDEF[a.s.key].en.localeCompare(SKDEF[b.s.key].en,'en',{sensitivity:'base'})});
 const showSkill=(s,era)=>{if(s.custom)return true;const d=SKDEF[s.key],has=s.occ||s.pi||s.other;
-  if(d.o.luckopt)return !!(S&&S.luckOn);
+  if(d.o.luckopt)return false;
   if(d.o.modern&&era!=='modern'&&!has)return false;if(d.o.jp&&LOC!=='ja'&&!has)return false;return true};
 
 /* ================= MODEL ================= */
@@ -861,7 +893,7 @@ window.addEventListener('beforeunload',()=>{if(S)saveNow()});
 function renderAll(){
   $$('[data-bind]').forEach(el=>{const [a,b]=el.dataset.bind.split('.');const v=S[a][b];el.value=v==null?'':v});
   $$('[data-pool]').forEach(x=>{const v=S.skillPools[x.dataset.pool];x.value=v==null?'':v});
-  selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();
+  selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();renderLuckBox();
   $('#occPreset').value=S.occPreset||'';
   refresh();
 }
@@ -927,7 +959,7 @@ function clampSkill(i,f){
   if(f!=='other'){const m=D.cap-(baseOf(s)+(f==='occ'?s.pi:s.occ));if(m<max){max=m;why=`เพดาน ${D.cap}%`}}
   if(s.key==='mythos'&&f!=='other'){max=0;why='ลงแต้มสร้างตัวละครใน Cthulhu Mythos ไม่ได้'}
   max=Math.max(0,max);
-  if(v>max){s[f]=max;const el=$(`.skrow[data-i="${i}"] [data-f="${f}"]`);if(el)el.value=max||'';toast(`${skillName(s,false)}: ปรับเป็น ${max} (${why})`,3000);touch();refresh()}
+  if(v>max){s[f]=max;const el=$(`input[data-f="${f}"][data-i="${i}"]`);if(el)el.value=max||'';toast(`${skillName(s,false)}: ปรับเป็น ${max} (${why})`,3000);touch();refresh()}
 }
 const poolUsed=()=>CHARS.reduce((t,x)=>t+(S.chars[x.k]||0),0);
 function stepPoints(k,d){
@@ -1064,7 +1096,7 @@ function refresh(){
     if(age>=50){const p=Math.floor((age-40)/10);ab+=` · อายุเกิน 40: −1 จาก STR/CON/DEX/APP รวม ${p} แต้ม (ตามที่ KP กำหนด)`}
   }
   $('#ageBox').innerHTML=ab;
-  renderLuckBox();
+  updateLuckBox();
   // points
   let occU=0,piU=0;S.skills.forEach(s=>{occU+=s.occ;piU+=s.pi});
   let otU=0;S.skills.forEach(s=>{otU+=s.other});
@@ -1108,11 +1140,25 @@ function refresh(){
   renderWarnings(D,occU,piU);
 }
 function renderLuckBox(){
-  const sk=S.skills.find(s=>s.key==='luck'),pow=S.chars.POW,base=pow==null?null:pow*5;
-  const added=sk?sk.occ+sk.pi+sk.other:0;
-  let info='<span class="lk-off">ปกติ Luck = POW×5 (ลงแต้มไม่ได้) · บางซีนาริโอ 6e อนุญาตให้ลงแต้มทักษะใน Luck ได้</span>';
-  if(S.luckOn)info=`<span class="lk-num"><small>ฐาน POW×5</small><b>${base??'—'}</b></span><span class="lk-op">+</span><span class="lk-num"><small>แต้มที่อัป</small><b>${added}</b></span><span class="lk-op">=</span><span class="lk-num tot"><small>Luck รวม</small><b>${base==null?'—':base+added}</b></span><button class="btn sm" id="luckGo">ลงแต้มที่ตารางทักษะ →</button>`;
-  $('#luckBox').innerHTML=`<label class="lk-sw"><input type="checkbox" id="luckOn" ${S.luckOn?'checked':''}><span><b>LUC</b> · Luck <span style="color:var(--muted)">โชค</span> — เปิดให้อัป Luck ได้</span></label><div class="lk-info">${info}</div>`;
+  const i=S.skills.findIndex(s=>s.key==='luck'),sk=S.skills[i];
+  const top=`<label class="lk-sw"><input type="checkbox" id="luckOn" ${S.luckOn?'checked':''}><span><b>LUC</b> · Luck <span style="color:var(--muted)">โชค</span> — เปิดให้อัป Luck ได้</span></label>`;
+  let info='<div class="lk-info"><span class="lk-off">ปกติ Luck = POW×5 (ลงแต้มไม่ได้) · บางซีนาริโอ 6e อนุญาตให้ลงแต้มทักษะใน Luck ได้</span></div>';
+  if(S.luckOn&&sk)info=`<div class="lk-info">
+    <span class="lk-num"><small>ฐาน POW×5</small><b id="lkBase">—</b></span><span class="lk-op">+</span>
+    <span class="lk-in"><small><button class="occ" data-occ="${i}" title="ใช้แต้มอาชีพกับ Luck (กดเพื่อเปิด/ปิด)">☆</button>อาชีพ</small><input class="n num" data-f="occ" data-i="${i}" inputmode="numeric"></span>
+    <span class="lk-in"><small>ส่วนตัว</small><input class="n num" data-f="pi" data-i="${i}" inputmode="numeric"></span>
+    <span class="lk-in"><small>+เพิ่ม</small><input class="n num" data-f="other" data-i="${i}" inputmode="numeric"></span>
+    <span class="lk-op">=</span><span class="lk-num tot"><small>Luck รวม</small><b id="lkTot">—</b></span></div>`;
+  $('#luckBox').innerHTML=top+info;updateLuckBox();
+}
+function updateLuckBox(){
+  if(!S.luckOn)return;const i=S.skills.findIndex(s=>s.key==='luck'),sk=S.skills[i];if(!sk)return;
+  const base=S.chars.POW==null?null:S.chars.POW*5;
+  const b=$('#lkBase');if(b)b.textContent=base??'—';
+  const t=$('#lkTot');if(t)t.textContent=base==null?'—':base+sk.occ+sk.pi+sk.other;
+  const ob=$('#luckBox .occ');if(ob){ob.classList.toggle('on',sk.isOcc);ob.textContent=sk.isOcc?'★':'☆'}
+  $$('#luckBox input.n').forEach(x=>{const f=x.dataset.f;if(document.activeElement!==x)x.value=sk[f]||'';x.classList.toggle('has',sk[f]>0);
+    if(f==='occ'){x.disabled=!sk.isOcc;x.placeholder=sk.isOcc?'':'—'}});
 }
 function setPts(k,used,tot){
   const box=$('#pts'+k[0].toUpperCase()+k.slice(1)),has=tot!=null,left=has?tot-used:null;
@@ -1121,6 +1167,7 @@ function setPts(k,used,tot){
   box.classList.toggle('over',has&&left<0);box.classList.toggle('done',has&&tot>0&&left===0);
 }
 function renderWarnings(D,occU,piU){
+  updMPts();
   const W=[],c=S.chars;
   const miss=CHARS.filter(x=>c[x.k]==null).map(x=>x.k);
   if(miss.length)W.push(['','ยังไม่กรอก: '+miss.join(', ')]);
@@ -1191,8 +1238,8 @@ document.addEventListener('change',e=>{
       if(!confirm(`ปิดการอัป Luck? แต้มที่ลงไว้ใน Luck (${sk.occ+sk.pi+sk.other}) จะถูกคืน`)){el.checked=true;return}
       sk.occ=sk.pi=sk.other=0;sk.isOcc=false;sk.chk=false;
     }
-    S.luckOn=el.checked;renderSkills();renderWeapons();touch();refresh();
-    if(S.luckOn)toast('เพิ่มแถว Luck (LUC) ในตารางทักษะแล้ว');return}
+    S.luckOn=el.checked;renderLuckBox();touch();refresh();
+    if(S.luckOn)toast('ลงแต้มใน Luck ได้ในกล่อง LUC เลย');return}
   if(el.id==='freeAssign'){S.freeAssign=el.checked;
     if(!el.checked)S.rollPool.forEach(c=>{if(c.used&&statGroup(c.used)!==c.g){S.chars[c.used]=null;c.used=null}});
     selChip=null;syncCharInputs();touch();refresh();return}
@@ -1233,8 +1280,8 @@ document.addEventListener('click',e=>{
   if(ds.roll){const x=CHARS.find(c=>c.k===ds.roll);S.chars[x.k]=roll(x.n,x.s)+x.a;syncCharInputs();touch();refresh();return}
   if(ds.occ!=null&&ds.occ!==''){
     const s=S.skills[+ds.occ];s.isOcc=!s.isOcc;
-    if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s)}`);s.occ=0;$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).value=''}
-    if(s.isOcc)setTimeout(()=>$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).focus(),0);
+    if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s)}`);s.occ=0;$(`input[data-f="occ"][data-i="${ds.occ}"]`).value=''}
+    if(s.isOcc)setTimeout(()=>$(`input[data-f="occ"][data-i="${ds.occ}"]`).focus(),0);
     touch();refresh();return;
   }
   if(ds.delsk){const i=+ds.delsk,s=S.skills[i];if((s.occ||s.pi||s.other)&&!confirm(`ลบทักษะ "${skillName(s)}" ?`))return;
@@ -1325,8 +1372,8 @@ $('#portraitFile').onchange=e=>{
 };
 
 // character management
-$('#charSel').onchange=e=>load(e.target.value);
-$('#bNew').onclick=()=>{saveNow();const c=normalize({});ALL[c.id]=c;load(c.id);window.scrollTo(0,0);toast('สร้างตัวละครใหม่แล้ว')};
+$('#charSel').onchange=e=>{load(e.target.value);setMTab('info')};
+$('#bNew').onclick=()=>{saveNow();const c=normalize({});ALL[c.id]=c;load(c.id);setMTab('info');window.scrollTo(0,0);toast('สร้างตัวละครใหม่แล้ว')};
 $('#bDup').onclick=()=>{saveNow();const c=normalize(JSON.parse(JSON.stringify(S)));c.id=uid();c.created=c.updated=Date.now();c.meta.name=(c.meta.name||'ตัวละคร')+' (สำเนา)';ALL[c.id]=c;load(c.id);toast('ทำสำเนาแล้ว')};
 $('#bDel').onclick=()=>{
   if(!confirm(`ลบ "${S.meta.name||'(ยังไม่ตั้งชื่อ)'}" ถาวร? (แนะนำให้ส่งออกไฟล์เก็บไว้ก่อน)`))return;
@@ -1464,9 +1511,6 @@ async function exportPNG(){
   }finally{btn.disabled=false;btn.textContent=old}
 }
 $('#bPng').onclick=exportPNG;
-document.addEventListener('click',e=>{if(e.target.id!=='luckGo')return;const i=S.skills.findIndex(s=>s.key==='luck');
-  $('#skFilter').value='';$('#skOnlyUsed').checked=false;applyFilter();
-  const inp=$(`.skrow[data-i="${i}"] [data-f="pi"]`);if(inp){inp.scrollIntoView({block:'center'});inp.focus()}});
 $('#locTabs').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b||b.dataset.loc===LOC)return;
   LOC=b.dataset.loc;store.set(LS_LOC,LOC);applyLoc();renderChars();renderSkills();renderWeapons();refresh();
   toast(LOC==='ja'?'ใช้ชื่อทักษะแบบ Japanese Localization':'ใช้ชื่อทักษะตามหนังสือภาษาอังกฤษ')});
@@ -1478,6 +1522,7 @@ function botData(){
   const hp=curVal('hp',D),mp=curVal('mp',D),san=curVal('san',D);
   const skills=[],values={},seen={};
   S.skills.forEach(s=>{
+    if(s.key==='luck')return; // reported in derived.luck / luck_points
     const d=s.custom?null:SKDEF[s.key];
     const name=skillName(s,false);
     const cat=s.custom?'general':(d.o.grp||'general');
@@ -1493,7 +1538,7 @@ function botData(){
       range:nz(w.range),attacks_per_round:nz(w.atk),ammo:nz(w.ammo),malfunction:nz(w.malf),hp:nz(w.hp)}});
   const x5={};CHARS.forEach(x=>{x5[x.k]=c[x.k]==null?null:c[x.k]*5});
   return{
-    format:'coc-investigator',system:'coc6e',format_version:1,exported_at:new Date().toISOString(),localization:LOC==='ja'?'japanese':'english',luck_upgradable:!!S.luckOn,
+    format:'coc-investigator',system:'coc6e',format_version:1,exported_at:new Date().toISOString(),localization:LOC==='ja'?'japanese':'english',luck_upgradable:!!S.luckOn,luck_points:(()=>{const l=S.skills.find(s=>s.key==='luck');return S.luckOn&&l?{occupation:l.occ,personal:l.pi,improvement:l.other}:null})(),
     id:S.id,
     name:nz(m.name),player:nz(m.player),occupation:nz(m.occupation),
     era:{1920:'1920s',1890:'1890s',modern:'modern'}[m.era]||null,
@@ -1535,6 +1580,37 @@ $('#bBot').onclick=()=>{
 function doPrint(){saveNow();renderPrint();setTimeout(()=>window.print(),50)}
 $('#bPrint').onclick=()=>{doPrint();toast('ในหน้าต่างพิมพ์ เลือกปลายทาง "บันทึกเป็น PDF" (Save as PDF)',4000)};
 window.addEventListener('beforeprint',()=>{if(S)renderPrint()});
+
+
+/* ================= PHONE LAYOUT (≤680px): one page at a time + bottom menu ================= */
+const MTABS=[['info','ข้อมูล',['s-info']],['chars','ค่าสถานะ',['s-chars']],['skills','ทักษะ',['s-skills']],['play','ระหว่างเล่น',['s-status','s-weapons']],['notes','บันทึก',['s-notes']]];
+function setMTab(t,scroll){
+  if(!MTABS.some(x=>x[0]===t))t='info';
+  MTABS.forEach(([k])=>document.body.classList.toggle('mt-'+k,k===t));
+  $$('#mNav [data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));
+  try{sessionStorage.setItem('coc.mtab',t)}catch(e){}
+  if(scroll!==false)window.scrollTo(0,0);
+}
+function updMPts(){
+  const el=$('#mPts');if(!el)return;
+  const part=(id,lbl)=>{const box=$('#pts'+id),v=$('#'+id.toLowerCase()+'Left').textContent;return `<span class="${box&&box.classList.contains('over')?'over':''}">${lbl} เหลือ <b>${v}</b></span>`};
+  el.innerHTML=part('Occ','อาชีพ')+part('Pi','ส่วนตัว');
+}
+(function(){
+  const nav=document.createElement('nav');nav.id='mNav';
+  nav.innerHTML=MTABS.map(([k,l])=>`<button data-mt="${k}">${l}</button>`).join('');
+  document.body.appendChild(nav);
+  MTABS.forEach(([k],i)=>{const nx=MTABS[i+1];if(!nx)return;const sec=$('#'+MTABS[i][2].slice(-1)[0]);if(!sec)return;
+    const d=document.createElement('div');d.className='mnext';d.innerHTML=`<button class="btn primary" data-mt="${nx[0]}">ถัดไป: ${nx[1]} →</button>`;sec.appendChild(d)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)setMTab(b.dataset.mt)});
+  const hdr=$('header.top'),mb=document.createElement('button');mb.className='btn';mb.id='mMenu';mb.textContent='☰ เมนู';
+  hdr.insertBefore(mb,$('#bNew'));
+  mb.addEventListener('click',e=>{e.stopPropagation();hdr.classList.toggle('menu-open')});
+  hdr.addEventListener('click',e=>{const b=e.target.closest('.btn');if(b&&b.id!=='mMenu'&&b.id!=='bTheme')hdr.classList.remove('menu-open')});
+  const mp=document.createElement('div');mp.id='mPts';const sk=$('#s-skills');sk.insertBefore(mp,sk.querySelector('.skheads'));
+  let t='info';try{t=sessionStorage.getItem('coc.mtab')||'info'}catch(e){}
+  setMTab(t,false);
+})();
 
 /* ================= INIT ================= */
 applyLoc();

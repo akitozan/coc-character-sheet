@@ -306,6 +306,22 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .loctabs button.on small{color:rgba(255,255,255,.8)}
 .lochint{margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
 .ja{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',var(--font)}
+.luckbox{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lk-sw{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.lk-sw input{width:17px;height:17px;accent-color:var(--accent)}
+.lk-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;font-size:13px}
+.lk-off{color:var(--muted);font-size:12.5px}
+.lk-num{display:flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:6px;padding:3px 12px;min-width:74px}
+.lk-num small{font-size:11px;color:var(--muted)}
+.lk-num b{font-size:18px;line-height:1.2}
+.lk-num.tot{background:var(--accent);color:#fff}.lk-num.tot small{color:rgba(255,255,255,.8)}
+.lk-op{color:var(--muted);font-weight:700}
+.lk-in{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lk-in small{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;height:20px}
+.lk-in input.n{width:58px;text-align:center;padding:4px;font-weight:600}
+.lk-in input.n.has{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.lk-in input:disabled{background:transparent;border-color:var(--line2)}
+.lk-in .occ{width:20px;height:20px;font-size:12px}
 .brand .bshort{display:none}
 @media (max-width:1250px){.brand .bfull{display:none}.brand .bshort{display:inline}#saveState{display:none}header.top .btn{padding:6px 7px}header.top{gap:6px}header.top select{min-width:110px;max-width:180px}}
 @media (max-width:980px){header.top{position:static;flex-wrap:wrap;height:auto;padding:8px 12px}.skheads{top:0}aside.side{top:10px}section.card{scroll-margin-top:10px}}
@@ -349,6 +365,32 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   .botdata{height:40vh}
   input,select,textarea{font-size:16px}
   .skrow input.n,.skrow input.spec{font-size:15px}
+}
+
+/* ===== phone pages + bottom menu ===== */
+#mNav,#mMenu,.mnext,#mPts{display:none}
+@media (max-width:680px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  #mNav{display:flex;gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.07);padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
+  #mNav button{flex:1;border:none;background:none;padding:11px 2px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);border-radius:8px}
+  #mNav button.on{background:var(--accent);color:#fff}
+  main>section.card{display:none}
+  body.mt-info #s-info,body.mt-chars #s-chars,body.mt-skills #s-skills,body.mt-play #s-status,body.mt-play #s-weapons,body.mt-notes #s-notes{display:block}
+  aside.side{display:none}
+  body.mt-info aside.side{display:flex}
+  aside .p-pts,aside .p-nav{display:none}
+  .mnext{display:flex;justify-content:flex-end;margin-top:18px}
+  .mnext .btn{padding:10px 18px}
+  #mPts{display:flex;gap:14px;justify-content:center;position:sticky;top:0;z-index:7;background:var(--accent);color:#fff;border-radius:8px;padding:8px 10px;margin:0 0 6px;font-size:13.5px}
+  #mPts b{font-size:16px}
+  #mPts .over b{color:#ffb4ab}
+  .skheads{top:44px}
+  #mMenu{display:inline-block}
+  header.top>.btn:not(#mMenu),header.top .sep{display:none}
+  header.top.menu-open>.btn:not(#mMenu){display:inline-block}
+  header.top select{flex:1 1 120px;order:0;min-width:0}
+  header.top .brand small{display:none}
+  #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 
 /* ===== 7e overrides ===== */
@@ -430,7 +472,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 
 <div class="layout">
   <aside class="side">
-    <div class="panel">
+    <div class="panel p-pts">
       <h4>แต้มทักษะ</h4>
       <div class="pts" id="ptsOcc">
         <div class="row"><span class="lbl">อาชีพ</span><span class="left" id="occLeft">—</span></div>
@@ -452,7 +494,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <h4>ตรวจสอบ</h4>
       <ul id="warnList"></ul>
     </div>
-    <div class="panel">
+    <div class="panel p-nav">
       <h4>ไปที่</h4>
       <nav class="toc">
         <a href="#s-info">1. ข้อมูลตัวละคร</a>
@@ -960,7 +1002,7 @@ function clampSkill(i,f){
   if(f!=='other'){const m=D.cap-(baseOf(s)+(f==='occ'?s.pi:s.occ));if(m<max){max=m;why=`เพดาน ${D.cap}%`}}
   if(s.key==='mythos'&&f!=='other'){max=0;why='ลงแต้มสร้างตัวละครใน Cthulhu Mythos ไม่ได้'}
   max=Math.max(0,max);
-  if(v>max){s[f]=max;const el=$(`.skrow[data-i="${i}"] [data-f="${f}"]`);if(el)el.value=max||'';toast(`${skillName(s,false)}: ปรับเป็น ${max} (${why})`,3000);touch();refresh()}
+  if(v>max){s[f]=max;const el=$(`input[data-f="${f}"][data-i="${i}"]`);if(el)el.value=max||'';toast(`${skillName(s,false)}: ปรับเป็น ${max} (${why})`,3000);touch();refresh()}
 }
 function renderStatus(){
   const T=[['hp','HP','พลังชีวิต'],['mp','MP','พลังเวท'],['san','SAN','สติ'],['luck','Luck','โชค']];
@@ -1136,6 +1178,7 @@ function setPts(k,used,tot){
   box.classList.toggle('over',has&&left<0);box.classList.toggle('done',has&&tot>0&&left===0);
 }
 function renderWarnings(D,occU,piU,otU){
+  updMPts();
   const W=[],c=S.chars;
   const miss=CHARS.filter(x=>c[x.k]==null).map(x=>x.k);
   if(miss.length)W.push(['','ยังไม่กรอก: '+miss.join(', ')]);
@@ -1290,8 +1333,8 @@ document.addEventListener('click',e=>{
   if(ds.occ!=null&&ds.occ!==''){
     const s=S.skills[+ds.occ];if(s.key==='credit'){toast('Credit Rating ใช้แต้มอาชีพได้เสมอตามกฎ 7e');return}
     s.isOcc=!s.isOcc;
-    if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s,false)}`);s.occ=0;$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).value=''}
-    if(s.isOcc)setTimeout(()=>$(`.skrow[data-i="${ds.occ}"] [data-f="occ"]`).focus(),0);
+    if(!s.isOcc&&s.occ){toast(`คืนแต้มอาชีพ ${s.occ} แต้มจาก ${skillName(s,false)}`);s.occ=0;$(`input[data-f="occ"][data-i="${ds.occ}"]`).value=''}
+    if(s.isOcc)setTimeout(()=>$(`input[data-f="occ"][data-i="${ds.occ}"]`).focus(),0);
     touch();refresh();return;
   }
   if(ds.delsk){const i=+ds.delsk,s=S.skills[i];if((s.occ||s.pi||s.other)&&!confirm(`ลบทักษะ "${skillName(s,false)}" ?`))return;
@@ -1389,8 +1432,8 @@ $('#portraitFile').onchange=e=>{
 };
 
 // character management
-$('#charSel').onchange=e=>load(e.target.value);
-$('#bNew').onclick=()=>{saveNow();const c=normalize({});ALL[c.id]=c;load(c.id);window.scrollTo(0,0);toast('สร้างตัวละครใหม่แล้ว')};
+$('#charSel').onchange=e=>{load(e.target.value);setMTab('info')};
+$('#bNew').onclick=()=>{saveNow();const c=normalize({});ALL[c.id]=c;load(c.id);setMTab('info');window.scrollTo(0,0);toast('สร้างตัวละครใหม่แล้ว')};
 $('#bDup').onclick=()=>{saveNow();const c=normalize(JSON.parse(JSON.stringify(S)));c.id=uid();c.created=c.updated=Date.now();c.meta.name=(c.meta.name||'ตัวละคร')+' (สำเนา)';ALL[c.id]=c;load(c.id);toast('ทำสำเนาแล้ว')};
 $('#bDel').onclick=()=>{
   if(!confirm(`ลบ "${S.meta.name||'(ยังไม่ตั้งชื่อ)'}" ถาวร? (แนะนำให้ส่งออกไฟล์เก็บไว้ก่อน)`))return;
@@ -1535,6 +1578,37 @@ async function exportPNG(){
   }finally{btn.disabled=false;btn.textContent=old}
 }
 $('#bPng').onclick=exportPNG;
+
+
+/* ================= PHONE LAYOUT (≤680px): one page at a time + bottom menu ================= */
+const MTABS=[['info','ข้อมูล',['s-info']],['chars','ค่าสถานะ',['s-chars']],['skills','ทักษะ',['s-skills']],['play','ระหว่างเล่น',['s-status','s-weapons']],['notes','บันทึก',['s-notes']]];
+function setMTab(t,scroll){
+  if(!MTABS.some(x=>x[0]===t))t='info';
+  MTABS.forEach(([k])=>document.body.classList.toggle('mt-'+k,k===t));
+  $$('#mNav [data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));
+  try{sessionStorage.setItem('coc.mtab',t)}catch(e){}
+  if(scroll!==false)window.scrollTo(0,0);
+}
+function updMPts(){
+  const el=$('#mPts');if(!el)return;
+  const part=(id,lbl)=>{const box=$('#pts'+id),v=$('#'+id.toLowerCase()+'Left').textContent;return `<span class="${box&&box.classList.contains('over')?'over':''}">${lbl} เหลือ <b>${v}</b></span>`};
+  el.innerHTML=part('Occ','อาชีพ')+part('Pi','ส่วนตัว');
+}
+(function(){
+  const nav=document.createElement('nav');nav.id='mNav';
+  nav.innerHTML=MTABS.map(([k,l])=>`<button data-mt="${k}">${l}</button>`).join('');
+  document.body.appendChild(nav);
+  MTABS.forEach(([k],i)=>{const nx=MTABS[i+1];if(!nx)return;const sec=$('#'+MTABS[i][2].slice(-1)[0]);if(!sec)return;
+    const d=document.createElement('div');d.className='mnext';d.innerHTML=`<button class="btn primary" data-mt="${nx[0]}">ถัดไป: ${nx[1]} →</button>`;sec.appendChild(d)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)setMTab(b.dataset.mt)});
+  const hdr=$('header.top'),mb=document.createElement('button');mb.className='btn';mb.id='mMenu';mb.textContent='☰ เมนู';
+  hdr.insertBefore(mb,$('#bNew'));
+  mb.addEventListener('click',e=>{e.stopPropagation();hdr.classList.toggle('menu-open')});
+  hdr.addEventListener('click',e=>{const b=e.target.closest('.btn');if(b&&b.id!=='mMenu'&&b.id!=='bTheme')hdr.classList.remove('menu-open')});
+  const mp=document.createElement('div');mp.id='mPts';const sk=$('#s-skills');sk.insertBefore(mp,sk.querySelector('.skheads'));
+  let t='info';try{t=sessionStorage.getItem('coc.mtab')||'info'}catch(e){}
+  setMTab(t,false);
+})();
 
 /* ================= INIT ================= */
 applyTheme();
