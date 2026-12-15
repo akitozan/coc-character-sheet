@@ -427,6 +427,16 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .pickcat b{font-size:15px}.pickcat small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 #occPickBtn{display:none}
 @media (max-width:680px){#occCat{display:none}#occPickBtn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;font-size:15px;text-align:left}}
+
+.thb{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;min-height:0}
+.thb:empty{display:none}
+#thbNote{margin:-6px 0 12px;font-size:12px}
+.pbg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.pbg input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+@media (max-width:680px){
+  .skrow .nm{flex-wrap:wrap;row-gap:0}
+  .skrow .nm small{display:block!important;order:5;flex-basis:100%;font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -530,6 +540,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
             <button class="btn sm rm" id="portraitRm">ลบรูป</button>
           </div>
           <input type="file" id="portraitFile" accept="image/*" hidden>
+          <div class="pbg"><span>สีพื้นหลังรูป</span><input type="color" id="portraitBg" value="#ffffff" title="สำหรับรูปพื้นหลังใส"><button class="btn sm ghost" id="portraitBgClr" type="button">ไม่ใส่สี</button></div>
         </div>
       </div>
       <datalist id="occList"></datalist>
@@ -629,6 +640,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
         <div class="f"><label>ทรัพย์สิน</label><input data-bind="money.property"></div>
         <div class="f"><label>อสังหาริมทรัพย์</label><input data-bind="money.realestate"></div>
       </div>
+      <p class="hint" id="thbNote"></p>
       <div class="grid2">
         <div class="f"><label>รูปลักษณ์ / บุคลิก</label><textarea data-bind="notes.desc"></textarea></div>
         <div class="f"><label>ประวัติความเป็นมา</label><textarea data-bind="notes.history"></textarea></div>
@@ -901,6 +913,33 @@ function statLevel(k,v){
   if(v<=15)return['ต่ำมาก','lv-lo'];if(v<35)return['ต่ำ','lv-lo'];if(v<65)return['มาตรฐาน','lv-mid'];if(v<90)return['สูง','lv-hi'];return['สูงมาก','lv-hi'];
 }
 function updLevels(){CHARS.forEach(x=>{const el=$(`[data-lv="${x.k}"]`);if(!el)return;const l=statLevel(x.k,S.chars[x.k]);el.textContent=l?l[0]:'';el.className='lv '+(l?l[1]:'')})}
+
+/* ---- rough Thai-baht equivalent for money fields ----
+   US CPI: 1920s $1 ≈ $19 today, 1890s $1 ≈ $37 today; $1 ≈ 33.5 THB (Dec 2026). Very rough, for feel only. */
+const THB_RATE={1920:640,1890:1250,modern:33.5,other:33.5};
+function thbOf(txt){
+  const m=String(txt||'').replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(k|m|ล้าน|พัน)?/i);if(!m)return null;
+  let n=parseFloat(m[1]);const u=(m[2]||'').toLowerCase();if(u==='k'||u==='พัน')n*=1e3;if(u==='m'||u==='ล้าน')n*=1e6;
+  return n*(THB_RATE[S.meta.era]||640);
+}
+function fmtTHB(b){
+  if(b>=1e6)return '≈ '+(+(b/1e6).toPrecision(3)).toLocaleString()+' ล้านบาท';
+  const r=b>=100?+b.toPrecision(2):Math.round(b);return '≈ '+r.toLocaleString()+' บาท';
+}
+function updThb(){
+  $$('input[data-bind^="money."]').forEach(el=>{
+    if(el.closest('#print'))return;
+    let s=el.nextElementSibling;if(!s||!s.classList.contains('thb')){s=document.createElement('small');s.className='thb';el.after(s)}
+    const b=thbOf(el.value);s.textContent=b==null?'':fmtTHB(b);
+  });
+  const n=$('#thbNote');if(n){const e=S.meta.era;
+    n.textContent=e==='1890'?'ตัวเลข ≈ บาท คิดคร่าวๆ: เงิน 1890s $1 ≈ $37 ปัจจุบัน ≈ 1,250 บาท':
+      e==='modern'?'ตัวเลข ≈ บาท คิดคร่าวๆ: $1 ≈ 33.5 บาท (ธ.ค. 2026)':
+      e==='other'?'ตัวเลข ≈ บาท คิดคร่าวๆ ด้วยค่าเงินปัจจุบัน $1 ≈ 33.5 บาท (ยุคที่ระบุเองไม่มีตัวคูณเงินเฟ้อ)':
+      'ตัวเลข ≈ บาท คิดคร่าวๆ: เงิน 1920s $1 ≈ $19 ปัจจุบัน ≈ 640 บาท (ใส่ตัวเลขเป็นดอลลาร์)';}
+}
+// portrait background colour (for transparent PNGs)
+function applyPortraitBg(){const p=$('#portrait');if(p)p.style.background=S.meta.portrait_bg||'';const c=$('#portraitBg');if(c&&S.meta.portrait_bg)c.value=S.meta.portrait_bg}
 /* ================= MODEL ================= */
 function defaultWeapons(){return [
   {name:'Fist/Punch',skill:'fist',dmg:'1D3+db',range:'ประชิด',atk:'1',ammo:'',malf:'',hp:''},
@@ -912,7 +951,7 @@ function normalize(c){
   c=c&&typeof c==='object'?c:{};
   const o={
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
-    meta:Object.assign({era_other:'',name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:''},c.meta||{}),
+    meta:Object.assign({era_other:'',name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:'',portrait_bg:''},c.meta||{}),
     chars:{},cur:Object.assign({hp:null,mp:null,san:null},c.cur||{}),
     occPreset:'',occCat:typeof c.occCat==='string'?c.occCat:'',occFormulaIdx:Math.max(0,int0(c.occFormulaIdx)),occStats:Array.isArray(c.occStats)?c.occStats.map(x=>CHARS.some(k=>k.k===x)?x:null):[],skills:[],luckOn:!!c.luckOn,
     skillPools:(()=>{const sp=Object.assign({occ:null,pi:null,other:null,cap:null},c.skillPools||{});Object.keys(sp).forEach(k=>sp[k]=intN(sp[k]));return sp})(),
@@ -930,6 +969,7 @@ function normalize(c){
   const str=v=>v==null||typeof v==='object'?'':String(v);
   ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
   if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
+  if(!/^#[0-9a-fA-F]{6}$/.test(o.meta.portrait_bg))o.meta.portrait_bg='';
   if(!['1920','1890','modern','other'].includes(o.meta.era))o.meta.era='1920';
   // v2: old book-occupation presets / formula choice -> category "other" with the same points
   if(c.occCat===undefined&&(c.occPreset)){
@@ -1193,6 +1233,7 @@ function renderPortrait(){
   $$('img',p).forEach(x=>x.remove());
   if(src){const im=new Image();im.src=src;p.prepend(im);p.classList.add('has');$('#portraitTxt').style.display='none'}
   else{p.classList.remove('has');$('#portraitTxt').style.display=''}
+  applyPortraitBg();
 }
 
 /* ================= REFRESH (computed values only) ================= */
@@ -1269,7 +1310,7 @@ function refresh(){
     }
     n.textContent=txt;n.classList.toggle('bad',bad);
   });
-  renderOccDyn();updLevels();
+  renderOccDyn();updLevels();updThb();
   {const w=$('#eraOtherWrap');if(w)w.classList.toggle('show',S.meta.era==='other')}
   renderWarnings(D,occU,piU);
 }
@@ -1505,13 +1546,18 @@ $('#addW').onclick=()=>{S.weapons.push({name:'',skill:'',dmg:'',range:'',atk:'1'
 
 // portrait
 $('#portrait').onclick=e=>{if(e.target.id==='portraitRm')return;$('#portraitFile').click()};
+$('#portraitBg').oninput=e=>{S.meta.portrait_bg=e.target.value;applyPortraitBg();touch()};
+$('#portraitBgClr').onclick=()=>{S.meta.portrait_bg='';applyPortraitBg();touch()};
 $('#portraitRm').onclick=e=>{e.stopPropagation();S.meta.portrait='';renderPortrait();touch()};
 $('#portraitFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
     const M=420,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');
-    cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-    S.meta.portrait=cv.toDataURL('image/jpeg',.82);renderPortrait();touch();
+    cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const cx=cv.getContext('2d');cx.drawImage(im,0,0,cv.width,cv.height);
+    // keep transparency (so the background colour shows through); otherwise JPEG to stay small
+    let alpha=false;try{const d=cx.getImageData(0,0,cv.width,cv.height).data;for(let i=3;i<d.length;i+=16)if(d[i]<250){alpha=true;break}}catch(_){}
+    let url=alpha?cv.toDataURL('image/webp',.9):'';if(alpha&&!url.startsWith('data:image/webp'))url=cv.toDataURL('image/png');
+    S.meta.portrait=alpha?url:cv.toDataURL('image/jpeg',.82);renderPortrait();touch();
   };im.src=r.result};r.readAsDataURL(f);e.target.value='';
 };
 
@@ -1598,7 +1644,7 @@ function renderPrint(){
         <div class="blk"><h3>ข้อมูลนักสืบ</h3><div class="pinfo">${info}</div></div>
         <div class="blk"><h3>ค่าสถานะ</h3><div class="pch">${ch}</div><div class="pdv">${dvs}</div></div>
       </div>
-      <div class="pimg">${m.portrait?`<img src="${esc(m.portrait)}">`:'รูปตัวละคร'}</div>
+      <div class="pimg"${m.portrait_bg?` style="background:${m.portrait_bg}"`:''}>${m.portrait?`<img src="${esc(m.portrait)}">`:'รูปตัวละคร'}</div>
     </div>
     <div class="blk"><h3>สถานะ</h3><div class="pstat">${[['SAN','สติ',san.v,D.maxSan,'เริ่มต้น '+(D.san0??'—')],['HP','พลังชีวิต',hp.v,hp.max,''],['MP','พลังเวท',mp.v,mp.max,'']]
       .map(([a,t,cv,mx,ex])=>`<div><div class="l"><b>${a}</b><small>${t}</small></div><div class="v">${cv??''}</div><div class="m">/ ${mx??'—'}<small>${ex||'สูงสุด'}</small></div></div>`).join('')}</div></div>
