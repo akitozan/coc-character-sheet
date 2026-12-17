@@ -438,6 +438,32 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   .skrow .nm{flex-wrap:wrap;row-gap:0}
   .skrow .nm small{display:block!important;order:5;flex-basis:100%;font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* traits */
+.traitbox{margin-top:12px;background:var(--soft);border-radius:var(--r);padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.trsw{display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap}
+.tag-opt{font-size:11px;font-weight:600;border-radius:8px;padding:0 7px;background:#e3effb;color:#1f4f8a}
+.trinfo{font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-left:3px solid #e0a43a;border-radius:8px;padding:8px 12px;line-height:1.6}
+.trmx{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.trmx input{width:46px;padding:3px 6px;text-align:center}
+.trlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trc{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.trc.isd{border-left:3px solid var(--bad)}
+.trh{display:flex;align-items:center;gap:8px}
+.trh b{flex:1;font-size:14px}.trh input:not([type]){flex:1;padding:3px 8px}
+.trid{font-size:11px;font-weight:600;background:var(--line2);color:var(--muted);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.trd{color:var(--bad);font-weight:700}
+.trdl{font-size:12px;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.trdt{color:var(--muted)}
+.trc textarea{width:100%;font:inherit;font-size:13px;padding:5px 8px;resize:vertical;min-height:0;height:auto}
+.trauto{font-size:12.5px;border-radius:6px;padding:4px 8px}
+.trauto.ok{background:#dcf1e3;color:#1f6b3d}.trauto.todo{background:#fff3d6;color:#7a4a00}.trauto.note{background:var(--line2);color:var(--muted)}.trauto.d{background:#fde3e1;color:#a1271c}
+.trb{display:block;font-size:11px;font-weight:600;color:#1f6b3d;min-height:0}.trb:empty{display:none}
+.trg{margin-bottom:10px}.trg>b{display:block;font-size:12px;color:var(--muted);margin:6px 0 4px}
+.pickcat.trp:disabled{opacity:.45;cursor:default}
+@media (max-width:680px){.trlist{grid-template-columns:1fr}}
+#print .ptr{font-size:8pt;line-height:1.45}
+#print .ptr b{font-weight:600}
 </style>
 </head>
 <body>
@@ -561,6 +587,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <div class="derived" id="derived"></div>
       <div class="luckbox" id="luckBox"></div>
       <div class="agebox" id="ageBox"></div>
+      <div class="traitbox" id="traitBox"></div>
     </section>
 
     <!-- 3 STATUS -->
@@ -662,7 +689,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 <div class="modal" id="modal"><div class="box"><div id="modalBody"></div><div style="text-align:right;margin-top:14px"><button class="btn primary" id="modalOk">ตกลง</button></div></div></div>
 <div id="print"></div>
 
-<!--OCC-DATA-START--><script type="application/json" id="occData">{"version": 1, "source": "สเปกบอท CoC 7e หัวข้อ 8.2 ขั้น 7–9 และ 12.1 (อนุมัติแล้ว)", "rules": {"occupation_skill_count": 8, "credit_rating_is_always_occupation_skill": true, "credit_rating_counts_toward_8": false, "occupation_skills_free_choice": true, "excluded_skills": ["Cthulhu Mythos"], "interest_points": {"stat": "INT", "mult": 2}, "interest_points_any_skill": true, "credit_rating_can_use_interest_points": true, "credit_rating_total_must_stay_in_range": true, "formula_notes": "formulas = ทางเลือกของสูตร (เลือกได้ 1 สูตร) · terms ในสูตรบวกกัน · term ที่มี stats มากกว่า 1 ตัว ผู้เล่นเลือก 1 ตัว · ALL = เลือก Characteristic ใดก็ได้"}, "categories": [{"id": "academic", "name": "วิชาการและความรู้", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [20, 70], "examples": ["อาจารย์", "นักวิจัย", "บรรณารักษ์", "นักโบราณคดี", "นักประวัติศาสตร์"], "suggested_skills": ["Library Use", "History", "Archaeology", "Anthropology", "Language (Other)", "Science (any)", "Occult", "Appraise", "Spot Hidden", "Persuade"]}, {"id": "medical", "name": "การแพทย์และจิตใจ", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [30, 80], "examples": ["แพทย์", "พยาบาล", "จิตแพทย์", "นักจิตวิทยา", "เภสัชกร"], "suggested_skills": ["Medicine", "First Aid", "Psychology", "Psychoanalysis", "Science (any)", "Language (Other)", "Library Use", "Spot Hidden", "Persuade"]}, {"id": "law", "name": "กฎหมายและการสืบสวน", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักสืบ", "ตำรวจ", "ทนาย", "อัยการ", "ผู้พิพากษา"], "suggested_skills": ["Spot Hidden", "Listen", "Psychology", "Law", "Persuade", "Fast Talk", "Intimidate", "Stealth", "Track", "Firearms (Handgun)"]}, {"id": "media", "name": "สื่อและศิลปะ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP", "POW", "DEX"], "mult": 2}]], "credit_rating": [9, 90], "examples": ["ดารา", "นักดนตรี", "สตรีมเมอร์", "นักเขียน", "ช่างภาพ", "นักข่าว"], "suggested_skills": ["Art/Craft (any)", "Charm", "Persuade", "Psychology", "Fast Talk", "Disguise", "Computer Use", "Language (Other)", "Listen", "Spot Hidden"]}, {"id": "business", "name": "ธุรกิจและสังคมชั้นสูง", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักธุรกิจ", "เจ้าของร้าน", "ผู้บริหาร", "ทายาทตระกูลดัง"], "suggested_skills": ["Accounting", "Appraise", "Law", "Charm", "Persuade", "Psychology", "Fast Talk", "Language (Other)", "Spot Hidden"]}, {"id": "military", "name": "ทหารและการผจญภัย", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [10, 60], "examples": ["ทหาร", "นายทหาร", "นักบิน", "นักสำรวจ", "นักล่า"], "suggested_skills": ["Firearms (any)", "Fighting (Brawl)", "Dodge", "First Aid", "Survival (any)", "Navigate", "Stealth", "Climb", "Throw", "Spot Hidden"]}, {"id": "crime", "name": "อาชญากรรมและโลกมืด", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX", "APP"], "mult": 2}]], "credit_rating": [5, 70], "examples": ["โจร", "ยากูซ่า", "นักพนัน", "นักต้มตุ๋น"], "suggested_skills": ["Stealth", "Sleight of Hand", "Locksmith", "Fast Talk", "Intimidate", "Disguise", "Fighting (Brawl)", "Firearms (Handgun)", "Psychology", "Spot Hidden"]}, {"id": "tech", "name": "เทคโนโลยี ไอที ช่างเทคนิค และวิศวกรรม", "formulas": [[{"stats": ["EDU"], "mult": 4}], [{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX"], "mult": 2}]], "credit_rating": [20, 75], "examples": ["โปรแกรมเมอร์", "แฮกเกอร์", "วิศวกร", "ช่างไฟ", "ช่างซ่อม"], "suggested_skills": ["Computer Use", "Electronics", "Electrical Repair", "Mechanical Repair", "Operate Heavy Machinery", "Science (any)", "Library Use", "Drive Auto", "Spot Hidden"]}, {"id": "labor", "name": "แรงงานและบริการ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "CON", "APP"], "mult": 2}]], "credit_rating": [7, 35], "examples": ["คนงาน", "ไรเดอร์", "เกษตรกร", "พนักงานร้าน", "เมด", "พ่อบ้าน"], "suggested_skills": ["Mechanical Repair", "Drive Auto", "Operate Heavy Machinery", "Climb", "Art/Craft (any)", "Charm", "Psychology", "Listen", "Spot Hidden"]}, {"id": "student", "name": "นักเรียนนักศึกษา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["INT", "POW"], "mult": 2}]], "credit_rating": [0, 30], "examples": ["นักเรียน ม.ปลาย", "นักศึกษา", "นักศึกษาฝึกงาน"], "suggested_skills": ["Library Use", "Computer Use", "Language (Other)", "Science (any)", "Spot Hidden", "Listen", "Persuade", "Psychology", "Stealth", "Dodge"]}, {"id": "religion", "name": "ศาสนาและความเชื่อ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["POW"], "mult": 2}]], "credit_rating": [9, 60], "examples": ["นักบวช", "พระ", "มิโกะ", "หมอดู", "ร่างทรง"], "suggested_skills": ["Occult", "History", "Psychology", "Persuade", "Charm", "Listen", "Library Use", "Language (Other)", "First Aid"]}, {"id": "sports", "name": "กีฬา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX", "CON"], "mult": 2}]], "credit_rating": [9, 70], "examples": ["นักกีฬา", "นักมวย", "โค้ช"], "suggested_skills": ["Climb", "Jump", "Swim", "Throw", "Dodge", "Fighting (Brawl)", "First Aid", "Intimidate", "Spot Hidden"]}, {"id": "other", "name": "อื่นๆ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["ALL"], "mult": 2}]], "credit_rating": [0, 60], "examples": ["คนเร่ร่อน", "คนว่างงาน", "อาชีพที่ไม่เข้าหมวดไหน"], "suggested_skills": []}]}</script><!--OCC-DATA-END-->
+<!--OCC-DATA-START--><script type="application/json" id="occData">{"version": 1, "source": "สเปกบอท CoC 7e หัวข้อ 8.2 ขั้น 7–9 และ 12.1 (อนุมัติแล้ว)", "rules": {"occupation_skill_count": 8, "credit_rating_is_always_occupation_skill": true, "credit_rating_counts_toward_8": false, "occupation_skills_free_choice": true, "excluded_skills": ["Cthulhu Mythos"], "interest_points": {"stat": "INT", "mult": 2}, "interest_points_any_skill": true, "credit_rating_can_use_interest_points": true, "credit_rating_total_must_stay_in_range": true, "formula_notes": "formulas = ทางเลือกของสูตร (เลือกได้ 1 สูตร) · terms ในสูตรบวกกัน · term ที่มี stats มากกว่า 1 ตัว ผู้เล่นเลือก 1 ตัว · ALL = เลือก Characteristic ใดก็ได้"}, "categories": [{"id": "academic", "name": "วิชาการและความรู้", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [20, 70], "examples": ["อาจารย์", "นักวิจัย", "บรรณารักษ์", "นักโบราณคดี", "นักประวัติศาสตร์"], "suggested_skills": ["Library Use", "History", "Archaeology", "Anthropology", "Language (Other)", "Science (any)", "Occult", "Appraise", "Spot Hidden", "Persuade"]}, {"id": "medical", "name": "การแพทย์และจิตใจ", "formulas": [[{"stats": ["EDU"], "mult": 4}]], "credit_rating": [30, 80], "examples": ["แพทย์", "พยาบาล", "จิตแพทย์", "นักจิตวิทยา", "เภสัชกร"], "suggested_skills": ["Medicine", "First Aid", "Psychology", "Psychoanalysis", "Science (any)", "Language (Other)", "Library Use", "Spot Hidden", "Persuade"]}, {"id": "law", "name": "กฎหมายและการสืบสวน", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักสืบ", "ตำรวจ", "ทนาย", "อัยการ", "ผู้พิพากษา"], "suggested_skills": ["Spot Hidden", "Listen", "Psychology", "Law", "Persuade", "Fast Talk", "Intimidate", "Stealth", "Track", "Firearms (Handgun)"]}, {"id": "media", "name": "สื่อและศิลปะ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP", "POW", "DEX"], "mult": 2}]], "credit_rating": [9, 90], "examples": ["ดารา", "นักดนตรี", "สตรีมเมอร์", "นักเขียน", "ช่างภาพ", "นักข่าว"], "suggested_skills": ["Art/Craft (any)", "Charm", "Persuade", "Psychology", "Fast Talk", "Disguise", "Computer Use", "Language (Other)", "Listen", "Spot Hidden"]}, {"id": "business", "name": "ธุรกิจและสังคมชั้นสูง", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["APP"], "mult": 2}]], "credit_rating": [20, 80], "examples": ["นักธุรกิจ", "เจ้าของร้าน", "ผู้บริหาร", "ทายาทตระกูลดัง"], "suggested_skills": ["Accounting", "Appraise", "Law", "Charm", "Persuade", "Psychology", "Fast Talk", "Language (Other)", "Spot Hidden"]}, {"id": "military", "name": "ทหารและการผจญภัย", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX"], "mult": 2}]], "credit_rating": [10, 60], "examples": ["ทหาร", "นายทหาร", "นักบิน", "นักสำรวจ", "นักล่า"], "suggested_skills": ["Firearms (any)", "Fighting (Brawl)", "Dodge", "First Aid", "Survival (any)", "Navigate", "Stealth", "Climb", "Throw", "Spot Hidden"]}, {"id": "crime", "name": "อาชญากรรมและโลกมืด", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX", "APP"], "mult": 2}]], "credit_rating": [5, 70], "examples": ["โจร", "ยากูซ่า", "นักพนัน", "นักต้มตุ๋น"], "suggested_skills": ["Stealth", "Sleight of Hand", "Locksmith", "Fast Talk", "Intimidate", "Disguise", "Fighting (Brawl)", "Firearms (Handgun)", "Psychology", "Spot Hidden"]}, {"id": "tech", "name": "เทคโนโลยี ไอที ช่างเทคนิค และวิศวกรรม", "formulas": [[{"stats": ["EDU"], "mult": 4}], [{"stats": ["EDU"], "mult": 2}, {"stats": ["DEX"], "mult": 2}]], "credit_rating": [20, 75], "examples": ["โปรแกรมเมอร์", "แฮกเกอร์", "วิศวกร", "ช่างไฟ", "ช่างซ่อม"], "suggested_skills": ["Computer Use", "Electronics", "Electrical Repair", "Mechanical Repair", "Operate Heavy Machinery", "Science (any)", "Library Use", "Drive Auto", "Spot Hidden"]}, {"id": "labor", "name": "แรงงานและบริการ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "CON", "APP"], "mult": 2}]], "credit_rating": [7, 35], "examples": ["คนงาน", "ไรเดอร์", "เกษตรกร", "พนักงานร้าน", "เมด", "พ่อบ้าน"], "suggested_skills": ["Mechanical Repair", "Drive Auto", "Operate Heavy Machinery", "Climb", "Art/Craft (any)", "Charm", "Psychology", "Listen", "Spot Hidden"]}, {"id": "student", "name": "นักเรียนนักศึกษา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["INT", "POW"], "mult": 2}]], "credit_rating": [0, 30], "examples": ["นักเรียน ม.ปลาย", "นักศึกษา", "นักศึกษาฝึกงาน"], "suggested_skills": ["Library Use", "Computer Use", "Language (Other)", "Science (any)", "Spot Hidden", "Listen", "Persuade", "Psychology", "Stealth", "Dodge"]}, {"id": "religion", "name": "ศาสนาและความเชื่อ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["POW"], "mult": 2}]], "credit_rating": [9, 60], "examples": ["นักบวช", "พระ", "มิโกะ", "หมอดู", "ร่างทรง"], "suggested_skills": ["Occult", "History", "Psychology", "Persuade", "Charm", "Listen", "Library Use", "Language (Other)", "First Aid"]}, {"id": "sports", "name": "กีฬา", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["STR", "DEX", "CON"], "mult": 2}]], "credit_rating": [9, 70], "examples": ["นักกีฬา", "นักมวย", "โค้ช"], "suggested_skills": ["Climb", "Jump", "Swim", "Throw", "Dodge", "Fighting (Brawl)", "First Aid", "Intimidate", "Spot Hidden"]}, {"id": "other", "name": "อื่นๆ", "formulas": [[{"stats": ["EDU"], "mult": 2}, {"stats": ["ALL"], "mult": 2}]], "credit_rating": [0, 60], "examples": ["คนเร่ร่อน", "คนว่างงาน", "อาชีพที่ไม่เข้าหมวดไหน"], "suggested_skills": []}]}</script><!--OCC-DATA-END--><!--TRAIT-DATA-START--><script type="application/json" id="traitData">{"version": 1, "title": "ตารางคุณสมบัติพิเศษ (Traits)", "source": "กฎเสริมฉบับญี่ปุ่น クトゥルフ2015 (สำหรับ 6e) · คำแปลไทยจากเอกสารของกลุ่ม", "roll": "1d6+1d10", "max": 2, "d_bonus": "1d6*10", "notes": ["ตัวเลขทั้งหมดเป็นสเกล 6e · ชีท 7e คูณค่าสถานะ ×5 และแปลงสูตร (เช่น DEX×5 ของ 6e = DEX ของ 7e)", "auto.stats = เปลี่ยนค่าสถานะ (หน่วย 6e) · auto.skills = set ค่าเริ่มต้น / add บวกเพิ่ม (%) · auto.san = SAN ตอนเริ่ม · auto.manual = แต้มที่ผู้เล่นแบ่งเอง", "skill ใช้ key ของชีท ถ้า 6e กับ 7e ต่างกันให้เขียนเป็น {\"6e\": \"...\", \"7e\": \"...\"} ไม่ใส่ฝั่งไหน = ไม่มีผลในฝั่งนั้น"], "traits": [{"id": "1-1", "name": "ไม่เป็นหวัด", "d": false, "detail": "คุณเติบโตมาอย่างแข็งแรง! ซุกซน เปี่ยมด้วยพลัง!", "effect": "INT-1、CON+2", "auto": {"stats": {"INT": -1, "CON": 2}}}, {"id": "1-2", "name": "ตัวใหญ่", "d": false, "detail": "ร่างกายคุณแข็งแรงสุดๆ", "effect": "SIZ+1", "auto": {"stats": {"SIZ": 1}}}, {"id": "1-3", "name": "ว่องไว", "d": false, "detail": "ร่างกายว่องไวและยืดหยุ่นมาก แต่ถ้า SIZ ต่ำกว่า 9 จะว่องไวเพราะตัวเล็ก", "effect": "DEX+1、ถ้า SIZ ต่ำกว่า 9 DEX+2", "auto": {"stats": {"DEX": 1}, "alt": {"if": {"stat": "SIZ", "lt": 9}, "stats": {"DEX": 2}}}}, {"id": "1-4", "name": "แฟชั่นนิสต้า", "d": false, "detail": "ดูแลขัดเกลารูปลักษณ์ตนเองอย่างดี", "effect": "APP+1", "auto": {"stats": {"APP": 1}}}, {"id": "1-5", "name": "มีพรสวรรค์", "d": false, "detail": "ฉลาดหลักแหลม หัวไวแต่เกิด", "effect": "INT+1", "auto": {"stats": {"INT": 1}}}, {"id": "1-6", "name": "จิตแข็ง", "d": false, "detail": "จิตใจแข็งแกร่ง ไม่ว่าจะเกิดอะไรขึ้นก็ไม่หวั่นไหว (แต่ค่า POW กับ SAN เท่าเดิมนะ(...))", "effect": "ตอนเริ่มซินาริโอ้ SAN+5", "auto": {"san": 5}}, {"id": "1-7", "name": "เด็กเรียน", "d": false, "detail": "มีใจใฝ่รู้ อยากเรียนทุกวัน", "effect": "EDU+1 โดยไม่สนว่าชน max ของอายุรึยัง", "auto": {"stats": {"EDU": 1}}}, {"id": "1-8", "name": "เครื่องรางแห่งโชค", "d": false, "detail": "พกเครื่องราง(ปรึกษากับ KP) ต้องเป็นแบบที่พกติดตัวได้", "effect": "POW+1 ถ้าทำหายจะ POW-1 (ค่า LUK จะลดตาม POW แต่ไม่มีผลกับ SAN)", "auto": {"stats": {"POW": 1}, "no_san": true}}, {"id": "1-9", "name": "ของตกทอดจากครอบครัว", "d": false, "detail": "มีของมีค่าเช่นภาพวาด หนังสือ อาวุธ หรือของตกแต่งบางอย่าง", "effect": "สิ่งนั้นอาจเป็นอาร์ติแฟกต์บางอย่าง"}, {"id": "1-10", "name": "พันธมิตรที่ไม่คาดฝัน", "d": false, "detail": "คาร์อาจมีพันธมิตรที่สามารถให้ความช่วยเหลือได้ในภายหลัง", "effect": "KP เป็นคนกำหนดคาร์นั้นให้ โดยทอย d100 ยิ่งเลขมาก ยิ่งจะมีอิทธิพลกับเนื้อหามาก"}, {"id": "2-1", "name": "ช่างฝีมือ", "d": false, "detail": "นอกจากฝีมือปราณีต ยังเป็นช่างเทคนิค!", "effect": "สกิล Craft 1 อย่างเริ่มต้นที่ 50％ สกิล Electrical Repairs และ Mechanical Repair +10％", "auto": {"skills": [{"skill": {"6e": "craft", "7e": "artcraft"}, "set": 50, "first": true}, {"skill": "elecrepair", "add": 10}, {"skill": "mechrepair", "add": 10}]}}, {"id": "2-2", "name": "ตัวตนจืดจาง", "d": false, "detail": "ไม่สะดุดตาตั้งแต่เกิด", "effect": "สกิล Stealth และ Hide +20％", "auto": {"skills": [{"skill": {"6e": "sneak", "7e": "stealth"}, "add": 20}, {"skill": {"6e": "hide"}, "add": 20}]}}, {"id": "2-3", "name": "บารมีพ่อแม่", "d": false, "detail": "ตระกูลดัง หรืออาจมีพ่อแม่เป็นคนมีชื่อเสียง", "effect": "Credit Rating +20％", "auto": {"skills": [{"skill": "credit", "add": 20}]}}, {"id": "2-4", "name": "บ้านรักการอ่าน", "d": false, "detail": "มีคลังหนังสือหลากหลาย สามารถทอย Library Use ได้ในห้องหนังสือที่บ้านตัวเอง", "effect": "Library Use +20％", "auto": {"skills": [{"skill": "library", "add": 20}]}}, {"id": "2-5", "name": "สายตาเฉียบแหลม", "d": false, "detail": "มีประสาทสัมผัสยอดเยี่ยม", "effect": "Spot Hidden +30％", "auto": {"skills": [{"skill": "spot", "add": 30}]}}, {"id": "2-6", "name": "สายเอาท์ดอร์", "d": false, "detail": "ถ้ามีเวลาว่าง จะออกไปทำกิจกรรมกลางแจ้งเสมอไม่ว่าจะฤดูไหน", "effect": "Navigate, Natural World และ Track +20％", "auto": {"skills": [{"skill": "navigate", "add": 20}, {"skill": {"6e": "nathist", "7e": "naturalworld"}, "add": 20}, {"skill": "track", "add": 20}]}}, {"id": "2-7", "name": "สกิลหายาก", "d": false, "detail": "ปรึกษากับ KP เพื่อรับสกิลที่ไม่มีประโยชน์กับชีวิตประจำวันแต่สร้างความประทับใจกับใครบางคนได้ 1 อย่าง (อัตราสำเร็จ [INT×5]%)", "effect": "ตัวอย่าง Craft(Plastic Model) Arts(Fighting Game) Language(Net Slang) เป็นต้น", "auto": {"manual": {"formula": "INT*5", "text": "ค่าเริ่มต้นของทักษะหายาก (เพิ่มด้วยปุ่ม \"+ เพิ่มทักษะเอง\")"}}}, {"id": "2-8", "name": "พรสวรรค์ทางศิลปะ", "d": false, "detail": "ได้เรียนศิลปะบางอย่างมาตั้งแต่เด็ก หรืออาจโด่งดังจากการเขียนบล็อก", "effect": "สกิล Arts 1 อย่าง + [INTx3]％ ให้ PL เลือกว่าอยากมีทักษะด้านไหน เช่นดนตรี หรือการเขียน", "auto": {"manual": {"formula": "INT*3", "text": "แต้มเพิ่มให้ Art 1 อย่าง (ลงในช่อง +เพิ่ม)"}}}, {"id": "2-9", "name": "Bilingual", "d": false, "detail": "เคยดำรงชีวิตด้วยภาษาอื่นนอกจากเซ็ตติ้งในซินาริโอ้มาก่อน", "effect": "[EDU×5]% แบ่งใส่ให้สกิล Language (Other) ได้มากที่สุด 3 ภาษา", "auto": {"manual": {"formula": "EDU*5", "text": "แต้มแบ่งให้ Language (Other) ได้สูงสุด 3 ภาษา (ลงในช่อง +เพิ่ม)"}}}, {"id": "2-10", "name": "งานที่แล้ว", "d": false, "detail": "เคยทำงานอื่นมาก่อนเปลี่ยนเป็นงานปัจจุบัน หรือมีประสบการณ์บางอย่างในตอนเด็ก", "effect": "[EDU×3]% แล้วแบ่งใส่ให้สกิลที่ไม่เกี่ยวข้องกับอาชีพในปัจจุบันได้(ถือว่าเคยมีประสบการณ์มาก่อน)", "auto": {"manual": {"formula": "EDU*3", "text": "แต้มแบ่งให้ทักษะที่ไม่ใช่ทักษะอาชีพ (ลงในช่อง +เพิ่ม)"}}}, {"id": "3-1", "name": "นักอุตุนิยมวิทยา", "d": false, "detail": "พยากรณ์สภาพอากาศได้!", "effect": "ถ้ามองออกไปด้านนอกแล้วทอย Idea ผ่าน จะสามารถพยากรณ์อากาศได้ในระยะเวลาสั้นๆ(1D6+1 ชั่วโมง) เดาได้ตั้งแต่ปริมาณน้ำฝน ความแรงลม จนถึงบริเวณที่อาจเกิดฟ้าผ่าได้เลย"}, {"id": "3-2", "name": "Pro driver", "d": false, "detail": "ได้แตะยานพาหนะตั้งแต่เด็ก", "effect": "Drive เริ่มต้นที่ 50%", "auto": {"skills": [{"skill": "drive", "set": 50}]}}, {"id": "3-3", "name": "จ้าวเวหา", "d": false, "detail": "มีความรู้ด้านพาหนะบนฟ้าเป็นอย่างดี", "effect": "Pilot เริ่มต้นที่ 50%", "auto": {"skills": [{"skill": "pilot", "set": 50, "first": true}]}}, {"id": "3-4", "name": "นักรบ", "d": false, "detail": "สิ่งของรอบตัวสามารถใช้เป็นอาวุธได้หมด!", "effect": "Close Combat(ทุกอย่างนอกจากร่างกายตัวเอง) เริ่มที่ 50%"}, {"id": "3-5", "name": "พลปืน", "d": false, "detail": "มีความชำนาญด้านอาวุธหนัก!", "effect": "สกิลต่อสู้ที่เป็นปืน(HG, SMG, SG, MG, AR) เริ่มต้นที่ 50%", "auto": {"skills": [{"skill": "handgun", "set": 50}, {"skill": "rifle", "set": 50}, {"skill": {"6e": "shotgun"}, "set": 50}, {"skill": {"6e": "smg"}, "set": 50}, {"skill": {"6e": "machinegun"}, "set": 50}]}}, {"id": "3-6", "name": "คนมีเซนส์ด้านศิลปะการต่อสู้", "d": false, "detail": "ได้ขัดเกลาวิชาการต่อสู้มาแต่เด็ก", "effect": "สกิลต่อสู้มือเปล่า(Brawl, Kick, Headbutt) เริ่มต้นที่ 50%", "auto": {"skills": [{"skill": {"6e": "fist", "7e": "brawl"}, "set": 50}, {"skill": {"6e": "kick"}, "set": 50}, {"skill": {"6e": "headbutt"}, "set": 50}]}}, {"id": "3-7", "name": "รวดเร็วว่องไว", "d": false, "detail": "สามารถตัดสินใจได้อย่างฉับไวไม่ว่าจะอยู่ในสถานการณ์ไหนก็ตาม", "effect": "สกิล Dodge ใช้ DEX×5 เป็นค่าเริ่มต้น", "auto": {"skills": [{"skill": "dodge", "set": "DEX*5"}]}}, {"id": "3-8", "name": "คนที่พึ่งพาได้", "d": false, "detail": "เป็นคนที่พยายามช่วยเหลือผู้คนเท่าที่จะทำได้ โดยไม่จำกัดว่าจะเป็นเพื่อนหรือครอบครัว", "effect": "สกิลเกี่ยวกับการสื่อสาร 3 อย่าง+10%"}, {"id": "3-9", "name": "เทพการกีฬา", "d": false, "detail": "มีความสามารถด้านกีฬารอบด้าน", "effect": "โบนัสสกิลเกี่ยวกับกีฬา โดย 1 สกิล+20%, 3 สกิล+10%"}, {"id": "3-10", "name": "หน้าตาสามัญ", "d": false, "detail": "หน้าตาพบได้ทั่วไปจนแทบไม่หลงเหลือในความทรงจำผู้คน", "effect": "Disguise +20% ถ้าเคยเจอใครแค่ครั้งเดียว ถ้าเจอกันอีกครั้งแล้วคนนั้นทอย Idea ไม่ผ่าน จะสามารถเนียนเป็นคนอื่นได้ด้วยข้ออ้างว่า”เป็นคนหน้าโหล”", "auto": {"skills": [{"skill": "disguise", "add": 20}]}}, {"id": "4-1", "name": "ตาดุ", "d": true, "detail": "สายตาดุดัน มักทำให้คนไม่รู้จักกลัว", "effect": "APP-1 และ Credit Rating -10%", "auto": {"stats": {"APP": -1}, "skills": [{"skill": "credit", "add": -10}]}}, {"id": "4-2", "name": "เข็มทิศพัง", "d": true, "detail": "เป็นคนหลงทิศขั้นสุด! ขนาดเปิดแอปแผนที่ยังหลงทางได้", "effect": "Navigate เริ่มต้นที่ 1% และไม่สามารถทอยเช็คประสบการณ์ได้(อันนี้ไม่แน่ใจ แต่เดาว่าปกติน่าจะขอทอยดูว่าเคยมาที่นี่ไหมรึเปล่าได้)", "auto": {"skills": [{"skill": "navigate", "set": 1}]}}, {"id": "4-3", "name": "แพ้เพศตรงข้าม", "d": true, "detail": "ไม่ว่ายังไงก็คุยกับเพศตรงข้ามดีๆไม่ได้เลย! แต่จะมีรีแอคแบบไหน PL กำหนดเองได้เลย", "effect": "คุยกับเพศตรงข้ามไม่ราบรื่น"}, {"id": "4-4", "name": "สัตว์เกลียด", "d": true, "detail": "อาจด้วยรูปลักษณ์ภายนอกบางอย่าง สัตว์มักจะจู่โจมผู้เล่นทันทีที่เห็น", "effect": "จะถูกสัตว์จู่โจม"}, {"id": "4-5", "name": "คนพิลึก", "d": true, "detail": "คาดเดาคำพูดหรือการกระทำไม่ได้เลย อาจแสดงพฤติกรรมที่เหมือนมาจากต่างโลก หรือคาร์แรคเตอร์จากจินตนาการ เป็นต้น(เบียวนั่นแหละ(...))", "effect": "สร้างปัญหาให้คนรอบข้างบ่อยๆ"}, {"id": "4-6", "name": "เหยื่ออันโอชะ", "d": true, "detail": "ดึงดูดภูติผีปีศาจและสิ่งที่ไม่ใช่มนุษย์ ถ้าถูกพวกนี้ลักพาตัว มีแนวโน้มที่จะถูกกักขังมากกว่าฆ่า (ซึ่งอาจจะต้องเจอชะตากรรมที่โหดร้ายกว่ามาก)", "effect": "เฉพาะในขอบเขตที่จะไม่ส่งผลกระทบกับซินาริโอ"}, {"id": "4-7", "name": "ใส่แว่น", "d": true, "detail": "มีปัญหาด้านสายตาจนต้องสวมแว่นไว้ตลอด ถ้าถอดจะมองโลกไม่ชัด", "effect": "ถ้าไม่มีแว่น ทุกสกิลที่มีการใช้สายตาจะ -20%"}, {"id": "4-8", "name": "สิ่งสำคัญ", "d": true, "detail": "มีสิ่งของสำคัญที่ต้องพกติดตัว แม้สิ่งนั้นอาจดูไม่มีค่าสำหรับคนอื่น", "effect": "ถ้าทำหาย จะเสีย SAN 1/1D8"}, {"id": "4-9", "name": "สายเลือดแห่งความมืด", "d": true, "detail": "เป็นลูกหลานของตระกูลชั่วร้าย, ลัทธิมืด, มนุษย์กินคน หรืออาจมีสายเลือดของสิ่งเหนือธรรมชาติ", "effect": "ทอย D100 ยิ่งเลขมาก ต้นตระกูลยิ่งชั่วร้ายมาก"}, {"id": "4-10", "name": "แพ้กลางคืน", "d": true, "detail": "เมื่อถึงเวลากลางคืน จะรู้สึกหวาดกลัวหรือไม่ก็ง่วงนอนทันที แต่เป็นคนตื่นเช้ามากนะ!", "effect": "ถ้าอยากทำแอคชั่นอะไรในเวลาหลังเที่ยงคืน จะต้องทอยให้ผ่านค่าครึ่งหนึ่งของ Idea หรือ EDU　ให้ผ่านก่อน (เศษปัดขึ้น)"}, {"id": "5-1", "name": "เป็นที่รักของสัตว์", "d": false, "detail": "อาจด้วยรูปลักษณ์ภายนอกบางอย่าง สัตว์ส่วนใหญ่มักจะเชื่องกับคุณ", "effect": "อาจสามารถให้สัตว์มาช่วยเหลือได้"}, {"id": "5-2", "name": "แนวคิดจากมุมมองอื่น", "d": false, "detail": "ตอนที่เสียสติ จะสามารถมองทะลุความหวาดกลัวไปถึงต้นเหตุที่แท้จริงได้", "effect": "KP จะโชว์ส่วนหนึ่งที่เกี่ยวข้องกับ Outer god หรือต้นเหตุของเรื่องราวให้ในช่วงไคลแมกซ์ (แต่อาจไม่บอกใบ้หรือกล่าวถึงเลยในพาร์ทอื่นๆ)"}, {"id": "5-3", "name": "ความล้มเหลวคือบ่อเกิดแห่งความสำเร็จ", "d": false, "detail": "คุณมีความเชื่อว่าคนเราสามารถเรียนรู้จากความล้มเหลวได้", "effect": "ถ้าทอยเต๋าล้มเหลวด้วยหน้าเต๋า 96 ขึ้นไป จะได้ทอยเต๋าพิเศษ(成長ロール)ถ้าทอยเต๋านี้ผ่าน สกิลนั้นจะได้ +1%"}, {"id": "5-4", "name": "สัตว์เลี้ยง", "d": false, "detail": "มีสัตว์เลี้ยงสุดรัก เช่น แมว สุนัข หรือนกอยู่", "effect": "ระหว่างซินาริโอ้ ถ้าได้ลูบหรือเล่นกับน้อง จะฟื้น SAN 1D3"}, {"id": "5-5", "name": "ใจกว้าง", "d": false, "detail": "ลืมเรื่องที่ไม่ดีได้ง่าย", "effect": "ถ้าไปคลีนิคจิตเวชหรือสถานบำบัด จะฟื้น SAN +1"}, {"id": "5-6", "name": "ภูมิคุ้มกันสารแปลกปลอม", "d": false, "detail": "มีระบบภูมิคุ้มกันร่างกายที่แข็งแกร่งมาก", "effect": "ถ้าต้องทอยเต๋าเพื่อทนพิษ(POT) โอกาสสำเร็จ +20%"}, {"id": "5-7", "name": "นักดำน้ำมือโปร", "d": false, "detail": "กลั้นหายใจได้หลายชั่วโมง", "effect": "ในสถานการณ์ที่ต้องกลั้นหายใจ หน้าเต๋า CON +20%"}, {"id": "5-8", "name": "นักดื่ม", "d": false, "detail": "คอแข็งมาก ไม่เมาง่ายๆ", "effect": "ในกรณีโดนพิษที่เป็นแอลกอฮอลล์ ค่า POT ที่เกี่ยวข้องกับแอลกอฮอลล์ นั้นจะเหลือ ½ (เศษปัดขึ้น)"}, {"id": "5-9", "name": "มุมานะ", "d": false, "detail": "เป็นคนจิตใจมุ่งมั่น", "effect": "ในการ push roll อัตราสำเร็จ +5%"}, {"id": "5-10", "name": "ตั้งรับ", "d": false, "detail": "ไม่ว่าในสถานการณ์ไหน ก็สามารถตั้งรับและลดความเสียหายที่จะได้รับลงได้", "effect": "อัตราสำเร็จ shock roll +20%"}, {"id": "6-1", "name": "โชคดีผิดปกติ", "d": false, "detail": "ไม่รู้ว่าทำไม แต่เป็นคนดวงดีสุดๆไปเลย!", "effect": "เวลามีการทอยสุ่มโจมตีผู้เล่น จะไม่เอาคาร์นี้เข้าลิสต์สุ่ม (แต่ถ้าเป็นการโจมตีกลุ่ม หรือเป็นเป้าแค่คนเดียวอยู่แล้ว จะยังโดนตามปกติ)"}, {"id": "6-2", "name": "นักขว้างมือฉมัง", "d": false, "detail": "เป็นอัจฉริยะด้านการปา!", "effect": "อาวุธที่ใช้สกิล Throw โจมตีจากระยะไกล ได้รับดาเมจโบนัสเหมือนอาวุธทั่วไป(ปกติจะมีดาเมจแค่ ½)"}, {"id": "6-3", "name": "กล้ามเนื้อเหล็ก", "d": false, "detail": "ร่างกายมีกล้ามเนื้อที่แข็งแรงมาก", "effect": "เพิ่มดาเมจโบนัส 1 เลเวล(ถ้าเดิมเป็น -1d4 > +0, +0 > +1d4 เป็นต้น) แต่ถ้าเดิมมีดาเมจโบนัสเป็น 1d6 ขึ้นไป จะได้รับ +1 แทน"}, {"id": "6-4", "name": "จริงๆแล้วยังไม่ตายน่ะ", "d": false, "detail": "สามารถยืดเวลารอดชีวิตไปได้นานขึ้น", "effect": "โอกาสฟื้นคืนชีพจากความตาย(เข้าใจว่าหมายถึงที่พอ hp=0 แล้วเทิร์นถัดไปถ้าไม่มีใครฮีลจะตาย) เพิ่มเป็น 5 เทิร์น(จากปกติจะตายเทิร์นถัดไป)"}, {"id": "6-5", "name": "มองทะลุจุดอ่อน", "d": false, "detail": "มีทักษะของนายพรานซ่อนอยู่ในตัว!", "effect": "อัตราความสำเร็จของการโจมตีจุดอ่อนเป็น ½ แทน ⅕ (แต่ค่ามากสุดคือ 40%)"}, {"id": "6-6", "name": "ฟื้นตัวเร็ว", "d": false, "detail": "มีความสามารถในการฟื้นฟูตัวเองสูง", "effect": "ตอนทอยเต๋าฟื้น HP จะ +1 ให้แต้มที่ได้"}, {"id": "6-7", "name": "จิตใจเข้มแข็ง", "d": false, "detail": "มีจิตใจที่แข็งแกร่ง", "effect": "ถ้าหมดสติ ในรอบถัดไปก่อนเริ่มเทิร์น ให้ทอย CONx2 ถ้าสำเร็จจะฟื้นได้เอง แล้วออกแอคชั่นในรอบนั้นๆได้ทันที"}, {"id": "6-8", "name": "นักสะสม", "d": false, "detail": "เลือกของสะสมหนึ่งอย่าง(เช่น เหรียญ หนังสือ แมลง อัญมณี งานศิลปะใดๆ) และเป็นที่รู้จักในแวดวงนั้น", "effect": "ถ้าทอย LUK ผ่าน อาจทำให้คู่สนทนาประทับใจ หรือมีความสนใจในสิ่งเดียวกันได้"}, {"id": "6-9", "name": "ครอบครัวที่หายสาบสูญ", "d": false, "detail": "คาร์มีคนในครอบครัวที่หายสาบสูญไป และอาจะโผล่มาในแคมเปญ", "effect": ""}, {"id": "6-10", "name": "เป็นที่รัก", "d": false, "detail": "คาร์จะถูกใครสักคนที่โผล่ในซินาริโอ้หลงรัก", "effect": "KP จะเป็นคนเลือกว่าเป็นคนไหนและเพราะอะไร รักมากแค่ไหนขึ้นอยู่กับ 1d100 (ยิ่งเลขมากยิ่งคลั่งรักมาก)"}]}</script><!--TRAIT-DATA-END-->
 <script>
 (function(){
 'use strict';
@@ -846,7 +873,7 @@ const occExcluded=()=>occRules().excluded_skills||['Cthulhu Mythos'];
 const occCats=()=>Array.isArray(OCCDATA.categories)?OCCDATA.categories:[];
 const occCat=()=>S?occCats().find(c=>c.id===S.occCat)||null:null;
 const termOpts=t=>(t.stats||[]).includes('ALL')?CHARS.map(x=>x.k):(t.stats||[]);
-const statPts=k=>S.chars[k]==null?null:S.chars[k]*OCC_SCALE;
+const statPts=k=>{const v=effChar(k);return v==null?null:v*OCC_SCALE};
 function pickStat(ti,t){
   const o=termOpts(t),ch=(S.occStats||[])[ti];
   if(o.includes(ch))return{stat:ch,auto:false};
@@ -915,7 +942,7 @@ function statLevel(k,v){
   if(k==='SIZ'){if(v<=35)return['ตัวเล็กมาก','sz-s'];if(v<56)return['ตัวเล็ก','sz-s'];if(v<75)return['ตัวขนาดกลาง','sz-m'];if(v<90)return['ตัวใหญ่','sz-l'];return['ตัวใหญ่มาก','sz-l']}
   if(v<=15)return['ต่ำมาก','lv-lo'];if(v<35)return['ต่ำ','lv-lo'];if(v<65)return['มาตรฐาน','lv-mid'];if(v<90)return['สูง','lv-hi'];return['สูงมาก','lv-hi'];
 }
-function updLevels(){CHARS.forEach(x=>{const el=$(`[data-lv="${x.k}"]`);if(!el)return;const l=statLevel(x.k,S.chars[x.k]);el.textContent=l?l[0]:'';el.className='lv '+(l?l[1]:'')})}
+function updLevels(){CHARS.forEach(x=>{const el=$(`[data-lv="${x.k}"]`);if(!el)return;const l=statLevel(x.k,effChar(x.k));el.textContent=l?l[0]:'';el.className='lv '+(l?l[1]:'')})}
 
 /* ---- rough Thai-baht equivalent for money fields ----
    US CPI: 1920s $1 ≈ $19 today, 1890s $1 ≈ $37 today; $1 ≈ 33.5 THB (Dec 2026). Very rough, for feel only. */
@@ -943,6 +970,112 @@ function updThb(){
 }
 // portrait background colour (for transparent PNGs)
 function applyPortraitBg(){const p=$('#portrait');if(p)p.style.background=S.meta.portrait_bg||'';const c=$('#portraitBg');if(c&&S.meta.portrait_bg)c.value=S.meta.portrait_bg}
+/* ================= TRAITS (optional, Japanese クトゥルフ2015 supplement, used here as a house rule) =================
+   Every trait comes from data/traits.json (embedded copy in <script id="traitData">; reloaded over http).
+   Numbers in the file are on the 6e scale; the 7e sheet multiplies characteristic changes by 5 and
+   converts formulas (6e DEX×5 = 7e DEX). Trait effects are never written into S.chars: effChar() adds
+   them on top, so removing a trait (or switching the system off) restores every value. */
+let TRAITDATA=null;try{TRAITDATA=JSON.parse(document.getElementById('traitData').textContent)}catch(e){}
+const TR_ED='6e',TR_K=TR_ED==='7e'?5:1;
+const traitList=()=>(TRAITDATA&&Array.isArray(TRAITDATA.traits))?TRAITDATA.traits:[];
+const traitDef=id=>traitList().find(t=>t.id===id)||null;
+const activeTraits=()=>S&&S.traitsOn&&Array.isArray(S.traits)?S.traits:[];
+const trAuto=t=>t.custom?null:((traitDef(t.id)||{}).auto||null);
+const traitMax=()=>S.traitMax??(TRAITDATA&&TRAITDATA.max)??2;
+function traitStatDelta(k,forSan){let d=0;
+  activeTraits().forEach(t=>{const a=trAuto(t);if(!a)return;if(forSan&&a.no_san)return;
+    let st=a.stats||{};if(a.alt&&a.alt.if){const c=a.alt.if,v=S.chars[c.stat];if(v!=null&&v<c.lt*TR_K)st=a.alt.stats||st}
+    d+=(+st[k]||0)*TR_K});
+  return d}
+const effChar=k=>S.chars[k]==null?null:S.chars[k]+traitStatDelta(k);
+function effChars(){const o={};CHARS.forEach(x=>o[x.k]=effChar(x.k));return o}
+const sanPow=()=>S.chars.POW==null?null:S.chars.POW+traitStatDelta('POW',true);
+const traitSan=()=>activeTraits().reduce((t,x)=>{const a=trAuto(x);return t+(a&&a.san?+a.san:0)},0);
+const traitPts=()=>activeTraits().reduce((t,x)=>t+((x.custom?x.d:(traitDef(x.id)||{}).d)&&x.dRoll?x.dRoll:0),0);
+function trEval(f){if(typeof f==='number')return f;const m=/^([A-Z]{3})\*(\d+)$/.exec(f||'');if(!m)return null;const v=effChar(m[1]);return v==null?null:Math.floor(v*(+m[2])/TR_K)}
+function traitSkillMod(s){
+  if(s.custom||!activeTraits().length)return null;let set=null,add=0;
+  activeTraits().forEach(t=>{const a=trAuto(t);if(!a||!a.skills)return;a.skills.forEach(e=>{
+    const key=typeof e.skill==='string'?e.skill:(e.skill||{})[TR_ED];if(!key||key!==s.key)return;
+    if(e.first&&S.skills.find(x=>!x.custom&&x.key===key)!==s)return;
+    if(e.set!=null){const v=trEval(e.set);if(v!=null)set=v}if(e.add)add+=+e.add})});
+  return set==null&&!add?null:{set,add}}
+function skName(key){const s=S.skills.find(x=>!x.custom&&x.key===key);return s?skillName(s,false):key}
+function traitAutoText(t){ // what the sheet applies for this trait, in words
+  const a=trAuto(t);if(!a)return null;const out=[];
+  const st=(o)=>Object.entries(o||{}).map(([k,v])=>`${k} ${v>0?'+':'−'}${Math.abs(v*TR_K)}`).join(', ');
+  if(a.stats)out.push(st(a.stats)+(a.alt?` (ถ้า SIZ ต่ำกว่า ${a.alt.if.lt*TR_K}: ${st(a.alt.stats)})`:''));
+  if(a.san)out.push(`SAN เริ่มต้น +${a.san}`);
+  (a.skills||[]).forEach(e=>{const key=typeof e.skill==='string'?e.skill:(e.skill||{})[TR_ED];if(!key)return;
+    const f=typeof e.set==='string'?e.set.replace(/\*(\d+)/,(m,n)=>TR_K===5?(+n===5?'':`×${n}/5`):`×${n}`):e.set;
+    out.push(`${skName(key)} ${e.set!=null?`ค่าเริ่มต้น ${f}%`:''}${e.add?`${e.set!=null?' ':''}${e.add>0?'+':'−'}${Math.abs(e.add)}%`:''}`)});
+  return out.length?out.join(' · '):null}
+function rollTrait(){
+  const have=new Set(activeTraits().filter(t=>!t.custom).map(t=>t.id));const all=traitList();
+  if(!all.length){toast('ไม่พบตารางเทรต');return}
+  if(activeTraits().length>=traitMax()){toast(`มีเทรตครบ ${traitMax()} อันแล้ว`);return}
+  let id,a,b,tries=0;do{a=roll(1,6);b=roll(1,10);id=`${a}-${b}`;tries++}while((have.has(id)||!traitDef(id))&&tries<200);
+  if(!traitDef(id)||have.has(id)){toast('ทอยไม่ได้เทรตใหม่');return}
+  S.traits.push({id,dRoll:null});touch();renderTraits();refreshTraitDeps();toast(`ทอย 1D6 = ${a}, 1D10 = ${b} → ${id} ${traitDef(id).name}`,3500)}
+function openTraitPicker(){
+  const have=new Set(activeTraits().filter(t=>!t.custom).map(t=>t.id)),full=activeTraits().length>=traitMax();
+  const grp={};traitList().forEach(t=>{const g=t.id.split('-')[0];(grp[g]=grp[g]||[]).push(t)});
+  modal(`<h3>เลือกเทรต</h3><p class="hint" style="margin:0 0 10px">${full?`มีเทรตครบ ${traitMax()} อันแล้ว · ลบอันเดิมก่อนถ้าต้องการเปลี่ยน`:'กดที่เทรตเพื่อเพิ่ม · (D) = เทรตที่ส่งผลเสีย ได้แต้มทักษะเพิ่ม 1D6×10'}</p>`+
+    Object.keys(grp).map(g=>`<div class="trg"><b>${g}</b>${grp[g].map(t=>`<button class="pickcat trp" data-trpick="${esc(t.id)}" ${have.has(t.id)||full?'disabled':''}><b>${esc(t.id)} ${esc(t.name)}${t.d?' <span class="trd">(D)</span>':''}</b><small>${esc(t.effect||'')}</small></button>`).join('')}</div>`).join(''),true)}
+function renderTraits(){
+  const box=$('#traitBox');if(!box||!S)return;
+  const on=!!S.traitsOn,list=on?S.traits:[],n=list.length,mx=traitMax();
+  const card=(t,i)=>{
+    if(t.custom)return `<div class="trc${t.d?' isd':''}"><div class="trh"><span class="trid">คัสต้อม</span><input data-trc="${i}" data-trf="name" value="${esc(t.name)}" placeholder="ชื่อเทรต"><label class="trdl"><input type="checkbox" data-trc="${i}" data-trf="d" ${t.d?'checked':''}> (D)</label><button class="btn sm ghost" data-trdel="${i}" title="ลบเทรตนี้">×</button></div>
+      <textarea data-trc="${i}" data-trf="detail" rows="2" placeholder="รายละเอียด">${esc(t.detail)}</textarea>
+      <textarea data-trc="${i}" data-trf="effect" rows="2" placeholder="ผลของเทรต (ชีทไม่คำนวณให้ ปรับค่าเองตามที่ KP อนุญาต)">${esc(t.effect)}</textarea>${dRow(t,i)}</div>`;
+    const d=traitDef(t.id);if(!d)return `<div class="trc"><div class="trh"><span class="trid">${esc(t.id)}</span><b>ไม่พบเทรตนี้ในตาราง</b><button class="btn sm ghost" data-trdel="${i}">×</button></div></div>`;
+    const at=traitAutoText(t),man=(d.auto||{}).manual;
+    return `<div class="trc${d.d?' isd':''}"><div class="trh"><span class="trid">${esc(d.id)}</span><b>${esc(d.name)}${d.d?' <span class="trd">(D)</span>':''}</b><button class="btn sm ghost" data-trdel="${i}" title="ลบเทรตนี้">×</button></div>
+      <div class="trdt">${esc(d.detail||'')}</div><div class="tref"><b>ผล:</b> ${esc(d.effect||'')}</div>
+      ${at?`<div class="trauto ok">✓ ชีทคำนวณให้แล้ว: ${esc(at)}</div>`:''}
+      ${man?`<div class="trauto todo">✎ ทำเอง: ${esc(man.text)} = <b data-trman="${esc(man.formula)}">—</b> <small>(${esc(fmtF(man.formula))})</small></div>`:''}
+      ${!at&&!man?'<div class="trauto note">ผลระหว่างเล่น / เนื้อเรื่อง · ชีทไม่ได้คำนวณ แสดงไว้ใน PDF / PNG</div>':''}${dRow(d,i,t)}</div>`};
+  function dRow(d,i,t){t=t||d;if(!d.d)return '';return `<div class="trauto d">(D) ได้แต้มทักษะเพิ่ม 1D6×10: ${t.dRoll?`<b>${t.dRoll}</b> แต้ม (${S.skillPools.other==null?'ลงในช่อง +เพิ่ม ได้':'บวกเข้าช่อง "แต้มเพิ่มเติม" แล้ว'}) <button class="btn sm ghost" data-trdroll="${i}">ทอยใหม่</button>`:`<button class="btn sm" data-trdroll="${i}">🎲 ทอย 1D6×10</button>`}</div>`}
+  box.innerHTML=`<label class="trsw"><input type="checkbox" id="traitsOn" ${on?'checked':''}> <b>ใช้ระบบเทรต (Traits)</b> <span class="tag-opt">ตัวเลือก · House Rule</span></label>`+(on?`
+    <div class="trinfo">ระบบเทรตเป็น<b>กฎเสริมฝั่งญี่ปุ่น</b> จากหนังสือเสริม クトゥルフ2015 (สำหรับ 6e) ไม่มีในหนังสือหลักภาษาอังกฤษของ Chaosium ทั้ง 6e และ 7e · ชีทนี้ใช้เป็น House Rule${TR_ED==='7e'?' (7e ใช้ค่าที่แปลงจาก 6e: ค่าสถานะ ×5)':''}<br>
+      ทอย 1D6 + 1D10 หรือเลือกเอง มีได้สูงสุด ${mx} เทรต · เทรตที่มี (D) ต่อท้ายได้แต้มทักษะเพิ่ม 1D6×10 · ผลที่เป็นตัวเลขชีทคำนวณให้ (เกินเพดานได้) · ปรึกษา KP ก่อนใช้เสมอ</div>
+    <div class="mp-row"><button class="btn primary sm" data-tract="roll" ${n>=mx?'disabled':''}>🎲 ทอยเทรต</button><button class="btn sm" data-tract="pick" ${n>=mx?'disabled':''}>เลือกจากรายการ</button><button class="btn sm" data-tract="custom" ${n>=mx?'disabled':''}>+ เทรตคัสต้อม</button>
+      <span style="flex:1"></span><label class="trmx">เทรตสูงสุด <input data-trmax inputmode="numeric" value="${S.traitMax??''}" placeholder="${(TRAITDATA&&TRAITDATA.max)||2}"></label></div>
+    <div class="trlist">${list.length?list.map(card).join(''):'<div class="hint">ยังไม่มีเทรต</div>'}</div>`:'');
+  updTraitDyn()}
+const fmtF=f=>typeof f!=='string'?String(f):f.replace(/^([A-Z]{3})\*(\d+)$/,(m,k,n)=>TR_K===5?(+n===5?k:`${k}×${n}÷5`):`${k}×${n}`);
+function updTraitDyn(){$$('#traitBox [data-trman]').forEach(el=>{const v=trEval(el.dataset.trman);el.textContent=v==null?'—':v});
+  CHARS.forEach(x=>{const el=$(`[data-trb="${x.k}"]`);if(!el)return;const d=traitStatDelta(x.k);el.textContent=d&&S.chars[x.k]!=null?`เทรต ${d>0?'+':'−'}${Math.abs(d)} → ${effChar(x.k)}`:'';})}
+function refreshTraitDeps(){renderSkills();touch();refresh()}
+document.addEventListener('click',e=>{
+  if(!S)return;const p=e.target.closest('[data-trpick]');
+  if(p){if(p.disabled)return;if(activeTraits().length>=traitMax()){toast(`มีเทรตครบ ${traitMax()} อันแล้ว`);return}
+    S.traits.push({id:p.dataset.trpick,dRoll:null});$('#modal').classList.remove('open');renderTraits();refreshTraitDeps();return}
+  const b=e.target.closest('#traitBox [data-tract],#traitBox [data-trdel],#traitBox [data-trdroll]');if(!b)return;
+  if(b.dataset.tract==='roll')rollTrait();
+  else if(b.dataset.tract==='pick')openTraitPicker();
+  else if(b.dataset.tract==='custom'){S.traits.push({custom:true,name:'',detail:'',effect:'',d:false,dRoll:null});touch();renderTraits();const ins=$$('#traitBox [data-trf="name"]');if(ins.length)ins[ins.length-1].focus()}
+  else if(b.dataset.trdel!=null){const i=+b.dataset.trdel,t=S.traits[i];const nm=t.custom?(t.name||'เทรตคัสต้อม'):((traitDef(t.id)||{}).name||t.id);
+    if(!confirm(`ลบเทรต "${nm}"?`))return;S.traits.splice(i,1);renderTraits();refreshTraitDeps()}
+  else if(b.dataset.trdroll!=null){const t=S.traits[+b.dataset.trdroll];if(t.dRoll&&!confirm('ทอยแต้ม (D) ใหม่? ค่าเดิมจะถูกแทนที่'))return;
+    const r=roll(1,6);t.dRoll=r*10;toast(`1D6 = ${r} → ได้แต้มทักษะเพิ่ม ${t.dRoll}`);renderTraits();touch();refresh()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!S)return;
+  if(t.id==='traitsOn'){S.traitsOn=t.checked;renderTraits();refreshTraitDeps();return}
+  if(t.dataset&&t.dataset.trc!=null&&t.dataset.trf==='d'){S.traits[+t.dataset.trc].d=t.checked;if(!t.checked)S.traits[+t.dataset.trc].dRoll=null;renderTraits();touch();refresh()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!S||!t.dataset)return;
+  if(t.dataset.trc!=null&&t.dataset.trf&&t.dataset.trf!=='d'){S.traits[+t.dataset.trc][t.dataset.trf]=t.value;touch();return}
+  if(t.dataset.trmax!=null){const v=t.value.replace(/[^\d]/g,'');t.value=v;S.traitMax=v===''?null:Math.min(20,+v);touch();clearTimeout(t._h);t._h=setTimeout(()=>{if(document.activeElement!==t)renderTraits()},600)}
+});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.trmax!=null)renderTraits()});
+if(/^https?:/.test(location.protocol))fetch('data/traits.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&Array.isArray(d.traits)&&d.traits.length){TRAITDATA=d;if(S){renderTraits();renderSkills();refresh()}}}).catch(()=>{});
+function traitsForPrint(){return activeTraits().map(t=>{if(t.custom)return{name:t.name||'(เทรตคัสต้อม)',d:t.d,effect:t.effect,dRoll:t.dRoll,id:null};
+  const d=traitDef(t.id)||{};return{id:t.id,name:d.name||t.id,d:!!d.d,effect:d.effect||'',dRoll:t.dRoll}})}
+function traitsForBot(){return activeTraits().map(t=>{if(t.custom)return{id:null,custom:true,name:t.name||null,detail:t.detail||null,effect:t.effect||null,drawback:!!t.d,bonus_skill_points:t.d?t.dRoll:null};
+  const d=traitDef(t.id)||{};return{id:t.id,custom:false,name:d.name||null,detail:d.detail||null,effect:d.effect||null,drawback:!!d.d,bonus_skill_points:d.d?t.dRoll:null,applied:traitAutoText(t)}})}
 /* ================= MODEL ================= */
 function defaultWeapons(){return [
   {name:'Fist/Punch',skill:'fist',dmg:'1D3+db',range:'ประชิด',atk:'1',ammo:'',malf:'',hp:''},
@@ -954,6 +1087,8 @@ function normalize(c){
   c=c&&typeof c==='object'?c:{};
   const o={
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
+    traitsOn:!!c.traitsOn,traitMax:c.traitMax==null||c.traitMax===''?null:Math.max(0,Math.min(20,int0(c.traitMax))),
+    traits:Array.isArray(c.traits)?c.traits.filter(t=>t&&typeof t==='object'&&!Array.isArray(t)).slice(0,20).map(t=>t.custom?{custom:true,name:String(t.name??'').slice(0,80),detail:String(t.detail??'').slice(0,600),effect:String(t.effect??'').slice(0,600),d:!!t.d,dRoll:intN(t.dRoll)}:{id:String(t.id??'').slice(0,12),dRoll:intN(t.dRoll)}):[],
     meta:Object.assign({era_other:'',name:'',player:'',occupation:'',degrees:'',birthplace:'',disorders:'',sex:'',age:null,era:'1920',portrait:'',portrait_bg:''},c.meta||{}),
     chars:{},cur:Object.assign({hp:null,mp:null,san:null},c.cur||{}),
     occPreset:'',occCat:typeof c.occCat==='string'?c.occCat:'',occFormulaIdx:Math.max(0,int0(c.occFormulaIdx)),occStats:Array.isArray(c.occStats)?c.occStats.map(x=>CHARS.some(k=>k.k===x)?x:null):[],skills:[],luckOn:!!c.luckOn,
@@ -994,9 +1129,10 @@ if(!ALL||typeof ALL!=='object'||Array.isArray(ALL))ALL={};
 Object.keys(ALL).forEach(k=>{ALL[k]=normalize(ALL[k]);ALL[k].id=k});
 let S=null;
 
-function baseOf(s){
+function baseOf(s){const r=rawBaseOf(s),m=traitSkillMod(s);return m?Math.max(0,(m.set!=null?m.set:r)+m.add):r}
+function rawBaseOf(s){
   if(s.custom)return s.base;
-  const b=SKDEF[s.key].base,c=S.chars;
+  const b=SKDEF[s.key].base,c=effChars();
   if(b==='DEX2')return (c.DEX||0)*2;
   if(b==='EDU5')return Math.min(99,(c.EDU||0)*5);
   if(b==='POW5')return (c.POW||0)*5;
@@ -1012,11 +1148,11 @@ function dbFor(t){
   return '+'+(2+Math.floor((t-41)/16))+'D6';
 }
 function derive(){
-  const c=S.chars,has=k=>c[k]!=null;
+  const c=effChars(),has=k=>c[k]!=null;
   const mythos=S.skills.find(s=>s.key==='mythos');
   const myth=mythos?totalOf(mythos):0;
   return{
-    san0:has('POW')?Math.min(99,c.POW*5):null,
+    san0:has('POW')?Math.min(99,sanPow()*5+traitSan()):null,
     idea:has('INT')?c.INT*5:null,
     luck:has('POW')?(S.luckOn?totalOf(S.skills.find(s=>s.key==='luck')):c.POW*5):null,
     know:has('EDU')?Math.min(99,c.EDU*5):null,
@@ -1028,7 +1164,7 @@ function derive(){
     piStd:has('INT')?c.INT*10:null,
     occPts:S.skillPools.occ??occCalc().points,
     piPts:S.skillPools.pi??(has('INT')?c.INT*10:null),
-    otherPts:S.skillPools.other,
+    otherPts:S.skillPools.other==null?null:S.skillPools.other+traitPts(),
     cap:S.skillPools.cap??99,
   };
 }
@@ -1068,7 +1204,7 @@ window.addEventListener('beforeunload',()=>{if(S)saveNow()});
 function renderAll(){
   $$('[data-bind]').forEach(el=>{const [a,b]=el.dataset.bind.split('.');const v=S[a][b];el.value=v==null?'':v});
   $$('[data-pool]').forEach(x=>{const v=S.skillPools[x.dataset.pool];x.value=v==null?'':v});
-  renderOccStatic();
+  renderOccStatic();renderTraits();
   selChip=null;renderChars();renderStatus();renderSkills();renderWeapons();renderPortrait();renderLuckBox();
   refresh();
 }
@@ -1083,7 +1219,7 @@ function renderChars(){
     else ctl=`<span class="slot" data-slot="${x.k}"></span>`;
     const sub=m==='points'?`ช่วง ${x.min}–${x.max}`:x.f;
     return `<div class="ch" data-ck="${x.k}">
-     <div class="k">${x.k}<span class="lv" data-lv="${x.k}"></span></div>
+     <div class="k">${x.k}<span class="lv" data-lv="${x.k}"></span></div><span class="trb" data-trb="${x.k}"></span>
      <div class="val"><input class="num" data-char="${x.k}" inputmode="numeric" value="${S.chars[x.k]??''}" aria-label="${x.k}"></div>
      <div class="th">${x.th}${LOC==='ja'?` · <span class="ja">${CHAR_JA[x.k]}</span>`:''}</div>
      <div class="foot"><span>${sub} · <span class="x5" data-x5="${x.k}">—</span></span>${ctl}</div>
@@ -1243,7 +1379,7 @@ function renderPortrait(){
 function refresh(){
   S.skills.forEach(s=>{if(s.key==='credit')s.isOcc=true});
   S.rollPool.forEach(c=>{if(c.used&&S.chars[c.used]!==c.v)c.used=null});
-  const D=derive(),c=S.chars;
+  const D=derive(),c=effChars();
   // characteristics
   CHARS.forEach(x=>{
     const v=c[x.k],card=$(`.ch[data-ck="${x.k}"]`);
@@ -1313,7 +1449,7 @@ function refresh(){
     }
     n.textContent=txt;n.classList.toggle('bad',bad);
   });
-  renderOccDyn();updLevels();updThb();
+  renderOccDyn();updLevels();updThb();updTraitDyn();
   {const w=$('#eraOtherWrap');if(w)w.classList.toggle('show',S.meta.era==='other')}
   renderWarnings(D,occU,piU);
 }
@@ -1331,7 +1467,7 @@ function renderLuckBox(){
 }
 function updateLuckBox(){
   if(!S.luckOn)return;const i=S.skills.findIndex(s=>s.key==='luck'),sk=S.skills[i];if(!sk)return;
-  const base=S.chars.POW==null?null:S.chars.POW*5;
+  const base=effChar('POW')==null?null:effChar('POW')*5;
   const b=$('#lkBase');if(b)b.textContent=base??'—';
   const t=$('#lkTot');if(t)t.textContent=base==null?'—':base+sk.occ+sk.pi+sk.other;
   const ob=$('#luckBox .occ');if(ob){ob.classList.toggle('on',sk.isOcc);ob.textContent=sk.isOcc?'★':'☆'}
@@ -1617,7 +1753,7 @@ $('#customColor').oninput=e=>applyTheme({accent:e.target.value});
 
 /* ================= PRINT ================= */
 function renderPrint(){
-  const D=derive(),c=S.chars,m=S.meta,v=x=>x==null||x===''?'':esc(x);
+  const D=derive(),c=effChars(),m=S.meta,v=x=>x==null||x===''?'':esc(x);
   const era=m.era==='other'?(m.era_other||'อื่นๆ'):({1920:'1920s',1890:'1890s',modern:'ยุคปัจจุบัน'}[m.era]||'');
   const info=[['ชื่อ',m.name],['ผู้เล่น',m.player],['อาชีพ',m.occupation],['การศึกษา',m.degrees],['บ้านเกิด',m.birthplace],['ยุค',era],['เพศ',m.sex],['อายุ',m.age],['อาการทางจิต',m.disorders]]
     .map(([a,b])=>`<div><i>${a}</i>${v(b)}</div>`).join('');
@@ -1651,6 +1787,7 @@ function renderPrint(){
     </div>
     <div class="blk"><h3>สถานะ</h3><div class="pstat">${[['SAN','สติ',san.v,D.maxSan,'เริ่มต้น '+(D.san0??'—')],['HP','พลังชีวิต',hp.v,hp.max,''],['MP','พลังเวท',mp.v,mp.max,'']]
       .map(([a,t,cv,mx,ex])=>`<div><div class="l"><b>${a}</b><small>${t}</small></div><div class="v">${cv??''}</div><div class="m">/ ${mx??'—'}<small>${ex||'สูงสุด'}</small></div></div>`).join('')}</div></div>
+${S.traitsOn&&traitsForPrint().length?`<div class="blk"><h3>เทรต (Traits · กฎเสริม)</h3><div class="ptr">${traitsForPrint().map(t=>`<div><b>${t.id?esc(t.id)+' ':''}${esc(t.name)}${t.d?' (D)':''}</b>${t.effect?' — '+esc(t.effect):''}${t.d&&t.dRoll?` · แต้มทักษะเพิ่ม ${t.dRoll}`:''}</div>`).join('')}</div></div>`:''}
     <div class="blk"><h3>ทักษะ  <span style="font-weight:400;opacity:.85">(★ = ทักษะอาชีพ · ☐ = ช่องติ๊กพัฒนา)</span></h3><div class="psk">${skg}</div></div>
   </div>
   <div class="pg">
@@ -1711,7 +1848,7 @@ $('#locTabs').addEventListener('click',e=>{const b=e.target.closest('[data-loc]'
 /* ================= BOT DATA EXPORT ================= */
 // Flat, stable, English-keyed JSON with every value already calculated.
 function botData(){
-  const D=derive(),c=S.chars,m=S.meta,nz=v=>v===''||v==null?null:v;
+  const D=derive(),c=effChars(),m=S.meta,nz=v=>v===''||v==null?null:v;
   const hp=curVal('hp',D),mp=curVal('mp',D),san=curVal('san',D);
   const skills=[],values={},seen={},later=[];
   S.skills.forEach(s=>{
@@ -1747,6 +1884,7 @@ function botData(){
     derived:{hp_max:D.hp,mp_max:D.mp,san_start:D.san0,san_max:D.maxSan,idea:D.idea,luck:D.luck,know:D.know,damage_bonus:D.db,
       dodge:totalOf(S.skills.find(s=>s.key==='dodge'))},
     current:{hp:hp.v,mp:mp.v,san:san.v},
+    traits:traitsForBot(),
     skill_values:values,
     skills,
     weapons,

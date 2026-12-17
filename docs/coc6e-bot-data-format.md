@@ -112,3 +112,10 @@ The Japanese list also has two extra skills, `meteorology` (気象学) and `engi
 ## Size
 
 A full character is about 40 KB pretty-printed and 28 KB compact. That is above Discord's 2,000-character message limit, so send it to the bot as a file attachment.
+
+## traits (optional rule)
+
+`traits` is an empty list unless the player turned on the trait system (Japanese 6e supplement クトゥルフ2015, used as a house rule).
+Each entry: `{ "id": "1-1" | null, "custom": false, "name", "detail", "effect", "drawback": true/false, "bonus_skill_points": 40 | null, "applied": "INT −5, CON +10" }`.
+`id` is the 1D6-1D10 table entry; custom traits have `id: null` and `custom: true`. `bonus_skill_points` is the rolled 1D6×10 for (D) traits.
+`characteristics` and skill values in the export already include trait effects; `effect` is the table text (6e numbers), `applied` is what the sheet actually changed on this edition.
