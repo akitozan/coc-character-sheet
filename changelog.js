@@ -1,5 +1,9 @@
 // Update log for the landing page. Newest first. Add a new entry at the top for each release.
 window.CHANGELOG = [
+  { v: '1.4.1', date: '2026-12-17', items: [
+    'ป้ายระดับการศึกษาข้าง EDU ใช้ตารางของ 6e: แรกเกิด / ไม่ได้รับการศึกษา / ม.ปลาย / ป.ตรี / ป.โท / ป.เอก / ผู้เชี่ยวชาญระดับโลก',
+    '7e: ช่วง EDU ของป้ายแปลงมาจากตาราง 6e (เพิ่มไว้ในตาราง House Rules แล้ว)'
+  ]},
   { v: '1.4.0', date: '2026-12-17', items: [
     'หน้าแรก: เพิ่มตาราง House Rules เทียบกับกฎในหนังสือหลัก (กดปุ่มเพื่อเปิด/ปิด)',
     'หน้าแรก: เพิ่มเลขเวอร์ชันและ Update Log',
