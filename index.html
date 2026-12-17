@@ -25,7 +25,10 @@ a.card:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.08);tr
 .note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:16px;font-size:14px}
 .note h3{margin:0 0 8px;font-size:16px}
 .note ul{margin:0;padding-left:18px}
-.hr{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:16px}
+.hr{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:12px}
+.hr[hidden]{display:none}
+.hrtoggle{display:block;margin:16px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.hrtoggle:hover{border-color:var(--accent)}
 .hr h3{margin:0 0 4px;font-size:18px}
 .hr .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
 .hr table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
@@ -48,82 +51,90 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px
 <body>
 <header>
   <h1>Call of Cthulhu · ชีทตัวละคร</h1>
-  <p>สร้างนักสืบ ลงแต้มทักษะ บันทึก แล้วส่งออกเป็น PDF / PNG ได้ในเบราว์เซอร์</p>
+  <p>สร้างนักสืบ จัดสรรแต้มทักษะ บันทึกข้อมูล และส่งออกเป็นไฟล์ PDF / PNG ได้โดยตรงผ่านเบราว์เซอร์</p>
 </header>
 <main>
   <div class="cards">
     <a class="card" href="coc6e.html">
       <span class="ed">6th Edition</span>
-      <h2>ชีท CoC 6e</h2>
-      <p>ค่าสถานะ 3–18 · แต้มอาชีพ EDU×20 · แต้มส่วนตัว INT×10</p>
+      <h2>ชีทตัวละคร CoC 6e</h2>
+      <p>ค่าสถานะ 3–18 · แต้มทักษะอาชีพ EDU×20 · แต้มทักษะความสนใจส่วนตัว INT×10</p>
       <ul>
-        <li>ชื่อทักษะแบบ English หรือ Japanese Localization (日本語版 6版)</li>
-        <li>ทอยค่า / ทอยแล้วเลือกช่อง / แต้มรวมจาก KP</li>
-        <li>ส่งออก Data สำหรับบอท Discord</li>
-        <li>หมวดอาชีพ (แปลงสูตรเป็นสเกล 6e)</li>
+        <li>ชื่อทักษะภาษาอังกฤษ หรือภาษาญี่ปุ่น</li>
+        <li>เลือกวิธีทอยค่าสถานะได้หลายแบบ · รองรับการกำหนดแต้มรวมโดย KP</li>
+        <li>หมวดอาชีพ (แปลงสูตรแต้มให้เข้ากับระบบ 6e)</li>
+        <li>ส่งออกข้อมูลตัวละครสำหรับบอท Discord</li>
       </ul>
       <span class="go">เปิดชีท 6e →</span>
     </a>
     <a class="card" href="coc7e.html">
       <span class="ed">7th Edition</span>
-      <h2>ชีท CoC 7e</h2>
-      <p>ค่าสถานะ ×5 · ค่า ½ และ ⅕ · Luck · Build · MOV</p>
+      <h2>ชีทตัวละคร CoC 7e</h2>
+      <p>ค่าสถานะแบบ ×5 พร้อมค่า ½ (Hard) และ ⅕ (Extreme) · Luck · Build · MOV</p>
       <ul>
-        <li>หมวดอาชีพ: สูตรแต้มอาชีพ และช่วง Credit Rating</li>
-        <li>ผลของอายุ (อายุจริง / อายุร่างกาย) · ชุดค่ามาตรฐาน · แต้มรวม 460</li>
-        <li>รับดาเมจ / Major Wound / เสีย SAN ตามกฎ 7e</li>
+        <li>หมวดอาชีพ: สูตรแต้มทักษะอาชีพและช่วง Credit Rating</li>
+        <li>คำนวณผลจากอายุจริงและอายุร่างกาย · ชุดค่าสถานะมาตรฐาน · แต้มรวม 460 แต้ม</li>
+        <li>คำนวณความเสียหาย Major Wound และการสูญเสีย SAN ตามกฎ 7e</li>
       </ul>
       <span class="go">เปิดชีท 7e →</span>
     </a>
   </div>
-  <p style="text-align:center;margin:14px 0 0;font-size:14px"><a href="#house-rules" style="color:var(--ink);font-weight:600">ดู house rule ที่ชีทนี้ใช้ ↓</a></p>
-  <section class="hr" id="house-rules">
-    <h3>House rule ของชีทนี้ เทียบกับกฎในเล่ม</h3>
-    <p class="sub">นอกเหนือจากตารางนี้ ชีทใช้ตัวเลขและกลไกตามเล่มหลักทั้งหมด · ป้าย <span class="tag opt">ตัวเลือก</span> = เปิดใช้เมื่อต้องการ ไม่เปิดก็เป็นตามเล่ม · KP มีสิทธิ์ตัดสินสุดท้ายเสมอ</p>
+  <button class="hrtoggle" id="hrBtn" type="button" aria-expanded="false" aria-controls="house-rules">ดู House Rules ของชีทนี้ ▾</button>
+  <section class="hr" id="house-rules" hidden>
+    <h3>House Rules ที่ใช้ในชีทนี้ เมื่อเทียบกับกฎในหนังสือหลัก</h3>
+    <p class="sub">นอกเหนือจากที่ระบุไว้ในตาราง ชีทนี้ยังคงใช้ตัวเลขและกลไกตามหนังสือกฎหลักทุกประการ · ตัวเลือกที่มีป้าย <span class="tag opt">ตัวเลือก</span> เปิดหรือปิดได้ตามต้องการ หากไม่เปิดใช้ จะยึดตามกฎในหนังสือหลัก · KP เป็นผู้มีอำนาจตัดสินขั้นสุดท้ายเสมอ</p>
     <table>
-      <thead><tr><th>กฎในเล่มหลัก</th><th>ชีทนี้ (house rule)</th></tr></thead>
+      <thead><tr><th>กฎในหนังสือหลัก</th><th>กติกาของชีทนี้ (House Rule)</th></tr></thead>
       <tbody>
         <tr class="grp"><td colspan="2">ทั้ง 6e และ 7e</td></tr>
-<tr><td colspan="2" class="topic">หมวดอาชีพ</td></tr>
-        <tr><td class="book">แต่ละอาชีพมีรายการทักษะอาชีพของตัวเอง · แต้มอาชีพ 6e = EDU×20 ทุกอาชีพ · 7e ใช้สูตรตามอาชีพ</td><td class="house">เลือก <b>หมวดอาชีพ</b> แทน หมวดกำหนดสูตรแต้มอาชีพ ช่วง Credit Rating และจำนวนทักษะอาชีพที่เลือกเองได้ ทักษะที่มี ⭐ เป็นแค่คำแนะนำ ไม่บังคับ · 6e ใช้สูตรเดียวกันโดยคูณค่าสถานะ ×5 ก่อน (EDU×4 = EDU×20 เดิม) · มีหมวด "อื่นๆ" สำหรับอาชีพที่ไม่เข้าหมวด</td></tr>
-<tr><td colspan="2" class="topic">แต้มทักษะ<span class="tag opt">ตัวเลือก</span></td></tr>
-        <tr><td class="book">แต้มอาชีพและแต้มความสนใจส่วนตัวตามสูตรในเล่ม</td><td class="house">KP กำหนดแต้มอาชีพ แต้มส่วนตัว แต้มพิเศษ และเพดานต่อทักษะเองได้ · ปล่อยว่าง = ใช้ตามเล่ม</td></tr>
-<tr class="grp"><td colspan="2">เฉพาะ 7e</td></tr>
-<tr><td colspan="2" class="topic">อายุ</td></tr>
-        <tr><td class="book">ช่วงอายุสำหรับสร้างตัวละครคือ 15–89 ปี ใช้อายุนั้นคิดผลของอายุ</td><td class="house">แยกเป็น <b>อายุจริง</b> (ใส่เท่าไหร่ก็ได้ หรือเป็นข้อความ เช่น "ราว 300 ปี") กับ <b>อายุร่างกาย</b> (1–89 ไม่บังคับ) ถ้าใส่อายุร่างกาย จะใช้ค่านั้นคิดผลของอายุ เหมาะกับตัวละครอมนุษย์</td></tr>
-<tr><td colspan="2" class="topic">นักสืบเด็ก (1–14 ปี)</td></tr>
-        <tr><td class="book">ไม่มีผลของอายุสำหรับช่วงต่ำกว่า 15 ปี</td><td class="house">สร้างได้ ใช้ผลของช่วง 15–19 ปี · Keeper อาจปรับค่าลงภายหลังตามอายุ</td></tr>
-<tr><td colspan="2" class="topic">ทอย Luck 2 ครั้ง (อายุ 15–19)</td></tr>
-        <tr><td class="book">ใช้ค่าที่สูงกว่าเสมอ</td><td class="house">ผู้เล่น<b>เลือกเอง</b>ว่าจะใช้ค่าไหน (เก็บผลทอยทั้งสองค่าไว้)</td></tr>
-<tr><td colspan="2" class="topic">หัก APP ตามอายุ (40 ปีขึ้นไป)<span class="tag opt">ตัวเลือก</span></td></tr>
-        <tr><td class="book">หัก APP ตามช่วงอายุเสมอ</td><td class="house">ติ๊ก "ไม่หัก APP ตามอายุ" ได้ เช่น ตัวละครสูงวัยที่ยังดูดี</td></tr>
-<tr><td colspan="2" class="topic">ค่าต่ำสุดหลังหักตามอายุ</td></tr>
-        <tr><td class="book">หักตามจำนวนที่ช่วงอายุกำหนด</td><td class="house">หักได้เต็มจำนวนเสมอ ค่าต่ำสุดหลังหักคือ <b>1</b> (ตอนกรอกหรือแบ่งแต้มยังเป็น 15–90 เหมือนเดิม)</td></tr>
-<tr class="grp"><td colspan="2">เฉพาะ 6e</td></tr>
-<tr><td colspan="2" class="topic">ค่าสถานะแบบแต้มรวม<span class="tag opt">ตัวเลือก</span></td></tr>
-        <tr><td class="book">สุ่มค่าสถานะด้วยลูกเต๋า</td><td class="house">KP กำหนดแต้มรวมให้ผู้เล่นแบ่งลงค่าสถานะเองได้</td></tr>
-<tr><td colspan="2" class="topic">Luck (LUC)<span class="tag opt">ตัวเลือก</span></td></tr>
-        <tr><td class="book">Luck = POW×5</td><td class="house">เพิ่มแต้มลง LUC ได้ ถ้าซีนาริโอหรือ KP อนุญาต</td></tr>
-<tr><td colspan="2" class="topic">รายชื่อทักษะ<span class="tag opt">ตัวเลือก</span></td></tr>
-        <tr><td class="book">รายชื่อทักษะตามเล่ม 6e ภาษาอังกฤษ</td><td class="house">โหมด Japanese Localization เพิ่ม Meteorology และ Engineering ตามฉบับญี่ปุ่น (6版) ค่าเริ่มต้นของทักษะอื่นยังเท่าเดิม</td></tr>
+        <tr><td colspan="2" class="topic">หมวดอาชีพ</td></tr>
+        <tr><td class="book">แต่ละอาชีพจะมีรายการทักษะประจำอาชีพของตัวเอง<br>· 6e: แต้มทักษะอาชีพคำนวณจาก EDU×20 สำหรับทุกอาชีพ<br>· 7e: คำนวณแต้มทักษะอาชีพตามสูตรของแต่ละอาชีพ</td><td class="house">เลือก<b>หมวดอาชีพ</b>แทน โดยหมวดจะกำหนดสูตรแต้มทักษะอาชีพ ช่วง Credit Rating และจำนวนทักษะอาชีพที่เลือกเองได้<br>· ทักษะที่มีเครื่องหมาย ⭐ เป็นเพียงคำแนะนำ ไม่ใช่ข้อบังคับ<br>· สำหรับ 6e จะใช้สูตรคำนวณรูปแบบเดียวกับ 7e โดยแปลงค่าสถานะเป็น ×5 ก่อน (EDU×4 เทียบเท่ากับ EDU×20 ในระบบเดิม)<br>· มีหมวด "อื่นๆ" สำหรับอาชีพที่ไม่ตรงกับหมวดที่กำหนดไว้</td></tr>
+        <tr><td colspan="2" class="topic">แต้มทักษะเพิ่มเติม<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">แต้มทักษะอาชีพและแต้มทักษะความสนใจส่วนตัวคำนวณตามสูตรที่กำหนดไว้ในหนังสือ</td><td class="house">KP สามารถกำหนดแต้มทักษะอาชีพ แต้มทักษะความสนใจส่วนตัว แต้มพิเศษ และเพดานแต้มของแต่ละทักษะได้เอง หากเว้นช่องไว้ ระบบจะใช้ค่ามาตรฐานตามหนังสือกฎ</td></tr>
+        <tr class="grp"><td colspan="2">เฉพาะ 7e</td></tr>
+        <tr><td colspan="2" class="topic">การกำหนดอายุ</td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดช่วงอายุสำหรับการสร้างตัวละครไว้ที่ 15–89 ปี และใช้อายุนั้นคำนวณผลกระทบจากอายุ</td><td class="house">แยกการระบุอายุออกเป็นสองส่วน<br>· <b>อายุจริง</b>: ระบุตัวเลขเท่าใดก็ได้ หรือกรอกเป็นข้อความ เช่น "ราว 300 ปี"<br>· <b>อายุร่างกาย</b>: ระบุได้ตั้งแต่ 1–89 ปี (ไม่บังคับ)<br>หากระบุอายุร่างกาย ระบบจะใช้อายุส่วนนี้คำนวณผลกระทบจากอายุ เหมาะสำหรับตัวละครที่ไม่ใช่มนุษย์หรือมีอายุขัยผิดปกติ</td></tr>
+        <tr><td colspan="2" class="topic">นักสืบเด็ก (อายุ 1–14 ปี)</td></tr>
+        <tr><td class="book">กฎมาตรฐานไม่ได้กำหนดผลกระทบจากอายุสำหรับตัวละครที่อายุต่ำกว่า 15 ปีไว้</td><td class="house">สร้างตัวละครในช่วงอายุนี้ได้ โดยใช้ผลกระทบจากอายุในช่วง 15–19 ปีเป็นเกณฑ์ ทั้งนี้ Keeper สามารถปรับลดค่าสถานะเพิ่มเติมได้ตามความเหมาะสม</td></tr>
+        <tr><td colspan="2" class="topic">ทอย Luck สองครั้ง (อายุ 15–19 ปี)</td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดให้ใช้ผลทอยที่สูงกว่า</td><td class="house">ผู้เล่น<b>เลือกเอง</b>ได้ว่าจะใช้ผลทอยครั้งใด โดยระบบจะเก็บผลทอยทั้งสองครั้งไว้</td></tr>
+        <tr><td colspan="2" class="topic">การหัก APP ตามอายุ (อายุ 40 ปีขึ้นไป)<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดให้หัก APP ตามช่วงอายุ</td><td class="house">เลือกไม่หัก APP ตามอายุได้ เช่น ตัวละครสูงวัยที่ยังคงมีรูปลักษณ์ดี</td></tr>
+        <tr><td colspan="2" class="topic">ค่าต่ำสุดหลังหักค่าสถานะตามอายุ</td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดให้หักค่าสถานะตามจำนวนที่ระบุในแต่ละช่วงอายุ</td><td class="house">หักค่าสถานะได้เต็มจำนวนเสมอ ค่าสถานะหลังหักจะไม่ต่ำกว่า <b>1</b> (ช่วงค่าสถานะขณะกรอกหรือจัดสรรแต้มยังคงเป็น 15–90 ตามเดิม)</td></tr>
+        <tr class="grp"><td colspan="2">เฉพาะ 6e</td></tr>
+        <tr><td colspan="2" class="topic">การกำหนดค่าสถานะด้วยแต้มรวม<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดให้ทอยลูกเต๋าเพื่อสุ่มค่าสถานะ</td><td class="house">KP สามารถกำหนดแต้มรวมให้ผู้เล่นนำไปจัดสรรค่าสถานะได้ด้วยตัวเอง</td></tr>
+        <tr><td colspan="2" class="topic">Luck (LUC)<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">กฎมาตรฐานกำหนดให้ Luck เท่ากับ POW×5</td><td class="house">จัดสรรแต้มให้ LUC เพิ่มเติมได้ หากได้รับอนุญาตจาก KP หรือ Scenario ที่กำลังเล่น</td></tr>
+        <tr><td colspan="2" class="topic">รายชื่อทักษะ<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">กฎมาตรฐานใช้รายชื่อทักษะภาษาอังกฤษตามหนังสือ CoC 6e</td><td class="house">โหมด Japanese Localization จะเพิ่มทักษะ Meteorology และ Engineering ตามฉบับภาษาญี่ปุ่น (6版) โดยค่าพื้นฐานของทักษะอื่นยังคงเดิม</td></tr>
       </tbody>
     </table>
-    <p class="warn">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</p>
+    <p class="warn">หมวดอาชีพเป็น House Rule ที่จัดทำขึ้นสำหรับชีทของ kaitzitt เท่านั้น ไม่แนะนำให้นำไปใช้อ้างอิงเป็นกฎมาตรฐานของระบบ</p>
     <ul class="aids">
-      <li>ตัวช่วยที่ไม่ใช่กฎ: ป้าย ต่ำ / มาตรฐาน / สูง และ ตัวเล็ก / ตัวใหญ่ ข้างค่าสถานะ ชีทแบ่งช่วงเองจากตัวเลขอ้างอิงในเล่ม (50 = คนทั่วไป, 90 = ยอดเยี่ยม)</li>
-      <li>ตัวเลข ≈ บาท ใต้ช่องเงินคิดคร่าวๆ จากเงินเฟ้อและอัตราแลกเปลี่ยน ไว้ให้เห็นภาพเท่านั้น</li>
+      <li>ป้ายกำกับ ต่ำ / มาตรฐาน / สูง และ ตัวเล็ก / ตัวใหญ่ ที่แสดงข้างค่าสถานะ เป็นเพียงตัวช่วยในการประเมินช่วงค่า โดยชีทจัดแบ่งช่วงจากตัวเลขอ้างอิงในหนังสือ (50 = คนทั่วไป, 90 = ยอดเยี่ยม)</li>
+      <li>ตัวเลขประมาณค่าเงินบาท (≈ บาท) ใต้ช่องเงิน เป็นเพียงการคำนวณคร่าวๆ จากอัตราเงินเฟ้อและอัตราแลกเปลี่ยน เพื่อช่วยให้เห็นภาพมูลค่าของเงินเท่านั้น</li>
     </ul>
   </section>
   <div class="note">
-    <h3>ควรรู้ก่อนใช้</h3>
+    <h3>ข้อควรรู้ก่อนใช้งาน</h3>
     <ul>
-      <li>ตัวละครบันทึกอัตโนมัติไว้ในเบราว์เซอร์ของเครื่องที่ใช้อยู่เท่านั้น ไม่ได้ส่งขึ้นเซิร์ฟเวอร์ใดๆ</li>
-      <li>กด "ส่งออกไฟล์" เก็บไฟล์ .json ไว้เป็นสำรอง หรือใช้ย้ายตัวละครไปเครื่องอื่นด้วย "นำเข้าไฟล์"</li>
-      <li>ถ้าล้างข้อมูลเบราว์เซอร์ ตัวละครที่ไม่ได้ส่งออกไว้จะหายไป</li>
-      <li>ใช้งานได้ดีที่สุดบน Chrome / Edge (ส่งออก PNG อาจใช้ไม่ได้บน Safari)</li>
+      <li>ข้อมูลตัวละครจะถูกบันทึกอัตโนมัติไว้ในเบราว์เซอร์ของอุปกรณ์ที่กำลังใช้งานเท่านั้น ไม่มีการส่งข้อมูลขึ้นเซิร์ฟเวอร์</li>
+      <li>แนะนำให้กด "ส่งออกไฟล์" เพื่อเก็บข้อมูลตัวละครเป็นไฟล์ .json สำหรับสำรองข้อมูล หรือใช้ "นำเข้าไฟล์" เพื่อย้ายข้อมูลไปยังอุปกรณ์อื่น</li>
+      <li>หากล้างข้อมูลเบราว์เซอร์ ข้อมูลตัวละครที่ยังไม่ได้ส่งออกเป็นไฟล์สำรองจะสูญหาย</li>
+      <li>แนะนำให้ใช้งานผ่าน Chrome หรือ Edge เนื่องจากการส่งออกไฟล์ PNG อาจไม่รองรับบน Safari</li>
     </ul>
   </div>
 </main>
 <footer>แฟนเมดสำหรับเล่น Call of Cthulhu · Call of Cthulhu เป็นเครื่องหมายการค้าของ Chaosium Inc. · คำแปลชื่อทักษะภาษาญี่ปุ่นอ้างอิงจาก noelrune</footer>
+<script>
+(function(){
+  var b=document.getElementById('hrBtn'),sec=document.getElementById('house-rules');
+  function set(open){sec.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'ซ่อน House Rules ▴':'ดู House Rules ของชีทนี้ ▾'}
+  b.addEventListener('click',function(){set(sec.hidden)});
+  if(location.hash==='#house-rules'){set(true);setTimeout(function(){sec.scrollIntoView()},0)}
+})();
+</script>
 </body>
 </html>

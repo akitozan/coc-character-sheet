@@ -431,7 +431,8 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 .thb{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;min-height:0}
 .thb:empty{display:none}
 #thbNote{margin:-6px 0 12px;font-size:12px}
-.pbg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.pbg{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.pbg span{white-space:nowrap}
 .pbg input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
 @media (max-width:680px){
   .skrow .nm{flex-wrap:wrap;row-gap:0}
@@ -450,10 +451,10 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
   <div class="sep"></div>
   <button class="btn" id="bImport" title="เปิดไฟล์ .json ที่ส่งออกไว้">นำเข้าไฟล์</button>
   <button class="btn" id="bExport" title="บันทึกตัวละครเป็นไฟล์ .json เก็บไว้">ส่งออกไฟล์</button>
-  <button class="btn" id="bBot" title="ข้อมูลตัวละครแบบอ่านง่ายสำหรับบอท Discord หรือโปรแกรมอื่น">Data บอท</button>
+  <button class="btn" id="bBot" title="ข้อมูลตัวละครสำหรับบอท Discord หรือโปรแกรมอื่น">ข้อมูลสำหรับบอท</button>
   <div class="spacer"></div>
   <span id="saveState"></span>
-  <button class="btn" id="bTheme">โทนสี</button>
+  <button class="btn" id="bTheme">ปรับโทนสี</button>
   <button class="btn" id="bPng" title="บันทึกชีทเป็นรูปภาพ .png (2 หน้าต่อกันเป็นภาพเดียว)">ส่งออก PNG</button>
   <button class="btn light" id="bPrint" title="พิมพ์ หรือบันทึกเป็น PDF">ส่งออก PDF</button>
   <input type="file" id="fileImport" accept=".json,application/json" hidden>
@@ -465,7 +466,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
     <h5>สีกระดาษ</h5>
     <div class="row">
       <button class="btn sm" data-paper="white">ขาว</button>
-      <button class="btn sm" data-paper="ivory">งาช้าง</button>
+      <button class="btn sm" data-paper="ivory">สีงาช้าง</button>
     </div>
   </div>
 </header>
@@ -478,7 +479,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
         <button data-loc="en"><b>English</b><small>6e Rulebook (Chaosium)</small></button>
         <button data-loc="ja"><b>Japanese Localization</b><small>日本語版 6版</small></button>
       </div>
-      <div class="lochint" id="locHint" style="display:none">โหมดนี้เปลี่ยนเฉพาะชื่อทักษะ (อังกฤษ / 日本語 / ไทย โดยอ้างอิงคำแปลจาก noelrune) และเพิ่ม Meteorology กับ Engineering · ค่าเริ่มต้นยังใช้ตามหนังสือกฎ 6 版 เหมือนเดิม</div>
+      <div class="lochint" id="locHint" style="display:none">โหมดนี้ใช้เปลี่ยนเฉพาะชื่อทักษะระหว่างภาษาอังกฤษ / 日本語 / ไทย (อ้างอิงคำแปลจาก noelrune) พร้อมเพิ่มทักษะ Meteorology และ Engineering ตามฉบับภาษาญี่ปุ่น โดยชื่อทักษะและค่าพื้นฐานอื่นๆ ยังคงเป็นไปตามหนังสือกฎ 6 版</div>
     </div>
     <div class="panel p-pts">
       <h4>แต้มทักษะ</h4>
@@ -488,22 +489,22 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
         <div class="bar"><i id="occBar"></i></div>
       </div>
       <div class="pts" id="ptsPi">
-        <div class="row"><span class="lbl">ความสนใจส่วนตัว</span><span class="left" id="piLeft">—</span></div>
+        <div class="row"><span class="lbl">ทักษะความสนใจส่วนตัว</span><span class="left" id="piLeft">—</span></div>
         <div class="sub">ใช้ไป <span id="piUsed">0</span> / <span id="piTotal">0</span> <span id="piSrc"></span></div>
         <div class="bar"><i id="piBar"></i></div>
       </div>
       <div class="pts" id="ptsOther">
-        <div class="row"><span class="lbl">+เพิ่ม (พิเศษ)</span><span class="left" id="otherLeft">—</span></div>
+        <div class="row"><span class="lbl">แต้มเพิ่มเติม (พิเศษ)</span><span class="left" id="otherLeft">—</span></div>
         <div class="sub">ใช้ไป <span id="otherUsed">0</span> / <span id="otherTotal">ไม่จำกัด</span></div>
         <div class="bar"><i id="otherBar"></i></div>
       </div>
     </div>
     <div class="panel">
-      <h4>ตรวจสอบ</h4>
+      <h4>ตรวจสอบข้อมูล</h4>
       <ul id="warnList"></ul>
     </div>
     <div class="panel p-nav">
-      <h4>ไปที่</h4>
+      <h4>ไปยังส่วนต่างๆ</h4>
       <nav class="toc">
         <a href="#s-info">1. ข้อมูลตัวละคร</a>
         <a href="#s-chars">2. ค่าสถานะ</a>
@@ -519,28 +520,28 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
     <!-- 1 INFO -->
     <section class="card" id="s-info">
       <h2><span class="num">1</span>ข้อมูลตัวละคร</h2>
-      <p class="hint">ข้อมูลทุกช่องบันทึกอัตโนมัติในเบราว์เซอร์นี้ · กด "ส่งออกไฟล์" เพื่อเก็บสำรองหรือย้ายไปเครื่องอื่น</p>
+      <p class="hint">ข้อมูลในทุกช่องจะถูกบันทึกอัตโนมัติไว้ในเบราว์เซอร์ กด "ส่งออกไฟล์" เพื่อสำรองข้อมูลหรือย้ายไปยังอุปกรณ์อื่น</p>
       <div class="info">
         <div class="fields">
           <div class="f s2"><label>ชื่อนักสืบ</label><input data-bind="meta.name" placeholder="เช่น Harvey Walters"></div>
           <div class="f"><label>ผู้เล่น</label><input data-bind="meta.player"></div>
-          <div class="f"><label>ยุค</label>
+          <div class="f"><label>ยุคสมัย</label>
             <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option><option value="other">อื่นๆ (ระบุเอง)</option></select></div>
-          <div class="f" id="eraOtherWrap"><label>ยุค (ระบุเอง)</label><input data-bind="meta.era_other" placeholder="เช่น ยุคเอโดะ, ค.ศ. 2077"></div>
+          <div class="f" id="eraOtherWrap"><label>ระบุยุคสมัยเอง</label><input data-bind="meta.era_other" placeholder="เช่น ยุคเอโดะ, ค.ศ. 2077"></div>
           <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
-          <div class="f s2"><label>การศึกษา / ปริญญา</label><input data-bind="meta.degrees"></div>
+          <div class="f s2"><label>การศึกษา / วุฒิการศึกษา</label><input data-bind="meta.degrees"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
           <div class="f"><label>อายุ</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
           <div class="f s2"><label>บ้านเกิด</label><input data-bind="meta.birthplace"></div>
           <div class="f s4"><label>อาการทางจิต (Mental Disorders)</label><input data-bind="meta.disorders"></div>
         </div>
         <div>
-          <div class="portrait" id="portrait" title="คลิกเพื่อใส่รูป">
-            <span id="portraitTxt">คลิกเพื่อใส่รูปตัวละคร</span>
+          <div class="portrait" id="portrait" title="คลิกเพื่อเพิ่มรูป">
+            <span id="portraitTxt">คลิกเพื่อเพิ่มรูปตัวละคร</span>
             <button class="btn sm rm" id="portraitRm">ลบรูป</button>
           </div>
           <input type="file" id="portraitFile" accept="image/*" hidden>
-          <div class="pbg"><span>สีพื้นหลังรูป</span><input type="color" id="portraitBg" value="#ffffff" title="สำหรับรูปพื้นหลังใส"><button class="btn sm ghost" id="portraitBgClr" type="button">ไม่ใส่สี</button></div>
+          <div class="pbg"><span>สีพื้นหลังรูป</span><input type="color" id="portraitBg" value="#ffffff" title="สำหรับรูปพื้นหลังใส"><button class="btn sm ghost" id="portraitBgClr" type="button">ไม่ใช้สีพื้นหลัง</button></div>
         </div>
       </div>
       <datalist id="occList"></datalist>
@@ -549,11 +550,11 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
     <!-- 2 CHARACTERISTICS -->
     <section class="card" id="s-chars">
       <h2><span class="num">2</span>ค่าสถานะ (Characteristics)</h2>
-      <p class="hint">เลือกวิธีสร้างค่าสถานะตามที่ KP กำหนด · ค่าที่คำนวณได้ด้านล่างอัปเดตทันที</p>
+      <p class="hint">เลือกวิธีสร้างค่าสถานะตามที่ KP กำหนด ค่าที่คำนวณได้จะแสดงและอัปเดตโดยอัตโนมัติ</p>
       <div class="modes" id="charModes">
-        <button data-mode="roll">🎲 ทอยลงช่องเลย</button>
-        <button data-mode="assign">🎲 ทอยแล้วเลือกช่องเอง</button>
-        <button data-mode="points">แต้มรวมจาก KP</button>
+        <button data-mode="roll">🎲 ทอยแล้วใส่ค่าสถานะตามลำดับ</button>
+        <button data-mode="assign">🎲 ทอยแล้วเลือกตำแหน่งใส่ค่าสถานะเอง</button>
+        <button data-mode="points">กำหนดแต้มรวมโดย KP</button>
       </div>
       <div class="modepanel" id="modePanel"></div>
       <div class="chars" id="chars"></div>
@@ -564,13 +565,13 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 
     <!-- 3 STATUS -->
     <section class="card" id="s-status">
-      <h2><span class="num">3</span>HP / MP / SAN ระหว่างเล่น</h2>
-      <p class="hint">ใช้ระหว่างเซสชัน · ปุ่ม −/+ ปรับทีละ 1 หรือพิมพ์ค่าลงไปตรงๆ · "รีเซ็ต" คืนค่าเต็ม</p>
+      <h2><span class="num">3</span>HP / MP / SAN ระหว่างการเล่น</h2>
+      <p class="hint">ส่วนนี้ใช้สำหรับติดตามค่าสถานะระหว่างเล่น ปุ่ม −/+ ใช้ลดหรือเพิ่มค่าทีละ 1 หรือกรอกตัวเลขที่ต้องการได้โดยตรง กด "รีเซ็ต" เพื่อคืนค่าเป็นค่าสูงสุด</p>
       <div class="status" id="status"></div>
       <div class="rules">
-        <b>กฎ SAN (6e):</b> เสีย SAN ≥ 5 จากการทอยครั้งเดียว → ทอย Idea (INT×5) ถ้าผ่าน = วิกลจริตชั่วคราว ·
-        เสีย SAN ≥ 1/5 ของค่าปัจจุบันภายใน 1 ชั่วโมงในเกม → วิกลจริตไม่มีกำหนด · SAN 0 = วิกลจริตถาวร ·
-        SAN สูงสุด = 99 − Cthulhu Mythos
+        <b>กฎ SAN (6e):</b> หากเสีย SAN ตั้งแต่ 5 แต้มขึ้นไปจากการทอยครั้งเดียว ให้ทอย Idea (INT×5) หากผ่าน จะเข้าสู่ภาวะวิกลจริตชั่วคราว ·
+        หากเสีย SAN ตั้งแต่ 1/5 ของค่า SAN ปัจจุบันขึ้นไปภายในเวลา 1 ชั่วโมงในเกม จะเข้าสู่ภาวะวิกลจริตไม่มีกำหนด · เมื่อ SAN เหลือ 0 จะเข้าสู่ภาวะวิกลจริตถาวร ·
+        ค่า SAN สูงสุดเท่ากับ 99 − Cthulhu Mythos
       </div>
     </section>
 
@@ -578,32 +579,32 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
     <section class="card" id="s-skills">
       <h2><span class="num">4</span>ทักษะ (Skills)</h2>
       <div class="steps">
-        <div><b>①</b> เลือกอาชีพ (หรือกด <b>★</b> หน้าทักษะเอง)</div>
-        <div><b>②</b> ลงแต้มช่อง <b>อาชีพ</b> ได้เฉพาะทักษะที่มี ★</div>
-        <div><b>③</b> ลงแต้มช่อง <b>ส่วนตัว</b> ได้ทุกทักษะ</div>
-        <div><b>④</b> ช่อง <b>+เพิ่ม</b> ไว้ใส่แต้มที่ได้จากการพัฒนาภายหลัง</div>
+        <div><b>①</b> เลือกอาชีพ หรือกดเครื่องหมาย <b>★</b> หน้าทักษะที่ต้องการด้วยตัวเอง</div>
+        <div><b>②</b> แต้มในช่อง <b>อาชีพ</b> สามารถจัดสรรได้เฉพาะทักษะที่มีเครื่องหมาย ★</div>
+        <div><b>③</b> แต้มในช่อง <b>ส่วนตัว</b> สามารถจัดสรรให้ทักษะใดก็ได้</div>
+        <div><b>④</b> ช่อง <b>+เพิ่ม</b> ใช้สำหรับบันทึกแต้มที่ได้รับจากการพัฒนาทักษะภายหลัง</div>
       </div>
       <div class="modepanel">
-        <div class="mp-row"><b>แต้มที่ KP ให้</b><span class="mp-hint">ช่องว่าง = ใช้ค่ามาตรฐานของ 6e · ใส่ตัวเลขเมื่อ KP กำหนดเอง · ระบบจะไม่ให้ลงแต้มเกิน</span><span style="flex:1"></span><button class="btn sm" id="poolsReset">คืนค่ามาตรฐานทั้งหมด</button></div>
+        <div class="mp-row"><b>แต้มที่ KP ให้</b><span class="mp-hint">หากเว้นช่องไว้ ระบบจะใช้ค่ามาตรฐานตามกฎ 6e หาก KP กำหนดแต้มเอง ให้กรอกตัวเลขลงในช่องที่ต้องการ ระบบจะป้องกันไม่ให้จัดสรรแต้มเกินจำนวนที่กำหนด</span><span style="flex:1"></span><button class="btn sm" id="poolsReset">คืนค่ามาตรฐานทั้งหมด</button></div>
         <div class="pools">
-          <div class="pool" data-poolbox="occ"><label>แต้มอาชีพ</label><input class="num" data-pool="occ" inputmode="numeric"><span class="pl" data-pleft="occ"></span><small data-pstd="occ"></small></div>
-          <div class="pool" data-poolbox="pi"><label>แต้มความสนใจส่วนตัว</label><input class="num" data-pool="pi" inputmode="numeric"><span class="pl" data-pleft="pi"></span><small data-pstd="pi"></small></div>
-          <div class="pool" data-poolbox="other"><label>แต้ม +เพิ่ม (พิเศษ/พัฒนา)</label><input class="num" data-pool="other" inputmode="numeric"><span class="pl" data-pleft="other"></span><small data-pstd="other"></small></div>
-          <div class="pool" data-poolbox="cap"><label>เพดานต่อทักษะ (ตอนสร้าง)</label><input class="num" data-pool="cap" inputmode="numeric"><span class="pl">%</span><small data-pstd="cap"></small></div>
+          <div class="pool" data-poolbox="occ"><label>แต้มทักษะอาชีพ</label><input class="num" data-pool="occ" inputmode="numeric"><span class="pl" data-pleft="occ"></span><small data-pstd="occ"></small></div>
+          <div class="pool" data-poolbox="pi"><label>แต้มทักษะความสนใจส่วนตัว</label><input class="num" data-pool="pi" inputmode="numeric"><span class="pl" data-pleft="pi"></span><small data-pstd="pi"></small></div>
+          <div class="pool" data-poolbox="other"><label>แต้มเพิ่มเติม (พิเศษ / จากการพัฒนา)</label><input class="num" data-pool="other" inputmode="numeric"><span class="pl" data-pleft="other"></span><small data-pstd="other"></small></div>
+          <div class="pool" data-poolbox="cap"><label>เพดานแต้มต่อทักษะ (ขณะสร้างตัวละคร)</label><input class="num" data-pool="cap" inputmode="numeric"><span class="pl">%</span><small data-pstd="cap"></small></div>
         </div>
       </div>
       <div class="occbox" id="occBox">
         <div class="occ-top">
           <div class="f"><label>หมวดอาชีพ</label><select id="occCat"></select><button class="btn" id="occPickBtn" type="button"><span id="occPickLbl">— แตะเพื่อเลือกหมวดอาชีพ —</span><span>▾</span></button></div>
-          <div class="f"><label>ชื่ออาชีพ (พิมพ์เอง)</label><input data-bind="meta.occupation" list="occList" placeholder="เช่น นักสืบเอกชนประจำย่านเมืองเก่า"></div>
+          <div class="f"><label>ชื่ออาชีพ (ระบุเอง)</label><input data-bind="meta.occupation" list="occList" placeholder="ตัวอย่าง: นักสืบเอกชนในย่านเมืองเก่า"></div>
         </div>
-        <div class="occ-hr">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>
+        <div class="occ-hr">หมวดอาชีพนี้เป็น House Rule ที่จัดทำขึ้นสำหรับชีทของ kaitzitt เท่านั้น ไม่แนะนำให้นำไปใช้อ้างอิงเป็นกฎมาตรฐาน</div>
         <div id="occDyn"></div>
       </div>
       <div class="toolbar">
         <span class="grow"></span>
-        <input id="skFilter" placeholder="ค้นหาทักษะ (ไทย/อังกฤษ)…" style="width:170px">
-        <label style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="skOnlyUsed">เฉพาะที่ลงแต้ม/อาชีพ</label>
+        <input id="skFilter" placeholder="ค้นหาทักษะ (ไทย / อังกฤษ)…" style="width:170px">
+        <label style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="skOnlyUsed">เฉพาะทักษะที่มีการจัดสรรแต้ม / ทักษะอาชีพ</label>
       </div>
       <div class="skheads">
         <div class="skhead"><span title="ทักษะอาชีพ">★</span><span class="nm">ทักษะ</span><span>ฐาน</span><span>อาชีพ</span><span>ส่วนตัว</span><span>+เพิ่ม</span><span>รวม</span><span title="ติ๊กเมื่อใช้ทักษะสำเร็จ เพื่อทอยพัฒนา">✓</span></div>
@@ -612,18 +613,18 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
       <div class="skgrid" id="skgrid"></div>
       <div class="toolbar" style="margin-top:14px">
         <button class="btn" id="addSkill">+ เพิ่มทักษะเอง</button>
-        <button class="btn" id="improve" title="สำหรับจบเซสชัน: ทอย d100 ให้ทุกทักษะที่ติ๊ก ✓ ถ้าได้มากกว่าค่าทักษะ +1D10">ทอยพัฒนาทักษะที่ติ๊ก ✓</button>
+        <button class="btn" id="improve" title="สำหรับจบเซสชัน: ทอย d100 ให้ทุกทักษะที่ติ๊ก ✓ ถ้าได้มากกว่าค่าทักษะ +1D10">ทอยผลการพัฒนาทักษะที่เลือกไว้</button>
         <span class="grow"></span>
-        <span class="legend">ทักษะหลายสาขา (ศิลปะ, งานฝีมือ, ภาษา, ขับยาน) พิมพ์ชื่อสาขาในช่องข้างชื่อ · ต้องการสาขาที่ 2 ให้กด "+ เพิ่มทักษะเอง"</span>
+        <span class="legend">สำหรับทักษะที่แบ่งออกเป็นหลายสาขา (เช่น ศิลปะ งานฝีมือ ภาษา และการขับยานพาหนะ) ให้กรอกชื่อสาขาที่ต้องการลงในช่องข้างชื่อทักษะ หากต้องการเพิ่มสาขาที่สอง ให้กด "+ เพิ่มทักษะเอง"</span>
       </div>
     </section>
 
     <!-- 5 WEAPONS -->
     <section class="card" id="s-weapons">
       <h2><span class="num">5</span>อาวุธ</h2>
-      <p class="hint">เลือกทักษะที่ใช้ แล้ว % จะดึงมาจากตารางทักษะอัตโนมัติ · Damage Bonus ปัจจุบัน: <b id="dbInline">—</b></p>
+      <p class="hint">เลือกทักษะที่ใช้กับอาวุธแต่ละชนิด แล้วค่าทักษะ (%) จะถูกดึงจากตารางทักษะโดยอัตโนมัติ · Damage Bonus ปัจจุบัน: <b id="dbInline">—</b></p>
       <table class="t" id="wTable">
-        <thead><tr><th style="width:22%">อาวุธ</th><th style="width:18%">ทักษะที่ใช้</th><th class="pc">%</th><th>ความเสียหาย</th><th>ระยะ</th><th style="width:60px">โจมตี/รอบ</th><th style="width:70px">กระสุน</th><th style="width:60px">ขัดข้อง</th><th style="width:50px">HP</th><th style="width:30px"></th></tr></thead>
+        <thead><tr><th style="width:22%">อาวุธ</th><th style="width:18%">ทักษะที่ใช้</th><th class="pc">%</th><th>ความเสียหาย</th><th>ระยะ</th><th style="width:60px">โจมตี/รอบ</th><th style="width:70px">กระสุน</th><th style="width:84px">Malfunction</th><th style="width:50px">HP</th><th style="width:30px"></th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="toolbar" style="margin-top:10px"><button class="btn" id="addW">+ เพิ่มอาวุธ</button></div>
@@ -632,7 +633,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
     <!-- 6 NOTES -->
     <section class="card" id="s-notes">
       <h2><span class="num">6</span>ประวัติ ทรัพย์สิน และบันทึก</h2>
-      <p class="hint">ทุกช่องพิมพ์ได้ยาวตามต้องการ</p>
+      <p class="hint">สามารถกรอกข้อมูลในแต่ละช่องได้โดยไม่จำกัดความยาว</p>
       <div class="grid3" style="margin-bottom:14px">
         <div class="f"><label>รายได้ต่อปี</label><input data-bind="money.income"></div>
         <div class="f"><label>เงินสด</label><input data-bind="money.cash"></div>
@@ -1517,7 +1518,7 @@ renderOccStatic();
 function setOccCat(v){S.occCat=v;S.occFormulaIdx=0;S.occStats=[];renderOccStatic();renderSkills();renderWeapons();touch();refresh();
   const c=occCat();if(c)toast(`หมวด ${c.name} · เลือกสกิลอาชีพเองได้ ${occLimit()} ตัว`,3000)}
 function openOccPicker(){
-  modal(`<h3>เลือกหมวดอาชีพ</h3><div class="occ-hr" style="margin:0 0 10px">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</div>`+
+  modal(`<h3>เลือกหมวดอาชีพ</h3><div class="occ-hr" style="margin:0 0 10px">หมวดอาชีพนี้เป็น House Rule ที่จัดทำขึ้นสำหรับชีทของ kaitzitt เท่านั้น ไม่แนะนำให้นำไปใช้อ้างอิงเป็นกฎมาตรฐาน</div>`+
     occCats().map(c=>`<button class="pickcat${c.id===S.occCat?' on':''}" data-pickcat="${esc(c.id)}"><b>${esc(c.name)}</b><small>เช่น ${esc((c.examples||[]).join(', '))}</small><small>สูตร ${esc(c.formulas.map(f=>f.map(t=>`${t.stats.join('/')}×${t.mult}`).join(' + ')).join(' หรือ '))} · Credit Rating ${(c.credit_rating||[]).join('–')}</small></button>`).join('')+
     `<button class="pickcat" data-pickcat=""><b>— ยังไม่เลือกหมวด —</b><small>ใช้สูตรมาตรฐาน ${OCC_STD}</small></button>`,true);
 }
@@ -1653,17 +1654,17 @@ function renderPrint(){
   <div class="pg">
     <div class="ttl"><h1>${v(m.name)||'Investigator'}</h1><span>${v(m.occupation)}</span></div>
     <div class="blk"><h3>อาวุธ · Damage Bonus ${D.db||'—'}</h3>
-      <table><thead><tr><th>อาวุธ</th><th>ทักษะ</th><th>%</th><th>ความเสียหาย</th><th>ระยะ</th><th>โจมตี</th><th>กระสุน</th><th>ขัดข้อง</th><th>HP</th></tr></thead>
+      <table><thead><tr><th>อาวุธ</th><th>ทักษะ</th><th>%</th><th>ความเสียหาย</th><th>ระยะ</th><th>โจมตี</th><th>กระสุน</th><th>Malfunction</th><th>HP</th></tr></thead>
       <tbody>${wrows}${blank.repeat(Math.max(1,6-S.weapons.length))}</tbody></table>
     </div>
     <div class="blk"><h3>เงินและทรัพย์สิน</h3><div class="pinfo">
       <div><i>รายได้</i>${v(M.income)}</div><div><i>เงินสด</i>${v(M.cash)}</div><div><i>เงินฝาก</i>${v(M.savings)}</div>
       <div><i>ทรัพย์สิน</i>${v(M.property)}</div><div style="grid-column:span 2"><i>อสังหาฯ</i>${v(M.realestate)}</div></div></div>
     <div class="cols2">
-      ${box('รูปลักษณ์ / บุคลิก',N.desc,24)}${box('ประวัติความเป็นมา',N.history,24)}
-      ${box('ครอบครัวและเพื่อน',N.family)}${box('ข้าวของติดตัว',N.possessions)}
-      ${box('บาดแผลและการบาดเจ็บ',N.wounds)}${box('ประวัติอาการวิกลจริต',N.insanity)}
-      ${box('คัมภีร์ตำนานที่อ่าน',N.tomes)}${box('คาถาที่รู้',N.spells)}
+      ${box('รูปลักษณ์ / บุคลิกภาพ',N.desc,24)}${box('ประวัติความเป็นมา',N.history,24)}
+      ${box('ครอบครัวและเพื่อน',N.family)}${box('สิ่งของที่พกติดตัว',N.possessions)}
+      ${box('บาดแผลและการบาดเจ็บ',N.wounds)}${box('ประวัติการสูญเสียสติ',N.insanity)}
+      ${box('คัมภีร์ตำนานที่เคยอ่าน',N.tomes)}${box('คาถาที่รู้จัก',N.spells)}
       ${box('สิ่งประดิษฐ์ลี้ลับ',N.artifacts)}${box('สิ่งมีชีวิตที่เคยพบ',N.entities)}
     </div>
     <div class="foot">พิมพ์เมื่อ ${now.toLocaleDateString('th-TH')}</div>
