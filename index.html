@@ -25,6 +25,22 @@ a.card:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.08);tr
 .note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:16px;font-size:14px}
 .note h3{margin:0 0 8px;font-size:16px}
 .note ul{margin:0;padding-left:18px}
+.hr{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:16px}
+.hr h3{margin:0 0 4px;font-size:18px}
+.hr .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.hr table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.hr th,.hr td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+.hr thead th{font-size:13px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+.hr thead th:nth-child(2){color:#7a4a00}
+.hr tr.grp td{background:#f4f5f7;font-weight:700;font-size:13px;letter-spacing:.2px;padding:6px 10px}
+.hr td.topic{display:block;border:0;padding:12px 10px 0;font-weight:700}
+.hr td.book{color:#4a525b}
+.hr td.house{background:#fff8e8;border-left:3px solid #e0a43a}
+.hr .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:8px;padding:0 7px;margin-left:4px;vertical-align:1px;background:#e8eaee;color:#4a525b}
+.hr .tag.opt{background:#e3effb;color:#1f4f8a}
+.hr .warn{margin:12px 0 0;font-size:13px;color:#7a4a00;background:#fff8e8;border-radius:8px;padding:8px 12px}
+.hr .aids{margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+@media (max-width:680px){.hr{padding:16px 14px}.hr table{font-size:13.5px}.hr th,.hr td{padding:8px 7px}}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px}
 @media (max-width:680px){.cards{grid-template-columns:1fr}header h1{font-size:24px}}
 </style>
@@ -44,6 +60,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px
         <li>ชื่อทักษะแบบ English หรือ Japanese Localization (日本語版 6版)</li>
         <li>ทอยค่า / ทอยแล้วเลือกช่อง / แต้มรวมจาก KP</li>
         <li>ส่งออก Data สำหรับบอท Discord</li>
+        <li>หมวดอาชีพ (แปลงสูตรเป็นสเกล 6e)</li>
       </ul>
       <span class="go">เปิดชีท 6e →</span>
     </a>
@@ -52,13 +69,51 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px
       <h2>ชีท CoC 7e</h2>
       <p>ค่าสถานะ ×5 · ค่า ½ และ ⅕ · Luck · Build · MOV</p>
       <ul>
-        <li>สูตรแต้มอาชีพตามอาชีพ และช่วง Credit Rating</li>
-        <li>ผลของอายุ · ชุดค่ามาตรฐาน · แต้มรวม 460</li>
+        <li>หมวดอาชีพ: สูตรแต้มอาชีพ และช่วง Credit Rating</li>
+        <li>ผลของอายุ (อายุจริง / อายุร่างกาย) · ชุดค่ามาตรฐาน · แต้มรวม 460</li>
         <li>รับดาเมจ / Major Wound / เสีย SAN ตามกฎ 7e</li>
       </ul>
       <span class="go">เปิดชีท 7e →</span>
     </a>
   </div>
+  <p style="text-align:center;margin:14px 0 0;font-size:14px"><a href="#house-rules" style="color:var(--ink);font-weight:600">ดู house rule ที่ชีทนี้ใช้ ↓</a></p>
+  <section class="hr" id="house-rules">
+    <h3>House rule ของชีทนี้ เทียบกับกฎในเล่ม</h3>
+    <p class="sub">นอกเหนือจากตารางนี้ ชีทใช้ตัวเลขและกลไกตามเล่มหลักทั้งหมด · ป้าย <span class="tag opt">ตัวเลือก</span> = เปิดใช้เมื่อต้องการ ไม่เปิดก็เป็นตามเล่ม · KP มีสิทธิ์ตัดสินสุดท้ายเสมอ</p>
+    <table>
+      <thead><tr><th>กฎในเล่มหลัก</th><th>ชีทนี้ (house rule)</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="2">ทั้ง 6e และ 7e</td></tr>
+<tr><td colspan="2" class="topic">หมวดอาชีพ</td></tr>
+        <tr><td class="book">แต่ละอาชีพมีรายการทักษะอาชีพของตัวเอง · แต้มอาชีพ 6e = EDU×20 ทุกอาชีพ · 7e ใช้สูตรตามอาชีพ</td><td class="house">เลือก <b>หมวดอาชีพ</b> แทน หมวดกำหนดสูตรแต้มอาชีพ ช่วง Credit Rating และจำนวนทักษะอาชีพที่เลือกเองได้ ทักษะที่มี ⭐ เป็นแค่คำแนะนำ ไม่บังคับ · 6e ใช้สูตรเดียวกันโดยคูณค่าสถานะ ×5 ก่อน (EDU×4 = EDU×20 เดิม) · มีหมวด "อื่นๆ" สำหรับอาชีพที่ไม่เข้าหมวด</td></tr>
+<tr><td colspan="2" class="topic">แต้มทักษะ<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">แต้มอาชีพและแต้มความสนใจส่วนตัวตามสูตรในเล่ม</td><td class="house">KP กำหนดแต้มอาชีพ แต้มส่วนตัว แต้มพิเศษ และเพดานต่อทักษะเองได้ · ปล่อยว่าง = ใช้ตามเล่ม</td></tr>
+<tr class="grp"><td colspan="2">เฉพาะ 7e</td></tr>
+<tr><td colspan="2" class="topic">อายุ</td></tr>
+        <tr><td class="book">ช่วงอายุสำหรับสร้างตัวละครคือ 15–89 ปี ใช้อายุนั้นคิดผลของอายุ</td><td class="house">แยกเป็น <b>อายุจริง</b> (ใส่เท่าไหร่ก็ได้ หรือเป็นข้อความ เช่น "ราว 300 ปี") กับ <b>อายุร่างกาย</b> (1–89 ไม่บังคับ) ถ้าใส่อายุร่างกาย จะใช้ค่านั้นคิดผลของอายุ เหมาะกับตัวละครอมนุษย์</td></tr>
+<tr><td colspan="2" class="topic">นักสืบเด็ก (1–14 ปี)</td></tr>
+        <tr><td class="book">ไม่มีผลของอายุสำหรับช่วงต่ำกว่า 15 ปี</td><td class="house">สร้างได้ ใช้ผลของช่วง 15–19 ปี · Keeper อาจปรับค่าลงภายหลังตามอายุ</td></tr>
+<tr><td colspan="2" class="topic">ทอย Luck 2 ครั้ง (อายุ 15–19)</td></tr>
+        <tr><td class="book">ใช้ค่าที่สูงกว่าเสมอ</td><td class="house">ผู้เล่น<b>เลือกเอง</b>ว่าจะใช้ค่าไหน (เก็บผลทอยทั้งสองค่าไว้)</td></tr>
+<tr><td colspan="2" class="topic">หัก APP ตามอายุ (40 ปีขึ้นไป)<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">หัก APP ตามช่วงอายุเสมอ</td><td class="house">ติ๊ก "ไม่หัก APP ตามอายุ" ได้ เช่น ตัวละครสูงวัยที่ยังดูดี</td></tr>
+<tr><td colspan="2" class="topic">ค่าต่ำสุดหลังหักตามอายุ</td></tr>
+        <tr><td class="book">หักตามจำนวนที่ช่วงอายุกำหนด</td><td class="house">หักได้เต็มจำนวนเสมอ ค่าต่ำสุดหลังหักคือ <b>1</b> (ตอนกรอกหรือแบ่งแต้มยังเป็น 15–90 เหมือนเดิม)</td></tr>
+<tr class="grp"><td colspan="2">เฉพาะ 6e</td></tr>
+<tr><td colspan="2" class="topic">ค่าสถานะแบบแต้มรวม<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">สุ่มค่าสถานะด้วยลูกเต๋า</td><td class="house">KP กำหนดแต้มรวมให้ผู้เล่นแบ่งลงค่าสถานะเองได้</td></tr>
+<tr><td colspan="2" class="topic">Luck (LUC)<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">Luck = POW×5</td><td class="house">เพิ่มแต้มลง LUC ได้ ถ้าซีนาริโอหรือ KP อนุญาต</td></tr>
+<tr><td colspan="2" class="topic">รายชื่อทักษะ<span class="tag opt">ตัวเลือก</span></td></tr>
+        <tr><td class="book">รายชื่อทักษะตามเล่ม 6e ภาษาอังกฤษ</td><td class="house">โหมด Japanese Localization เพิ่ม Meteorology และ Engineering ตามฉบับญี่ปุ่น (6版) ค่าเริ่มต้นของทักษะอื่นยังเท่าเดิม</td></tr>
+      </tbody>
+    </table>
+    <p class="warn">หมวดอาชีพเป็น house rule ของ kaitzitt ไม่แนะนำให้นำไปอ้างอิงที่อื่น</p>
+    <ul class="aids">
+      <li>ตัวช่วยที่ไม่ใช่กฎ: ป้าย ต่ำ / มาตรฐาน / สูง และ ตัวเล็ก / ตัวใหญ่ ข้างค่าสถานะ ชีทแบ่งช่วงเองจากตัวเลขอ้างอิงในเล่ม (50 = คนทั่วไป, 90 = ยอดเยี่ยม)</li>
+      <li>ตัวเลข ≈ บาท ใต้ช่องเงินคิดคร่าวๆ จากเงินเฟ้อและอัตราแลกเปลี่ยน ไว้ให้เห็นภาพเท่านั้น</li>
+    </ul>
+  </section>
   <div class="note">
     <h3>ควรรู้ก่อนใช้</h3>
     <ul>
