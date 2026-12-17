@@ -49,7 +49,9 @@ Occupation categories come from `data/occupations.json` in the sheet repo — a 
 
 - `method`: `"roll"` | `"roll_assign"` | `"quickfire"` | `"pointbuy"`.
 - `characteristics` (below) are the final values: before-age − `deduct` + EDU gained from `edu_rolls`.
-- `luck_rolls` has two values when the age rule "roll Luck twice, keep the higher" was used, and is empty when the player typed Luck by hand.
+- `luck_rolls` has two values when the age rule "roll Luck twice" was used (ages 1–19). The player picks which one to use, so `characteristics.LUCK` may be either value. It is empty when the player typed Luck by hand.
+- `age_effects.skip_app_deduction` is true when the player ticked "don't reduce APP for age". `age_effects.child` is true for ages 1–14, which use the 15–19 effects; the Keeper may lower values later.
+- Age deductions always apply in full; a characteristic can drop as low as 1.
 
 ## Characteristics (7e scale, already ×5)
 

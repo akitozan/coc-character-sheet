@@ -522,6 +522,8 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
 #occPickBtn{display:none}
 @media (max-width:680px){#occCat{display:none}#occPickBtn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;font-size:15px;text-align:left}}
 
+.agebox .lpick{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.agebox .noapp{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -604,7 +606,7 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
             <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option><option value="other">อื่นๆ (ระบุเอง)</option></select></div>
           <div class="f" id="eraOtherWrap"><label>ยุค (ระบุเอง)</label><input data-bind="meta.era_other" placeholder="เช่น ยุคเอโดะ, ค.ศ. 2077"></div>
           <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
-          <div class="f"><label>อายุ (15–89)</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
+          <div class="f"><label>อายุ (1–89)</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
           <div class="f s2"><label>ที่อยู่ปัจจุบัน</label><input data-bind="meta.residence"></div>
           <div class="f s2"><label>บ้านเกิด</label><input data-bind="meta.birthplace"></div>
@@ -983,6 +985,9 @@ function updThb(){
 }
 // portrait background colour (for transparent PNGs)
 function applyPortraitBg(){const p=$('#portrait');if(p)p.style.background=S.meta.portrait_bg||'';const c=$('#portraitBg');if(c&&S.meta.portrait_bg)c.value=S.meta.portrait_bg}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lpick]');if(!b)return;
+  const v=(S.luckRolls||[])[+b.dataset.lpick];if(v==null)return;S.luck=v;S.cur.luck=null;
+  S.ageLog=`Luck ทอยได้ ${S.luckRolls.join(' และ ')} → เลือกใช้ ${v}`;syncCharInputs();touch();refresh()});
 /* ================= MODEL ================= */
 function defaultWeapons(){return [{name:'Unarmed (มือเปล่า)',skill:'brawl',dmg:'1D3+DB',range:'ประชิด',atk:'1',ammo:'',malf:''}]}
 function normalize(c){
@@ -1002,6 +1007,7 @@ function normalize(c){
     // creation record (for the bot's character file): age deductions per stat, each EDU improvement roll, Luck rolls
     ageDeduct:(()=>{const d={};const src=c.ageDeduct&&typeof c.ageDeduct==='object'?c.ageDeduct:{};['STR','CON','DEX','APP','SIZ','EDU'].forEach(k=>{const v=int0(src[k]);if(v>0)d[k]=v});return d})(),
     eduRolls:Array.isArray(c.eduRolls)?c.eduRolls.filter(r=>r&&typeof r==='object').map(r=>{const o={d100:int0(r.d100),improved:!!r.improved};if(r.improved)o.d10=int0(r.d10);return o}):[],
+    noAppAge:!!c.noAppAge,
     luckRolls:Array.isArray(c.luckRolls)?c.luckRolls.map(int0).filter(v=>v>0):[],
     weapons:Array.isArray(c.weapons)?c.weapons.filter(w=>w&&typeof w==='object').map(w=>Object.assign({name:'',skill:'',dmg:'',range:'',atk:'1',ammo:'',malf:''},w)):defaultWeapons(),
     notes:Object.assign({desc:'',desc_hair:'',desc_height:'',desc_build:'',desc_clothing:'',backstory:'',ideology:'',people:'',locations:'',treasured:'',traits:'',injuries:'',phobias:'',arcane:'',encounters:'',gear:'',other:''},c.notes||{}),
@@ -1056,8 +1062,8 @@ function dbBuild(t){
 }
 function ageInfo(age){
   if(age==null)return null;
-  if(age<15||age>89)return{bad:true};
-  if(age<20)return{edu:0,young:true,dedFrom:'STR และ/หรือ SIZ',ded:5,eduMinus:5,app:0,mov:0};
+  if(age<1||age>89)return{bad:true};
+  if(age<20)return{edu:0,young:true,child:age<15,dedFrom:'STR และ/หรือ SIZ',ded:5,eduMinus:5,app:0,mov:0};
   if(age<40)return{edu:1,ded:0,app:0,mov:0};
   if(age<50)return{edu:2,ded:5,app:5,mov:1};
   if(age<60)return{edu:3,ded:10,app:10,mov:2};
@@ -1205,6 +1211,7 @@ function rollSet(){
 }
 function quickSet(){newPool(QUICK.map(v=>({v,g:'q',used:null})))}
 // value a stat had before age effects: final + deducted − EDU gained from improvement rolls
+const finalMin=k=>{const x=CHARS.find(c=>c.k===k);return Math.max(1,x.min-((S.ageDeduct||{})[k]||0)+(k==='EDU'?(S.ageEduGain||0):0))};
 const baseStat=k=>S.chars[k]==null?null:S.chars[k]+((S.ageDeduct||{})[k]||0)-(k==='EDU'?(S.ageEduGain||0):0);
 const poolUsed=()=>CHARS.reduce((t,x)=>t+(baseStat(x.k)||0),0);
 function resetAge(keys){ // stats re-rolled or cleared: their age effects no longer apply
@@ -1216,13 +1223,13 @@ function stepPoints(k,d){
   if(d>0){
     if(v==null){if(left<x.min){toast(`แต้มเหลือไม่พอ (ต้องใช้อย่างน้อย ${x.min})`);return}v=x.min}
     else{const add=Math.min(d,x.max+(k==='EDU'?(S.ageEduGain||0):0)-v,left);if(add<=0){toast(v>=x.max?`${k} สูงสุดได้ ${x.max}`:'แต้มรวมหมดแล้ว');return}v+=add}
-  }else{if(v==null)return;v=Math.max(x.min,v+d)}
+  }else{if(v==null)return;v=Math.max(finalMin(k),v+d)}
   S.chars[k]=v;syncCharInputs();touch();refresh();
 }
 function clampPoints(k){
   const x=CHARS.find(c=>c.k===k),v=S.chars[k];if(v==null)return;
-  let nv=Math.min(x.max+(k==='EDU'?(S.ageEduGain||0):0),Math.max(x.min,v));
-  nv=Math.min(nv,poolTotal()-(poolUsed()-(baseStat(k)||0))-((S.ageDeduct||{})[k]||0)+(k==='EDU'?(S.ageEduGain||0):0));if(nv<x.min){nv=null;toast(`แต้มรวมเหลือไม่พอสำหรับ ${k}`)}
+  const fm=finalMin(k);let nv=Math.min(x.max+(k==='EDU'?(S.ageEduGain||0):0),Math.max(fm,v));
+  nv=Math.min(nv,poolTotal()-(poolUsed()-(baseStat(k)||0))-((S.ageDeduct||{})[k]||0)+(k==='EDU'?(S.ageEduGain||0):0));if(nv<fm){nv=null;toast(`แต้มรวมเหลือไม่พอสำหรับ ${k}`)}
   if(nv!==v){S.chars[k]=nv;if(nv!=null)toast(`${k} ปรับเป็น ${nv} (ช่วง ${x.min}–${x.max} และไม่เกินแต้มที่เหลือ)`,3000);syncCharInputs();touch();refresh()}
 }
 function clampSkill(i,f){
@@ -1325,7 +1332,7 @@ function refresh(){
   CHARS.forEach(x=>{
     const v=c[x.k],card=$(`.ch[data-ck="${x.k}"]`);
     $(`[data-hf="${x.k}"]`).innerHTML=v==null?'½ — · ⅕ —':`½ <b>${half(v)}</b> · ⅕ <b>${fifth(v)}</b>`;
-    const out=v!=null&&(v<x.min||v>99);
+    const out=v!=null&&(v<1||baseStat(x.k)<x.min||v>99);
     card.classList.toggle('bad',out);card.title=out?`ค่าปกติอยู่ระหว่าง ${x.min}–${x.max}`:'';
   });
   const dv=(v,l,e)=>`<div class="dv"><b>${v==null?'—':v}</b><span>${l}</span><em>${e}</em></div>`;
@@ -1339,7 +1346,7 @@ function refresh(){
     const u=poolUsed(),p=poolTotal(),l=$('#poolLeft');$('#poolUsed').textContent=u;
     l.textContent=p-u;l.classList.toggle('over',u>p);l.classList.toggle('done',u===p);
     CHARS.forEach(x=>{const v=S.chars[x.k],left=p-u,pl=$(`[data-pm="${x.k}"][data-d="5"]`),mi=$(`[data-pm="${x.k}"][data-d="-5"]`);
-      if(pl)pl.disabled=v==null?left<x.min:(v>=x.max||left<=0);if(mi)mi.disabled=v==null||v<=x.min});
+      if(pl)pl.disabled=v==null?left<x.min:(v>=x.max||left<=0);if(mi)mi.disabled=v==null||v<=finalMin(x.k)});
   }
   renderTray();
   // skill points
@@ -1391,23 +1398,27 @@ function refresh(){
 function ageNeeds(ai){ // which stats take deductions in this bracket, and how much in total
   if(!ai||ai.bad)return null;
   if(ai.young)return{groups:[{keys:['STR','SIZ'],total:ai.ded},{keys:['EDU'],total:ai.eduMinus}]};
-  const g=[];if(ai.ded)g.push({keys:['STR','CON','DEX'],total:ai.ded});if(ai.app)g.push({keys:['APP'],total:ai.app});
+  const g=[];if(ai.ded)g.push({keys:['STR','CON','DEX'],total:ai.ded});if(ai.app&&!S.noAppAge)g.push({keys:['APP'],total:ai.app});
   return{groups:g};
 }
 function renderAge(){
   const age=S.meta.age,ai=ageInfo(age),box=$('#ageBox');
-  const key=ai==null?'none':ai.bad?'bad':`${age}|${!!S.ageLog}`;
+  const key=ai==null?'none':ai.bad?'bad':`${age}|${!!S.ageLog}|${S.noAppAge}|${(S.luckRolls||[]).join(',')}|${S.luck}`;
   if(box.dataset.k!==key){
     box.dataset.k=key;
-    if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (15–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
-    if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุตามกฎ 7e ต้องอยู่ระหว่าง 15–89 ปี</div>';return}
+    if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (1–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
+    if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุต้องอยู่ระหว่าง 1–89 ปี</div>';return}
     const L=[];
-    if(ai.young){L.push('ทอย Luck 2 ครั้ง เลือกค่าที่สูงกว่า')}
+    if(ai.child)L.push('<b>นักสืบเด็ก</b>: ใช้ผลของช่วงอายุ 15–19 · Keeper อาจปรับค่าลงภายหลังตามอายุ');
+    if(ai.young){L.push('ทอย Luck 2 ครั้ง แล้วเลือกเองว่าจะใช้ค่าไหน')}
     else{L.push(`ทอยพัฒนา EDU ${ai.edu} ครั้ง (ทอย d100 ได้มากกว่า EDU → +1D10)`);if(ai.mov)L.push(`MOV −${ai.mov} (คำนวณให้แล้ว)`)}
     const need=ageNeeds(ai);
     const ded=need.groups.map((g,gi)=>`<div class="row ded-row"><span>หัก${g.keys.length>1?`รวม <b>${g.total}</b> จาก ${g.keys.join(' / ')} (แบ่งได้)`:` ${g.keys[0]} <b>${g.total}</b>`}:</span>${g.keys.map(k=>`<label class="ded">${k} −<input class="num" data-ded="${k}" inputmode="numeric"></label>`).join('')}<span class="ded-st" data-dedst="${gi}"></span></div>`).join('');
-    const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง เอาค่าสูง</button>`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
-    box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${ded}<div style="font-size:12px">ใส่จำนวนที่หักในช่อง ระบบจะลดค่าสถานะให้และจำไว้ว่าหักจากตัวไหน (ทำหลังลงค่าสถานะเสร็จ)</div>`;
+    const LR=S.luckRolls||[];
+    const pick=ai.young&&LR.length===2?`<span class="lpick">ทอยได้ ${LR.map((v,i)=>`<button class="btn sm${S.luck===v&&(i===0||LR[0]!==v)?' primary':''}" data-lpick="${i}">${S.luck===v&&(i===0||LR[0]!==v)?'✓ ':''}ใช้ ${v}</button>`).join(' ')}</span>`:'';
+    const appOpt=ai.app?`<label class="noapp"><input type="checkbox" id="noAppAge"${S.noAppAge?' checked':''}> ไม่หัก APP ตามอายุ (เช่น ตัวละครสูงวัยที่ยังดูดี)</label>`:'';
+    const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง</button>${pick}`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
+    box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${ded}${appOpt}<div style="font-size:12px">ใส่จำนวนที่หักในช่อง ระบบจะลดค่าสถานะให้และจำไว้ว่าหักจากตัวไหน (ทำหลังลงค่าสถานะเสร็จ)</div>`;
   }
   if(ai==null||ai.bad)return;
   const need=ageNeeds(ai),D=S.ageDeduct||{};
@@ -1427,7 +1438,7 @@ function renderWarnings(D,occU,piU,otU){
   const miss=CHARS.filter(x=>c[x.k]==null).map(x=>x.k);
   if(miss.length)W.push(['','ยังไม่กรอก: '+miss.join(', ')]);
   if(S.luck==null)W.push(['','ยังไม่ได้ทอย Luck']);
-  CHARS.forEach(x=>{const v=c[x.k];if(v!=null&&(v<x.min||v>99))W.push(['',`${x.k} = ${v} อยู่นอกช่วงปกติ (${x.min}–${x.max})`])});
+  CHARS.forEach(x=>{const v=c[x.k];if(v!=null&&(v<1||baseStat(x.k)<x.min||v>99))W.push(['',`${x.k} = ${v} อยู่นอกช่วงปกติ (${x.min}–${x.max})`])});
   if(S.charMode==='points'){const u=poolUsed(),p=poolTotal();
     if(u>p)W.push(['err',`ค่าสถานะใช้เกินแต้มรวม ${u-p} แต้ม`]);else if(u<p)W.push(['',`แต้มค่าสถานะเหลือ ${p-u}`]);}
   if(S.charMode==='assign'&&S.rollPool.length){const f=S.rollPool.filter(c=>!c.used).length;if(f)W.push(['',`ชุดค่ายังไม่ได้วาง ${f} ค่า`])}
@@ -1443,9 +1454,10 @@ function renderWarnings(D,occU,piU,otU){
    if(c&&occCalc().parts.some(p=>p.auto))W.push(['','ยังไม่ได้เลือกค่าสถานะในสูตรอาชีพ (ตอนนี้ใช้ค่าที่สูงสุดให้ก่อน)']);
    if(c&&crs&&Array.isArray(c.credit_rating)){const t=totalOf(crs);if(t<c.credit_rating[0]||t>c.credit_rating[1])W.push(['err',`Credit Rating ${t} อยู่นอกช่วงของหมวด (${c.credit_rating[0]}–${c.credit_rating[1]})`])}}
   const bad=S.skills.filter(s=>!s.isOcc&&s.occ>0);if(bad.length)W.push(['err','มีแต้มอาชีพในทักษะที่ไม่ใช่อาชีพ: '+bad.map(s=>skillName(s,false)).join(', ')]);
-  const ai=ageInfo(S.meta.age);if(ai&&ai.bad)W.push(['err','อายุต้องอยู่ระหว่าง 15–89']);
+  const ai=ageInfo(S.meta.age);if(ai&&ai.bad)W.push(['err','อายุต้องอยู่ระหว่าง 1–89']);
   if(ai&&!ai.bad){const need=ageNeeds(ai),D=S.ageDeduct||{};need.groups.forEach(g=>{const sum=g.keys.reduce((t,k)=>t+(D[k]||0),0);if(sum!==g.total)W.push(['',`หักค่าสถานะตามอายุ ${g.keys.join('/')}: ${sum}/${g.total}`])})}
-  if(ai&&!ai.bad&&(ai.edu||ai.young)&&!S.ageLog)W.push(['',ai.young?'ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ':`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
+  if(ai&&ai.young){const LR=S.luckRolls||[];if(LR.length!==2)W.push(['','ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ']);else if(!LR.includes(S.luck))W.push(['','ทอย Luck 2 ครั้งแล้ว · ยังไม่ได้เลือกว่าจะใช้ค่าไหน'])}
+  else if(ai&&!ai.bad&&ai.edu&&!S.ageLog)W.push(['',`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
   if(!S.meta.name)W.push(['','ยังไม่ได้ตั้งชื่อตัวละคร']);
   if(!miss.length&&D.occPts&&occU<D.occPts)W.push(['',`แต้มอาชีพเหลือ ${D.occPts-occU}`]);
   if(!miss.length&&D.piPts&&piU<D.piPts)W.push(['',`แต้มส่วนตัวเหลือ ${D.piPts-piU}`]);
@@ -1480,7 +1492,9 @@ document.addEventListener('input',e=>{
   if(el.dataset.ded){const k=el.dataset.ded,nv=Math.max(0,int0(el.value)),old=(S.ageDeduct||{})[k]||0;
     if(S.chars[k]==null){toast(`กรอก ${k} ก่อน`);el.value='';return}
     S.ageDeduct=S.ageDeduct||{};if(nv)S.ageDeduct[k]=nv;else delete S.ageDeduct[k];
-    S.chars[k]-=nv-old;syncCharInputs();touch();refresh();return}
+    const cap=S.chars[k]+old-1;let n2=Math.min(nv,cap);if(n2!==nv){toast(`${k} ต่ำสุดได้ 1 · หักได้สูงสุด ${cap}`,3000);el.value=n2||''}
+    if(n2)S.ageDeduct[k]=n2;else delete S.ageDeduct[k];
+    S.chars[k]-=n2-old;syncCharInputs();touch();refresh();return}
   if(el.id==='luckIn'){S.luck=intN(el.value);S.luckRolls=[];touch();refresh();return}
   if(el.dataset.char){const k=el.dataset.char;S.chars[k]=intN(el.value);
     if(S.charMode==='assign')S.rollPool.forEach(c=>{if(c.used===k&&c.v!==baseStat(k))c.used=null});
@@ -1523,7 +1537,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   if(S&&S.charMode==='assign'&&selChip!=null&&!e.target.closest('[data-chip]')){const card=e.target.closest('.ch');if(card&&card.dataset.ck!=='LUCK'){assignChip(selChip,card.dataset.ck);return}}
-  const t=e.target.closest('button,[data-roll],[data-chip]');if(!t||!S)return;
+  const t=e.target.closest('button,[data-roll],[data-chip],#noAppAge');if(!t||!S)return;
   const ds=t.dataset;
   if(ds.ofi!=null&&ds.ofi!==''){S.occFormulaIdx=+ds.ofi;S.occStats=[];touch();refresh();return}
   if(ds.ost){const [ti,st]=ds.ost.split(':');S.occStats=Array.isArray(S.occStats)?S.occStats:[];S.occStats[+ti]=st;touch();refresh();return}
@@ -1546,7 +1560,12 @@ document.addEventListener('click',e=>{
       if(S.luck!=null&&!confirm('ทอย Luck ใหม่? ค่าเดิมจะถูกแทนที่'))return;
       S.luck=roll(3,6)*5;S.luckRolls=[S.luck];S.cur.luck=null;syncCharInputs();touch();refresh();toast(`Luck = ${S.luck}`);return;
     case 'luck2':{
-      const a=roll(3,6)*5,b=roll(3,6)*5;S.luck=Math.max(a,b);S.luckRolls=[a,b];S.cur.luck=null;S.ageLog=`Luck ทอยได้ ${a} และ ${b} → ใช้ ${S.luck}`;syncCharInputs();touch();refresh();return}
+      if((S.luckRolls||[]).length===2&&!confirm('ทอย Luck 2 ครั้งใหม่? ค่าเดิมจะถูกแทนที่'))return;
+      const a=roll(3,6)*5,b=roll(3,6)*5;S.luck=null;S.luckRolls=[a,b];S.cur.luck=null;S.ageLog='';syncCharInputs();touch();refresh();toast(`ทอยได้ ${a} และ ${b} · กดเลือกค่าที่จะใช้`,3500);return}
+    case 'noAppAge':{
+      S.noAppAge=t.checked;const D=S.ageDeduct||{};
+      if(S.noAppAge&&D.APP){if(S.chars.APP!=null)S.chars.APP+=D.APP;delete D.APP;syncCharInputs()}
+      touch();refresh();return}
     case 'eduCheck':{
       const ai=ageInfo(S.meta.age);if(S.chars.EDU==null){toast('กรอก EDU ก่อน');return}
       if(S.ageLog&&!confirm('ทอยพัฒนา EDU ไปแล้ว ทอยซ้ำอีกรอบ?'))return;
@@ -1901,7 +1920,7 @@ function botData(){
     creation:{
       method:S.charMode==='points'?'pointbuy':S.charMode==='assign'?(S.rollPool.some(c=>c.g==='q')?'quickfire':'roll_assign'):'roll',
       characteristics_before_age:Object.fromEntries(CHARS.map(x=>[x.k,baseStat(x.k)])),
-      age_effects:{edu_rolls:(S.eduRolls||[]).map(r=>({...r})),deduct:{...(S.ageDeduct||{})}},
+      age_effects:{edu_rolls:(S.eduRolls||[]).map(r=>({...r})),deduct:{...(S.ageDeduct||{})},skip_app_deduction:!!S.noAppAge,child:!!(ageInfo(S.meta.age)||{}).child},
       luck_rolls:[...(S.luckRolls||[])]},
     occupation_skills:S.skills.filter(s=>s.isOcc&&s.key!=='credit').map(canonName),
     personal_description:{hair_eyes_skin:nz(S.notes.desc_hair),height:nz(S.notes.desc_height),build:nz(S.notes.desc_build),clothing:nz(S.notes.desc_clothing),other:nz(S.notes.desc)},
