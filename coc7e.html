@@ -1084,7 +1084,7 @@ function renderTraits(){
       <div class="trdt">${esc(d.detail||'')}</div><div class="tref"><b>ผล:</b> ${esc(d.effect||'')}</div>
       ${at?`<div class="trauto ok">✓ ชีทคำนวณให้แล้ว: ${esc(at)}</div>`:''}
       ${man?`<div class="trauto todo">✎ ทำเอง: ${esc(man.text)} = <b data-trman="${esc(man.formula)}">—</b> <small>(${esc(fmtF(man.formula))})</small></div>`:''}
-      ${!at&&!man?'<div class="trauto note">ผลระหว่างเล่น / เนื้อเรื่อง · ชีทไม่ได้คำนวณ แสดงไว้ใน PDF / PNG</div>':''}${dRow(d,i,t)}</div>`};
+      ${!at&&!man?'<div class="trauto note">ชีทไม่ได้คำนวณค่าไว้ให้ โปรดจำไว้ใช้ระหว่างเล่นเอง</div>':''}${dRow(d,i,t)}</div>`};
   function dRow(d,i,t){t=t||d;if(!d.d)return '';return `<div class="trauto d">(D) ได้แต้มทักษะเพิ่ม 1D6×10: ${t.dRoll?`<b>${t.dRoll}</b> แต้ม (${S.skillPools.other==null?'ลงในช่อง +เพิ่ม ได้':'บวกเข้าช่อง "แต้มเพิ่มเติม" แล้ว'}) <button class="btn sm ghost" data-trdroll="${i}">ทอยใหม่</button>`:`<button class="btn sm" data-trdroll="${i}">🎲 ทอย 1D6×10</button>`}</div>`}
   box.innerHTML=`<label class="trsw"><input type="checkbox" id="traitsOn" ${on?'checked':''}> <b>ใช้ระบบเทรต (Traits)</b> <span class="tag-opt">ตัวเลือก · House Rule</span></label>`+(on?`
     <div class="trinfo">ระบบเทรตเป็น<b>กฎเสริมฝั่งญี่ปุ่น</b> จากหนังสือเสริม クトゥルフ2015 (สำหรับ 6e) ไม่มีในหนังสือหลักภาษาอังกฤษของ Chaosium ทั้ง 6e และ 7e · ชีทนี้ใช้เป็น House Rule${TR_ED==='7e'?' (7e ใช้ค่าที่แปลงจาก 6e: ค่าสถานะ ×5)':''}<br>
