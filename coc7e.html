@@ -606,7 +606,8 @@ table.t .pc{font-weight:700;text-align:center;width:54px}
             <select data-bind="meta.era"><option value="1920">1920s (คลาสสิก)</option><option value="1890">1890s (Gaslight)</option><option value="modern">ยุคปัจจุบัน</option><option value="other">อื่นๆ (ระบุเอง)</option></select></div>
           <div class="f" id="eraOtherWrap"><label>ยุค (ระบุเอง)</label><input data-bind="meta.era_other" placeholder="เช่น ยุคเอโดะ, ค.ศ. 2077"></div>
           <div class="f s2"><label>อาชีพ</label><input data-bind="meta.occupation" list="occList" placeholder="พิมพ์เอง หรือกรอกในส่วนทักษะ"></div>
-          <div class="f"><label>อายุ (1–89)</label><input data-bind="meta.age" data-type="num" inputmode="numeric"></div>
+          <div class="f"><label>อายุ</label><input data-bind="meta.age" placeholder="เช่น 32, 300, ไม่ทราบ"></div>
+          <div class="f"><label>อายุร่างกาย <small style="font-weight:400;color:var(--muted)">(ไม่บังคับ)</small></label><input data-bind="meta.body_age" data-type="num" inputmode="numeric" placeholder="1–89 · ว่าง = ตามอายุ" title="ใช้คิดผลของอายุแทนอายุจริง เช่น ตัวละครอมนุษย์"></div>
           <div class="f"><label>เพศ</label><input data-bind="meta.sex"></div>
           <div class="f s2"><label>ที่อยู่ปัจจุบัน</label><input data-bind="meta.residence"></div>
           <div class="f s2"><label>บ้านเกิด</label><input data-bind="meta.birthplace"></div>
@@ -994,7 +995,7 @@ function normalize(c){
   c=c&&typeof c==='object'?c:{};
   const o={
     id:c.id||uid(),created:c.created||Date.now(),updated:c.updated||Date.now(),
-    meta:Object.assign({era_other:'',name:'',display_name:'',player:'',occupation:'',residence:'',birthplace:'',sex:'',age:null,era:'1920',portrait:'',portrait_bg:'',doc_url:''},c.meta||{}),
+    meta:Object.assign({era_other:'',name:'',display_name:'',player:'',occupation:'',residence:'',birthplace:'',sex:'',age:null,era:'1920',portrait:'',portrait_bg:'',body_age:null,doc_url:''},c.meta||{}),
     chars:{},luck:intN(c.luck),
     cur:Object.assign({hp:null,mp:null,san:null,luck:null},c.cur||{}),
     cond:Object.assign({major:false,uncon:false,dying:false,tempIns:false,indefIns:false},c.cond||{}),
@@ -1016,10 +1017,10 @@ function normalize(c){
   CHARS.forEach(x=>{o.chars[x.k]=intN((c.chars||{})[x.k])});
   ['hp','mp','san','luck'].forEach(k=>{o.cur[k]=intN(o.cur[k])});
   Object.keys(o.cond).forEach(k=>o.cond[k]=!!o.cond[k]);
-  o.meta.age=intN(o.meta.age);
+  o.meta.age=normAge(o.meta.age);o.meta.body_age=intN(o.meta.body_age);
   // hardening for imported files: plain strings only, safe portrait, known keys only
   const str=v=>v==null||typeof v==='object'?'':String(v);
-  ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(k==='age')return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
+  ['meta','notes','money'].forEach(g=>Object.keys(o[g]).forEach(k=>{if(g==='meta'&&(k==='age'||k==='body_age'))return;const v=o[g][k];o[g][k]=v==null?'':(typeof v==='object'?'':String(v))}));
   if(!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(o.meta.portrait))o.meta.portrait='';
   if(!/^#[0-9a-fA-F]{6}$/.test(o.meta.portrait_bg))o.meta.portrait_bg='';
   if(!['1920','1890','modern','other'].includes(o.meta.era))o.meta.era='1920';
@@ -1060,6 +1061,13 @@ function dbBuild(t){
   if(t<=164)return['+1D4','+1'];if(t<=204)return['+1D6','+2'];
   const k=Math.floor((t-205)/80);return['+'+(2+k)+'D6','+'+(3+k)];
 }
+// actual age: any number, or text such as "ราว 300 ปี"; body age (optional, 1–89) drives the rules
+function normAge(v){if(v==null||typeof v==='object')return null;if(typeof v==='number')return Number.isFinite(v)?Math.round(v):null;
+  const t=String(v).trim().slice(0,40);if(!t)return null;return /^\d{1,7}$/.test(t)?+t:t}
+const realAgeNum=()=>typeof S.meta.age==='number'?S.meta.age:null;
+const ruleAge=()=>S.meta.body_age!=null?S.meta.body_age:realAgeNum();
+const bodyDiffers=()=>S.meta.body_age!=null&&S.meta.body_age!==S.meta.age;
+function ageLabel(m){const a=m.age==null?'':String(m.age);return m.body_age!=null&&m.body_age!==m.age?`${a||'—'} (ร่างกาย ${m.body_age})`:a}
 function ageInfo(age){
   if(age==null)return null;
   if(age<1||age>89)return{bad:true};
@@ -1080,7 +1088,7 @@ function derive(){
   let mov=null;
   if(has('STR')&&has('DEX')&&has('SIZ')){
     mov=(c.STR<c.SIZ&&c.DEX<c.SIZ)?7:(c.STR>c.SIZ&&c.DEX>c.SIZ)?9:8;
-    const ai=ageInfo(S.meta.age);if(ai&&!ai.bad)mov-=ai.mov;
+    const ai=ageInfo(ruleAge());if(ai&&!ai.bad)mov-=ai.mov;
   }
   const db=has('STR')&&has('SIZ')?dbBuild(c.STR+c.SIZ):null;
   const dodge=S.skills.find(s=>s.key==='dodge');
@@ -1402,12 +1410,12 @@ function ageNeeds(ai){ // which stats take deductions in this bracket, and how m
   return{groups:g};
 }
 function renderAge(){
-  const age=S.meta.age,ai=ageInfo(age),box=$('#ageBox');
-  const key=ai==null?'none':ai.bad?'bad':`${age}|${!!S.ageLog}|${S.noAppAge}|${(S.luckRolls||[]).join(',')}|${S.luck}`;
+  const age=ruleAge(),ai=ageInfo(age),box=$('#ageBox');
+  const key=ai==null?`none|${S.meta.age}`:ai.bad?`bad|${S.meta.age}|${age}`:`${age}|${S.meta.age}|${!!S.ageLog}|${S.noAppAge}|${(S.luckRolls||[]).join(',')}|${S.luck}`;
   if(box.dataset.k!==key){
     box.dataset.k=key;
-    if(ai==null){box.innerHTML='<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร (1–89) ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
-    if(ai.bad){box.innerHTML='<div style="color:var(--bad)">อายุต้องอยู่ระหว่าง 1–89 ปี</div>';return}
+    if(ai==null){box.innerHTML=S.meta.age!=null?'<div><b>ผลของอายุ (7e):</b> อายุจริงไม่ใช่ตัวเลข · ใส่ <b>อายุร่างกาย</b> (1–89) เพื่อคิดผลของอายุ</div>':'<div><b>ผลของอายุ (7e):</b> กรอกอายุในส่วนข้อมูลตัวละคร ระบบจะบอกสิ่งที่ต้องปรับตามช่วงอายุ</div>';return}
+    if(ai.bad){box.innerHTML=S.meta.body_age!=null?'<div style="color:var(--bad)">อายุร่างกายต้องอยู่ระหว่าง 1–89 ปี</div>':'<div style="color:var(--bad)">อายุจริงเกินช่วงที่ใช้คิดกฎ (1–89) · ใส่ <b>อายุร่างกาย</b> (1–89) เพื่อคิดผลของอายุ เช่น ตัวละครอมนุษย์ที่อายุหลายร้อยปีแต่ร่างกายยังหนุ่ม</div>';return}
     const L=[];
     if(ai.child)L.push('<b>นักสืบเด็ก</b>: ใช้ผลของช่วงอายุ 15–19 · Keeper อาจปรับค่าลงภายหลังตามอายุ');
     if(ai.young){L.push('ทอย Luck 2 ครั้ง แล้วเลือกเองว่าจะใช้ค่าไหน')}
@@ -1418,7 +1426,7 @@ function renderAge(){
     const pick=ai.young&&LR.length===2?`<span class="lpick">ทอยได้ ${LR.map((v,i)=>`<button class="btn sm${S.luck===v&&(i===0||LR[0]!==v)?' primary':''}" data-lpick="${i}">${S.luck===v&&(i===0||LR[0]!==v)?'✓ ':''}ใช้ ${v}</button>`).join(' ')}</span>`:'';
     const appOpt=ai.app?`<label class="noapp"><input type="checkbox" id="noAppAge"${S.noAppAge?' checked':''}> ไม่หัก APP ตามอายุ (เช่น ตัวละครสูงวัยที่ยังดูดี)</label>`:'';
     const btn=ai.young?`<button class="btn sm" id="luck2">🎲 ทอย Luck 2 ครั้ง</button>${pick}`:`<button class="btn sm" id="eduCheck">🎲 ทอยพัฒนา EDU ×${ai.edu}</button>`;
-    box.innerHTML=`<div class="row"><b>ผลของอายุ ${age} ปี (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${ded}${appOpt}<div style="font-size:12px">ใส่จำนวนที่หักในช่อง ระบบจะลดค่าสถานะให้และจำไว้ว่าหักจากตัวไหน (ทำหลังลงค่าสถานะเสร็จ)</div>`;
+    box.innerHTML=`<div class="row"><b>${bodyDiffers()?`ผลของอายุร่างกาย ${age} ปี (อายุจริง ${esc(S.meta.age==null?'—':String(S.meta.age))})`:`ผลของอายุ ${age} ปี`} (7e):</b>${btn}${S.ageLog?`<span style="color:var(--good)">✓ ${esc(S.ageLog)}</span>`:''}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${ded}${appOpt}<div style="font-size:12px">ใส่จำนวนที่หักในช่อง ระบบจะลดค่าสถานะให้และจำไว้ว่าหักจากตัวไหน (ทำหลังลงค่าสถานะเสร็จ)</div>`;
   }
   if(ai==null||ai.bad)return;
   const need=ageNeeds(ai),D=S.ageDeduct||{};
@@ -1454,7 +1462,8 @@ function renderWarnings(D,occU,piU,otU){
    if(c&&occCalc().parts.some(p=>p.auto))W.push(['','ยังไม่ได้เลือกค่าสถานะในสูตรอาชีพ (ตอนนี้ใช้ค่าที่สูงสุดให้ก่อน)']);
    if(c&&crs&&Array.isArray(c.credit_rating)){const t=totalOf(crs);if(t<c.credit_rating[0]||t>c.credit_rating[1])W.push(['err',`Credit Rating ${t} อยู่นอกช่วงของหมวด (${c.credit_rating[0]}–${c.credit_rating[1]})`])}}
   const bad=S.skills.filter(s=>!s.isOcc&&s.occ>0);if(bad.length)W.push(['err','มีแต้มอาชีพในทักษะที่ไม่ใช่อาชีพ: '+bad.map(s=>skillName(s,false)).join(', ')]);
-  const ai=ageInfo(S.meta.age);if(ai&&ai.bad)W.push(['err','อายุต้องอยู่ระหว่าง 1–89']);
+  const ai=ageInfo(ruleAge());if(ai&&ai.bad)W.push(['err',S.meta.body_age!=null?'อายุร่างกายต้องอยู่ระหว่าง 1–89':'อายุจริงเกิน 89 · ใส่อายุร่างกาย (1–89) เพื่อคิดผลของอายุ']);
+  else if(ai==null&&S.meta.age!=null)W.push(['','อายุจริงไม่ใช่ตัวเลข · ใส่อายุร่างกายเพื่อคิดผลของอายุ']);
   if(ai&&!ai.bad){const need=ageNeeds(ai),D=S.ageDeduct||{};need.groups.forEach(g=>{const sum=g.keys.reduce((t,k)=>t+(D[k]||0),0);if(sum!==g.total)W.push(['',`หักค่าสถานะตามอายุ ${g.keys.join('/')}: ${sum}/${g.total}`])})}
   if(ai&&ai.young){const LR=S.luckRolls||[];if(LR.length!==2)W.push(['','ยังไม่ได้ทอย Luck 2 ครั้งตามอายุ']);else if(!LR.includes(S.luck))W.push(['','ทอย Luck 2 ครั้งแล้ว · ยังไม่ได้เลือกว่าจะใช้ค่าไหน'])}
   else if(ai&&!ai.bad&&ai.edu&&!S.ageLog)W.push(['',`ยังไม่ได้ทอยพัฒนา EDU ตามอายุ (×${ai.edu})`]);
@@ -1483,7 +1492,8 @@ document.addEventListener('input',e=>{
     $$(`[data-bind="${el.dataset.bind}"]`).forEach(o=>{if(o!==el)o.value=el.value});
     S[a][b]=el.dataset.type==='num'?intN(el.value.replace(/[^\d]/g,'')):el.value;
     if(el.dataset.bind==='meta.era'){renderSkills();renderWeapons()}
-    if(el.dataset.bind==='meta.age')S.ageLog='';
+    if(el.dataset.bind==='meta.age'){S.meta.age=normAge(el.value);S.ageLog=''}
+    if(el.dataset.bind==='meta.body_age')S.ageLog='';
     touch();refresh();return;
   }
   if(el.classList.contains('num')&&/[^\d-]/.test(el.value))el.value=el.value.replace(/[^\d-]/g,'');
@@ -1567,7 +1577,7 @@ document.addEventListener('click',e=>{
       if(S.noAppAge&&D.APP){if(S.chars.APP!=null)S.chars.APP+=D.APP;delete D.APP;syncCharInputs()}
       touch();refresh();return}
     case 'eduCheck':{
-      const ai=ageInfo(S.meta.age);if(S.chars.EDU==null){toast('กรอก EDU ก่อน');return}
+      const ai=ageInfo(ruleAge());if(S.chars.EDU==null){toast('กรอก EDU ก่อน');return}
       if(S.ageLog&&!confirm('ทอยพัฒนา EDU ไปแล้ว ทอยซ้ำอีกรอบ?'))return;
       const out=[];let edu=S.chars.EDU,gain=0;
       const rolls=[];
@@ -1756,7 +1766,7 @@ $('#customColor').oninput=e=>applyTheme({accent:e.target.value});
 function renderPrint(){
   const D=derive(),c=S.chars,m=S.meta,v=x=>x==null||x===''?'':esc(x);
   const era=m.era==='other'?(m.era_other||'อื่นๆ'):({1920:'1920s',1890:'1890s',modern:'ยุคปัจจุบัน'}[m.era]||'');
-  const info=[['ชื่อ',m.name],['ผู้เล่น',m.player],['อาชีพ',m.occupation],['อายุ',m.age],['เพศ',m.sex],['ยุค',era],['ที่อยู่',m.residence],['บ้านเกิด',m.birthplace]]
+  const info=[['ชื่อ',m.name],['ผู้เล่น',m.player],['อาชีพ',m.occupation],['อายุ',ageLabel(m)],['เพศ',m.sex],['ยุค',era],['ที่อยู่',m.residence],['บ้านเกิด',m.birthplace]]
     .map(([a,b])=>`<div><i>${a}</i>${v(b)}</div>`).join('');
   const ch=CHARS.map(x=>{const val=c[x.k];return `<div><small class="k">${x.k}</small><small class="t">${x.th}</small><b>${val??''}</b><span class="hf">${val!=null?`½ ${half(val)} · ⅕ ${fifth(val)}`:''}</span></div>`}).join('')+
     `<div><small class="k">Luck</small><small class="t">โชค</small><b>${S.luck??''}</b><span class="hf">${S.luck!=null?`½ ${half(S.luck)} · ⅕ ${fifth(S.luck)}`:''}</span></div>`;
@@ -1903,7 +1913,7 @@ function botData(){
     id:S.id,
     name:nz(m.name),display_name:nz(m.display_name),player:nz(m.player),occupation:nz(m.occupation),doc_url:nz(m.doc_url),
     era:{1920:'1920s',1890:'1890s',modern:'modern',other:'other'}[m.era]||null,era_other:m.era==='other'?nz(m.era_other):null,
-    age:m.age,sex:nz(m.sex),residence:nz(m.residence),birthplace:nz(m.birthplace),
+    age:m.age,body_age:ruleAge(),sex:nz(m.sex),residence:nz(m.residence),birthplace:nz(m.birthplace),
     characteristics:ch,
     characteristic_levels:chh,
     derived:{hp_max:D.hp,mp_max:D.mp,san_start:D.san0,san_max:D.maxSan,luck_start:S.luck,damage_bonus:D.db,build:D.build,move:D.mov,
@@ -1920,7 +1930,7 @@ function botData(){
     creation:{
       method:S.charMode==='points'?'pointbuy':S.charMode==='assign'?(S.rollPool.some(c=>c.g==='q')?'quickfire':'roll_assign'):'roll',
       characteristics_before_age:Object.fromEntries(CHARS.map(x=>[x.k,baseStat(x.k)])),
-      age_effects:{edu_rolls:(S.eduRolls||[]).map(r=>({...r})),deduct:{...(S.ageDeduct||{})},skip_app_deduction:!!S.noAppAge,child:!!(ageInfo(S.meta.age)||{}).child},
+      age_effects:{edu_rolls:(S.eduRolls||[]).map(r=>({...r})),deduct:{...(S.ageDeduct||{})},skip_app_deduction:!!S.noAppAge,child:!!(ageInfo(ruleAge())||{}).child},
       luck_rolls:[...(S.luckRolls||[])]},
     occupation_skills:S.skills.filter(s=>s.isOcc&&s.key!=='credit').map(canonName),
     personal_description:{hair_eyes_skin:nz(S.notes.desc_hair),height:nz(S.notes.desc_height),build:nz(S.notes.desc_build),clothing:nz(S.notes.desc_clothing),other:nz(S.notes.desc)},

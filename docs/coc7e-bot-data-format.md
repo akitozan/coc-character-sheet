@@ -52,6 +52,7 @@ Occupation categories come from `data/occupations.json` in the sheet repo — a 
 - `luck_rolls` has two values when the age rule "roll Luck twice" was used (ages 1–19). The player picks which one to use, so `characteristics.LUCK` may be either value. It is empty when the player typed Luck by hand.
 - `age_effects.skip_app_deduction` is true when the player ticked "don't reduce APP for age". `age_effects.child` is true for ages 1–14, which use the 15–19 effects; the Keeper may lower values later.
 - Age deductions always apply in full; a characteristic can drop as low as 1.
+- `age` is the character's real age: a number, or text such as "ราว 300 ปี" (non-human characters). `body_age` is the age the rules use (1–89): the body-age field when filled, otherwise `age` when it is a number, otherwise null.
 
 ## Characteristics (7e scale, already ×5)
 
