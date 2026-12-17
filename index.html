@@ -43,7 +43,23 @@ a.card:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.08);tr
 .hr .tag.opt{background:#e3effb;color:#1f4f8a}
 .hr .warn{margin:12px 0 0;font-size:13px;color:#7a4a00;background:#fff8e8;border-radius:8px;padding:8px 12px}
 .hr .aids{margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
-@media (max-width:680px){.hr{padding:16px 14px}.hr table{font-size:13.5px}.hr th,.hr td{padding:8px 7px}}
+@media (max-width:680px){.upd .sep{display:none}.upd button{border-radius:14px}.hr{padding:16px 14px}.hr table{font-size:13.5px}.hr th,.hr td{padding:8px 7px}}
+.upd{display:flex;justify-content:center;margin:14px 0 0}
+.upd button{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:transparent;border:1px dashed var(--line);border-radius:22px;padding:7px 16px;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
+.upd button:hover{border-color:var(--accent);color:var(--ink)}
+.upd .ver{background:var(--accent);color:#fff;border-radius:10px;padding:0 8px;font-weight:600;font-size:12px}
+.upd .sep{opacity:.5}
+dialog#log{border:0;border-radius:12px;padding:0;width:min(560px,92vw);max-height:84vh;box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink);font-family:inherit}
+dialog#log::backdrop{background:rgba(20,24,28,.45)}
+#log .lh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper)}
+#log .lh h3{margin:0;font-size:17px}
+#log .lh button{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+#log .lb{padding:6px 20px 18px;overflow:auto;max-height:calc(84vh - 60px)}
+#log .rel{padding:12px 0;border-bottom:1px solid var(--line)}
+#log .rel:last-child{border-bottom:0}
+#log .rel h4{margin:0 0 6px;font-size:15px}
+#log .rel h4 .d{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+#log .rel ul{margin:0;padding-left:18px;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px}
 @media (max-width:680px){.cards{grid-template-columns:1fr}header h1{font-size:24px}}
 </style>
@@ -79,6 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px
       <span class="go">เปิดชีท 7e →</span>
     </a>
   </div>
+  <div class="upd"><button type="button" id="updBtn"><span class="ver" id="updVer">v—</span><span>อัปเดตล่าสุด: <b id="updDate">—</b></span><span class="sep">|</span><span>กดเพื่ออ่าน Update Log</span></button></div>
   <button class="hrtoggle" id="hrBtn" type="button" aria-expanded="false" aria-controls="house-rules">ดู House Rules ของชีทนี้ ▾</button>
   <section class="hr" id="house-rules" hidden>
     <h3>House Rules ที่ใช้ในชีทนี้ เมื่อเทียบกับกฎในหนังสือหลัก</h3>
@@ -127,8 +144,29 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 30px
     </ul>
   </div>
 </main>
+<dialog id="log" aria-labelledby="logTitle">
+  <div class="lh"><h3 id="logTitle">Update Log</h3><button type="button" id="logClose" aria-label="ปิด">×</button></div>
+  <div class="lb" id="logBody"></div>
+</dialog>
 <footer>แฟนเมดสำหรับเล่น Call of Cthulhu · Call of Cthulhu เป็นเครื่องหมายการค้าของ Chaosium Inc. · คำแปลชื่อทักษะภาษาญี่ปุ่นอ้างอิงจาก noelrune</footer>
+<script src="changelog.js"></script>
 <script>
+(function(){
+  var L=window.CHANGELOG||[],M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function th(d){var p=d.split('-');return (+p[2])+' '+M[+p[1]-1]+' '+p[0]}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var dlg=document.getElementById('log'),btn=document.getElementById('updBtn');
+  if(!L.length){btn.parentNode.style.display='none';}else{
+    document.getElementById('updVer').textContent='v'+L[0].v;
+    document.getElementById('updDate').textContent=th(L[0].date);
+    document.getElementById('logBody').innerHTML=L.map(function(r){return '<div class="rel"><h4>v'+esc(r.v)+'<span class="d">'+th(r.date)+'</span></h4><ul>'+r.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div>'}).join('');
+  }
+  function open(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+  btn.addEventListener('click',open);
+  document.getElementById('logClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  if(location.hash==='#update-log')open();
+})();
 (function(){
   var b=document.getElementById('hrBtn'),sec=document.getElementById('house-rules');
   function set(open){sec.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'ซ่อน House Rules ▴':'ดู House Rules ของชีทนี้ ▾'}
